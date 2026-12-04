@@ -45,8 +45,8 @@ def _create_tiny_hf_checkpoint(folder: Path) -> dict[str, str]:
     }
 
 
-def test_a_and_l_target_only_and_honest_unintegrated(tmp_path: Path):
-    """TEST A & TEST L: Target-only mode + honest not_integrated reporting when stubs are 0 bytes."""
+def test_a_and_l_target_only_and_honest_unintegrated(tmp_path: Path, monkeypatch):
+    """TEST A & TEST L: Target-only mode + Member 2 readiness detection + honest not_integrated handling."""
     unregister_engines()
     model_dir = tmp_path / "target_only"
     hashes = _create_tiny_hf_checkpoint(model_dir)
@@ -55,9 +55,19 @@ def test_a_and_l_target_only_and_honest_unintegrated(tmp_path: Path):
     runner = AuditRunner(AuditStorage(tmp_path / "a.db"))
     specs = [ModelSpec(id="target", role="target", label="Model Under Audit", path=str(model_dir), precision="bf16")]
 
+    # Real Member 2 engine discovery: ranking & utility are READY; relearning checks peft dependency
+    val_real = runner.validate_setup(specs, facts_path, selected_engines=("ranking", "utility", "relearning"))
+    assert val_real["all_models_valid"] is True
+    assert val_real["dataset_valid"] is True
+    assert val_real["readiness"]["ranking"]["status"] == "READY"
+    assert val_real["readiness"]["utility"]["status"] == "READY"
+    assert val_real["readiness"]["relearning"]["status"] in ("READY", "MISSING DEPENDENCY")
+
+    # Simulate unintegrated engine stubs -> must report not_integrated and withhold TFS
+    import nullm.evaluation_adapter as ea
+    monkeypatch.setattr(ea, "_discover_member2_module_and_callable", lambda _name: (None, None))
+
     val = runner.validate_setup(specs, facts_path, selected_engines=("ranking", "utility"))
-    assert val["all_models_valid"] is True
-    assert val["dataset_valid"] is True
     assert val["readiness"]["ranking"]["status"] == "NOT INTEGRATED"
 
     exp = runner.create_experiment(
@@ -284,7 +294,10 @@ def test_j_gui_workflow_and_responsiveness(tmp_path: Path):
     try:
         app.root.update()
         # Mode A -> enter valid model & dataset -> validate
-        app._select_mode(AUDIT_MODE_TARGET_ONLY)
+        app.var_audit_mode_label.set("Mode A — Target Model Only")
+        app._on_mode_combo_selected()
+        assert app.var_audit_mode.get() == AUDIT_MODE_TARGET_ONLY
+        assert app.root.option_get("background", "Listbox") in ("#000000", "")
         app.var_audit_model_path.set(str(m_dir))
         app.var_dataset_path.set(facts_path)
         app._on_validate_setup()
@@ -292,7 +305,9 @@ def test_j_gui_workflow_and_responsiveness(tmp_path: Path):
         assert str(app.btn_start_audit["state"]) == "normal"
 
         # Mode B -> enter valid Model Under Audit + Oracle Reference -> validate
-        app._select_mode(AUDIT_MODE_TARGET_ORACLE)
+        app.var_audit_mode_label.set("Mode B — Target + Oracle")
+        app._on_mode_combo_selected()
+        assert app.var_audit_mode.get() == AUDIT_MODE_TARGET_ORACLE
         app.var_oracle_path.set(str(m_dir))
         app._on_validate_setup()
         assert app.validated_ok is True

@@ -325,6 +325,7 @@ class AuditRunner:
                     "active_model": mspec.id,
                     "all_models": [m.id for m in models],
                     "paths": {m.id: m.path for m in models},
+                    "dataset_path": dataset_path,
                 }
 
                 def _on_progress(pct: float, op: str = "") -> None:

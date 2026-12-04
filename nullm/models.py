@@ -503,6 +503,7 @@ class ReadOnlyModelManager:
 
             tok_src = val.path if val.tokenizer_files else val.base_model_name_or_path
             tok = AutoTokenizer.from_pretrained(tok_src, local_files_only=True)
+            tok.padding_side = "left"
             if tok.pad_token is None and tok.eos_token is not None:
                 tok.pad_token = tok.eos_token
             model = self._load_with_oom_fallback(
@@ -514,6 +515,7 @@ class ReadOnlyModelManager:
         else:
             cfg = AutoConfig.from_pretrained(val.path, local_files_only=True)
             tok = AutoTokenizer.from_pretrained(val.path, local_files_only=True)
+            tok.padding_side = "left"
             if tok.pad_token is None and tok.eos_token is not None:
                 tok.pad_token = tok.eos_token
             loader_map = {

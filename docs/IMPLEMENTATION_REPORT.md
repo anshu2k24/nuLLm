@@ -2,7 +2,8 @@
 
 ## 1. Repository Inspection & Preservation
 - **Preserved untouched:** Member 1 scripts (`build_data.py`, `train.py`, `unlearn.py`, `attack.py`, `eval.py`), datasets (`facts.json`, `forget.json`, `train_full.json`, `train_retain.json`), `results/attack_*.json`, and Member 2's `evaluation/` package (`schema.py`, `common/io_utils.py`, `statistics/{bootstrap,excess_leakage,forgetting_score}.py`, `tests/`).
-- **Verified engine state:** `evaluation/engines/{ranking,attack_ladder,membership,relearning,representation,utility}.py` are 0-byte placeholders; `evaluation_adapter.py` inspects them dynamically and honestly reports `NOT INTEGRATED` until Member 2 populates them.
+- **Verified engine state:** Member 2's six evaluation engines (`evaluation/engines/{ranking,attack_ladder,membership,relearning,representation,utility}.py`) and `evaluation/common/*.py` are implemented and connected directly via `nullm/evaluation_adapter.py` (with per-engine package dependency checks such as `peft` for `relearning` and `sklearn` for `representation`).
+- **UI styling:** Strict 2-color Black & White low-level instrument shell (`#000000` / `#FFFFFF`), compact **Audit Mode** dropdown, dark `TCombobox` + popup `Listbox` styling, and colored series reserved strictly for Matplotlib graph lines/bars.
 - **Removed previous web implementation:** `nullmfrontend/` and `nullmbackend/` remain removed.
 
 ## 2. Upgraded Desktop Architecture (`nullm/` + `run.py`)

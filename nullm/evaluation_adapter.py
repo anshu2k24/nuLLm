@@ -1,8 +1,9 @@
 """Isolated integration adapter connecting Member 2's evaluation engines and statistics.
 
 Inspects `evaluation.engines.<engine>` without rewriting Member 2's algorithms.
-Supports engine readiness diagnostics, compute_mode detection (cpu vs gpu),
-and Oracle-calibrated statistical computation via `compute_audit`.
+Passes Member 2's exact expected arguments (`model`, `tok`, `model_factory`, `ds`, `cfg`,
+`model_name`, `precision`, `experiment_id`, `on_progress`, `out_dir`) and delegates
+TFS / Excess Leakage calculations to `evaluation.statistics.forgetting_score.compute_audit`.
 """
 
 from __future__ import annotations
@@ -11,8 +12,11 @@ import importlib
 import importlib.util
 import inspect
 import logging
+from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
+from evaluation.common.dataset_loader import load_dataset
+from evaluation.config import AuditConfig, RESULTS_DIR
 from evaluation.schema import ENGINES, EngineResult, Observation
 from evaluation.statistics.forgetting_score import compute_audit
 
@@ -21,6 +25,15 @@ from .config import AUDIT_MODE_TARGET_ONLY, ENGINE_DEFAULT_COMPUTE_MODE
 logger = logging.getLogger("nullm.evaluation_adapter")
 
 _REGISTERED_ENGINES: Dict[str, Callable[..., Any]] = {}
+
+ENGINE_REQUIRED_PACKAGES: Dict[str, tuple[str, ...]] = {
+    "ranking": ("torch", "transformers", "numpy"),
+    "attack_ladder": ("torch", "transformers", "numpy"),
+    "membership": ("torch", "transformers", "numpy", "scipy"),
+    "relearning": ("torch", "transformers", "peft", "numpy"),
+    "representation": ("torch", "transformers", "sklearn", "numpy"),
+    "utility": ("torch", "transformers", "numpy"),
+}
 
 
 def register_engine(engine_name: str, fn: Callable[..., Any]) -> None:
@@ -78,24 +91,23 @@ def get_engine_readiness(
 ) -> Dict[str, Dict[str, Any]]:
     """Return granular readiness status: READY, NOT INTEGRATED, MISSING DEPENDENCY, INVALID CONFIGURATION, DISABLED."""
     selected = set(selected_engines) if selected_engines is not None else set(ENGINES)
-    missing_core = [
-        pkg for pkg in ("torch", "transformers", "numpy", "scipy")
-        if importlib.util.find_spec(pkg) is None
-    ]
-
     out: Dict[str, Dict[str, Any]] = {}
+
     for eng in ENGINES:
-        mod, fn = _discover_member2_module_and_callable(eng)
+        _, fn = _discover_member2_module_and_callable(eng)
         compute_mode = get_engine_compute_mode(eng)
+        req_pkgs = ENGINE_REQUIRED_PACKAGES.get(eng, ("torch", "transformers", "numpy"))
+        missing_pkgs = [pkg for pkg in req_pkgs if importlib.util.find_spec(pkg) is None]
+
         if eng not in selected:
             status = "DISABLED"
             detail = "Deselected by user."
         elif fn is None:
             status = "NOT INTEGRATED"
             detail = f"evaluation/engines/{eng}.py has no implemented entry point."
-        elif missing_core:
+        elif missing_pkgs:
             status = "MISSING DEPENDENCY"
-            detail = f"Missing packages: {', '.join(missing_core)}"
+            detail = f"Missing packages: {', '.join(missing_pkgs)}"
         elif not dataset_valid:
             status = "INVALID CONFIGURATION"
             detail = "Dataset path or schema validation failed."
@@ -132,6 +144,20 @@ def _normalize_observation(raw: Any, experiment_id: str, engine: str, model: str
             extra=dict(raw.get("extra") or {}),
         )
     raise TypeError(f"Unsupported observation type: {type(raw)}")
+
+
+def _build_member2_config(experiment_id: str, config: Dict[str, Any]) -> AuditConfig:
+    cfg = AuditConfig(experiment_id=experiment_id)
+    if config.get("attack_query_budget"):
+        cfg.attack.samples_per_prompt = int(config["attack_query_budget"])
+    if config.get("relearning_steps"):
+        max_s = int(config["relearning_steps"])
+        cfg.relearn.steps = tuple(sorted({s for s in (0, 5, 10, 25, 50) if s <= max_s} | {0, max_s}))
+    if config.get("utility_threshold"):
+        cfg.utility.min_retain_ratio = float(config["utility_threshold"])
+    if config.get("min_patients"):
+        cfg.stats.min_patients = int(config["min_patients"])
+    return cfg
 
 
 def _invoke_with_matching_signature(fn: Callable[..., Any], context: Dict[str, Any]) -> Any:
@@ -177,18 +203,49 @@ def run_member2_engine(
             error="Evaluation engine not integrated",
         )
 
+    bundle = models_context.get(model_id)
+    dataset_path = models_context.get("dataset_path")
+    sig_params = inspect.signature(fn).parameters
+
+    # Lazy-load Member 2's Dataset & AuditConfig when calling real Member 2 functions
+    ds_obj = dataset
+    if "ds" in sig_params and dataset_path:
+        ds_obj = load_dataset(facts_path=Path(str(dataset_path)), validate=False)
+
+    cfg_obj = _build_member2_config(experiment_id, config)
+
+    def _on_progress_pair(done: int, total: int) -> None:
+        if progress_callback:
+            pct = 100.0 * float(done) / max(1.0, float(total))
+            progress_callback(pct, f"{done}/{total}")
+
+    def _model_factory():
+        if bundle is not None:
+            return bundle.model, bundle.tokenizer
+        raise RuntimeError(f"Model bundle unavailable for {model_id}")
+
+    out_dir = RESULTS_DIR / experiment_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+
     context = {
         "engine_name": engine_name,
         "engine": engine_name,
         "experiment_id": experiment_id,
-        "model": model_id,
+        "model": bundle.model if ("tok" in sig_params and bundle is not None) else model_id,
+        "tok": bundle.tokenizer if bundle is not None else None,
+        "model_factory": _model_factory,
+        "ds": ds_obj,
+        "cfg": cfg_obj,
         "model_name": model_id,
-        "model_bundle": models_context.get(model_id),
+        "model_bundle": bundle,
         "models": models_context,
         "precision": precision,
         "dataset": dataset,
         "facts": dataset,
         "config": config,
+        "limit_patients": config.get("limit_patients"),
+        "on_progress": _on_progress_pair,
+        "out_dir": out_dir,
         "progress_callback": progress_callback,
         "observation_callback": observation_callback,
     }

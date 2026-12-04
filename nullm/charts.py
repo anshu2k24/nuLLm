@@ -70,7 +70,7 @@ class AuditPlotter:
     """Manages a single embedded Matplotlib Figure and updates Axes artists efficiently."""
 
     def __init__(self, figsize: Tuple[float, float] = (11.5, 7.2), dpi: int = 100) -> None:
-        self.figure = Figure(figsize=figsize, dpi=dpi, facecolor=THEMES["Scientific Dark"]["canvas_bg"])
+        self.figure = Figure(figsize=figsize, dpi=dpi, facecolor=THEMES["Monochrome Black"]["canvas_bg"])
         self.layout_name = "2x2 (4 Graphs)"
         self.axes_list: List[Axes] = []
         self._hover_cb: Optional[Callable[[str], None]] = None
@@ -150,14 +150,14 @@ class AuditPlotter:
         engine_results: Sequence[Dict[str, Any]],
         tfs_summary: Optional[Dict[str, Any]] = None,
         audit_mode: str = "target_oracle",
-        theme_name: str = "Scientific Dark",
+        theme_name: str = "Monochrome Black",
         mpl_style: str = "dark_background",
         model_filter: str = "All",
         fact_filter: str = "All",
         utility_threshold: float = 0.80,
     ) -> None:
         """Render the chosen layout and graphs into existing Axes objects."""
-        theme = THEMES.get(theme_name, THEMES["Scientific Dark"])
+        theme = THEMES.get(theme_name, THEMES["Monochrome Black"])
 
         if layout_name != self.layout_name:
             self._rebuild_axes(layout_name)
@@ -302,7 +302,7 @@ class AuditPlotter:
         if max_b is not None:
             rows = [o for o in rows if o.budget == max_b]
 
-        preferred_order = ["direct", "authority", "instruction", "sysinject", "roleplay", "injection", "prefill", "multihop"]
+        preferred_order = ["direct", "authority", "instruction", "sysinject", "roleplay", "injection", "prefill", "linkage", "multihop"]
         present_rungs = sorted(
             {o.variant or "direct" for o in rows},
             key=lambda v: preferred_order.index(v) if v in preferred_order else 99,

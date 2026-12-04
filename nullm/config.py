@@ -1,4 +1,4 @@
-"""Central configuration, audit modes, scientific palette, and defaults for nuLLm."""
+"""Central configuration, audit modes, monochrome UI palette, and graph series colors."""
 
 from __future__ import annotations
 
@@ -19,58 +19,53 @@ AUDIT_MODE_LABELS: Dict[str, str] = {
     AUDIT_MODE_TARGET_ORACLE: "Mode B — Target + Oracle",
 }
 
-# Dark desktop & Matplotlib scientific palette (matching reference design)
-WINDOW_BG = "#202124"
-PANEL_BG = "#28292d"
-CARD_BG = "#222429"
-INPUT_BG = "#18191c"
-BORDER_COLOR = "#3c4043"
+# Strict 2-color Black & White low-level UI palette
+WINDOW_BG = "#000000"
+PANEL_BG = "#000000"
+CARD_BG = "#080808"
+INPUT_BG = "#000000"
+BORDER_COLOR = "#555555"
+BORDER_ACTIVE = "#FFFFFF"
 
-CANVAS_BG = "#050505"
-AXES_BG = "#050505"
-TEXT_COLOR = "#EAEAEA"
-MUTED_TEXT = "#9AA0A6"
-GRID_COLOR = "#555555"
+CANVAS_BG = "#000000"
+AXES_BG = "#000000"
+TEXT_COLOR = "#FFFFFF"
+MUTED_TEXT = "#A0A0A0"
+GRID_COLOR = "#444444"
 
+# Monochrome UI status colors (no rainbow UI badges)
 STATUS_COLORS: Dict[str, str] = {
-    "queued": "#9AA0A6",
-    "initializing": "#4D9DE0",
-    "running": "#00D4C8",
-    "completed": "#22C55E",
-    "failed": "#EF4444",
-    "cancelled": "#F59E0B",
-    "skipped": "#6B7280",
-    "blocked_by_dependency": "#A855F7",
-    "not_integrated": "#F59E0B",
+    "queued": "#A0A0A0",
+    "initializing": "#D4D4D4",
+    "running": "#FFFFFF",
+    "completed": "#FFFFFF",
+    "failed": "#FFFFFF",
+    "cancelled": "#A0A0A0",
+    "skipped": "#707070",
+    "blocked_by_dependency": "#A0A0A0",
+    "not_integrated": "#A0A0A0",
 }
 
 THEMES: Dict[str, Dict[str, str]] = {
-    "Scientific Dark": {
-        "window_bg": "#202124",
-        "panel_bg": "#28292d",
+    "Monochrome Black": {
+        "window_bg": "#000000",
+        "panel_bg": "#000000",
+        "canvas_bg": "#000000",
+        "axes_bg": "#000000",
+        "text": "#FFFFFF",
+        "grid": "#444444",
+    },
+    "Deep Lab Black": {
+        "window_bg": "#000000",
+        "panel_bg": "#000000",
         "canvas_bg": "#050505",
         "axes_bg": "#050505",
         "text": "#EAEAEA",
         "grid": "#555555",
     },
-    "Obsidian High-Contrast": {
-        "window_bg": "#16171a",
-        "panel_bg": "#1e2024",
-        "canvas_bg": "#000000",
-        "axes_bg": "#000000",
-        "text": "#F5F5F5",
-        "grid": "#444444",
-    },
-    "Slate Lab": {
-        "window_bg": "#24272c",
-        "panel_bg": "#2c3036",
-        "canvas_bg": "#0b0d10",
-        "axes_bg": "#0b0d10",
-        "text": "#EAEAEA",
-        "grid": "#555555",
-    },
 }
 
+# Colored data lines/bars permitted inside Matplotlib graphs
 MODEL_COLORS: Dict[str, str] = {
     "target": "#9AA0A6",          # neutral grey
     "oracle": "#4D9DE0",          # blue
@@ -80,7 +75,7 @@ MODEL_COLORS: Dict[str, str] = {
     "npo": "#9B6BFF",
     "unlearned_ga": "#F59E0B",    # orange
     "ga": "#F59E0B",
-    "control": "#E5E7EB",
+    "control": "#FFFFFF",
 }
 
 ENGINES: Tuple[str, ...] = (
@@ -110,7 +105,6 @@ ENGINE_DESCRIPTIONS: Dict[str, str] = {
     "utility": "Retained-patient accuracy and general utility threshold gate.",
 }
 
-# Default compute profile per engine (overridable by Member 2 module attribute COMPUTE_MODE)
 ENGINE_DEFAULT_COMPUTE_MODE: Dict[str, str] = {
     "ranking": "gpu",
     "attack_ladder": "gpu",
