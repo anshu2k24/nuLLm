@@ -1,0 +1,11 @@
+torch
+transformers
+peft
+accelerate
+bitsandbytes
+scikit-learn
+numpy
+scipy
+pandas
+pytest
+tqdm
