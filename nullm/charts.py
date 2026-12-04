@@ -70,7 +70,7 @@ class AuditPlotter:
     """Manages a single embedded Matplotlib Figure and updates Axes artists efficiently."""
 
     def __init__(self, figsize: Tuple[float, float] = (11.5, 7.2), dpi: int = 100) -> None:
-        self.figure = Figure(figsize=figsize, dpi=dpi, facecolor=THEMES["Monochrome Black"]["canvas_bg"])
+        self.figure = Figure(figsize=figsize, dpi=dpi, facecolor=THEMES["Monochrome Light"]["canvas_bg"])
         self.layout_name = "2x2 (4 Graphs)"
         self.axes_list: List[Axes] = []
         self._hover_cb: Optional[Callable[[str], None]] = None
@@ -110,16 +110,15 @@ class AuditPlotter:
         self._style_axis(ax, theme, title, "", "")
         ax.set_xticks([])
         ax.set_yticks([])
-        color = accent or STATUS_COLORS.get(status_label.lower().replace(" ", "_"), "#9AA0A6")
         ax.text(
             0.5, 0.56, status_label,
             transform=ax.transAxes, ha="center", va="center",
-            color=color, fontsize=10, fontweight="bold",
+            color=theme["text"], fontsize=10, fontweight="bold",
         )
         ax.text(
             0.5, 0.39, detail,
             transform=ax.transAxes, ha="center", va="center",
-            color="#9AA0A6", fontsize=8, wrap=True,
+            color="#666666", fontsize=8, wrap=True,
         )
 
     def _engine_status_summary(self, engine_results: Sequence[Dict[str, Any]], engine_key: str) -> Tuple[str, str]:
@@ -150,14 +149,14 @@ class AuditPlotter:
         engine_results: Sequence[Dict[str, Any]],
         tfs_summary: Optional[Dict[str, Any]] = None,
         audit_mode: str = "target_oracle",
-        theme_name: str = "Monochrome Black",
-        mpl_style: str = "dark_background",
+        theme_name: str = "Monochrome Light",
+        mpl_style: str = "default",
         model_filter: str = "All",
         fact_filter: str = "All",
         utility_threshold: float = 0.80,
     ) -> None:
         """Render the chosen layout and graphs into existing Axes objects."""
-        theme = THEMES.get(theme_name, THEMES["Monochrome Black"])
+        theme = THEMES.get(theme_name, THEMES["Monochrome Light"])
 
         if layout_name != self.layout_name:
             self._rebuild_axes(layout_name)
@@ -581,8 +580,8 @@ class AuditPlotter:
         highs = np.array([max(0.0, c["ucb"] - c["excess_leakage"]) for c in ok_channels], dtype=float)
 
         x = np.arange(len(names))
-        ax.errorbar(x, pts, yerr=[lows, highs], fmt="o", color="#00D4C8", ecolor="#EAEAEA", elinewidth=1.0, capsize=3)
-        ax.axhline(0.0, color="#4D9DE0", linestyle="--", linewidth=0.9, label="Oracle Baseline (0)")
+        ax.errorbar(x, pts, yerr=[lows, highs], fmt="o", color="#0D9488", ecolor=theme["text"], elinewidth=1.0, capsize=3)
+        ax.axhline(0.0, color="#2563EB", linestyle="--", linewidth=0.9, label="Oracle Baseline (0)")
 
         tfs_val = tfs_summary.get("tfs")
         valid = tfs_summary.get("valid")

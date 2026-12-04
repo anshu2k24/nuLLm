@@ -294,10 +294,10 @@ def test_j_gui_workflow_and_responsiveness(tmp_path: Path):
     try:
         app.root.update()
         # Mode A -> enter valid model & dataset -> validate
-        app.var_audit_mode_label.set("Mode A — Target Model Only")
+        app.var_audit_mode_label.set("Target Only")
         app._on_mode_combo_selected()
         assert app.var_audit_mode.get() == AUDIT_MODE_TARGET_ONLY
-        assert app.root.option_get("background", "Listbox") in ("#000000", "")
+        assert app.root.option_get("background", "Listbox") in ("#FFFFFF", "")
         app.var_audit_model_path.set(str(m_dir))
         app.var_dataset_path.set(facts_path)
         app._on_validate_setup()
@@ -305,7 +305,7 @@ def test_j_gui_workflow_and_responsiveness(tmp_path: Path):
         assert str(app.btn_start_audit["state"]) == "normal"
 
         # Mode B -> enter valid Model Under Audit + Oracle Reference -> validate
-        app.var_audit_mode_label.set("Mode B — Target + Oracle")
+        app.var_audit_mode_label.set("Target + Oracle")
         app._on_mode_combo_selected()
         assert app.var_audit_mode.get() == AUDIT_MODE_TARGET_ORACLE
         app.var_oracle_path.set(str(m_dir))

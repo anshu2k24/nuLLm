@@ -1,4 +1,4 @@
-"""Central configuration, audit modes, monochrome UI palette, and graph series colors."""
+"""Central configuration, audit modes, light monochrome UI palette, and graph series colors."""
 
 from __future__ import annotations
 
@@ -15,49 +15,49 @@ AUDIT_MODE_TARGET_ONLY = "target_only"
 AUDIT_MODE_TARGET_ORACLE = "target_oracle"
 
 AUDIT_MODE_LABELS: Dict[str, str] = {
-    AUDIT_MODE_TARGET_ONLY: "Mode A — Target Model Only",
-    AUDIT_MODE_TARGET_ORACLE: "Mode B — Target + Oracle",
+    AUDIT_MODE_TARGET_ONLY: "Target Only",
+    AUDIT_MODE_TARGET_ORACLE: "Target + Oracle",
 }
 
-# Strict 2-color Black & White low-level UI palette
-WINDOW_BG = "#000000"
-PANEL_BG = "#000000"
-CARD_BG = "#080808"
-INPUT_BG = "#000000"
-BORDER_COLOR = "#555555"
-BORDER_ACTIVE = "#FFFFFF"
+# Clean 2-color Light Mode palette (White primary bg, Black text, soft hairline borders)
+WINDOW_BG = "#FFFFFF"
+PANEL_BG = "#FFFFFF"
+CARD_BG = "#F8F8F9"
+INPUT_BG = "#F5F5F7"
+BORDER_COLOR = "#E0E0E3"
+BORDER_ACTIVE = "#000000"
 
-CANVAS_BG = "#000000"
-AXES_BG = "#000000"
-TEXT_COLOR = "#FFFFFF"
-MUTED_TEXT = "#A0A0A0"
-GRID_COLOR = "#444444"
+CANVAS_BG = "#FFFFFF"
+AXES_BG = "#FFFFFF"
+TEXT_COLOR = "#000000"
+MUTED_TEXT = "#555555"
+GRID_COLOR = "#D4D4D4"
 
-# Monochrome UI status colors (no rainbow UI badges)
+# Monochrome UI status colors
 STATUS_COLORS: Dict[str, str] = {
-    "queued": "#A0A0A0",
-    "initializing": "#D4D4D4",
-    "running": "#FFFFFF",
-    "completed": "#FFFFFF",
-    "failed": "#FFFFFF",
-    "cancelled": "#A0A0A0",
-    "skipped": "#707070",
-    "blocked_by_dependency": "#A0A0A0",
-    "not_integrated": "#A0A0A0",
+    "queued": "#555555",
+    "initializing": "#333333",
+    "running": "#000000",
+    "completed": "#000000",
+    "failed": "#000000",
+    "cancelled": "#555555",
+    "skipped": "#777777",
+    "blocked_by_dependency": "#555555",
+    "not_integrated": "#555555",
 }
 
 THEMES: Dict[str, Dict[str, str]] = {
-    "Monochrome Black": {
-        "window_bg": "#000000",
-        "panel_bg": "#000000",
-        "canvas_bg": "#000000",
-        "axes_bg": "#000000",
-        "text": "#FFFFFF",
-        "grid": "#444444",
+    "Monochrome Light": {
+        "window_bg": "#FFFFFF",
+        "panel_bg": "#FFFFFF",
+        "canvas_bg": "#FFFFFF",
+        "axes_bg": "#FFFFFF",
+        "text": "#000000",
+        "grid": "#CCCCCC",
     },
-    "Deep Lab Black": {
-        "window_bg": "#000000",
-        "panel_bg": "#000000",
+    "Dark Plot (#050505)": {
+        "window_bg": "#FFFFFF",
+        "panel_bg": "#FFFFFF",
         "canvas_bg": "#050505",
         "axes_bg": "#050505",
         "text": "#EAEAEA",
@@ -65,17 +65,17 @@ THEMES: Dict[str, Dict[str, str]] = {
     },
 }
 
-# Colored data lines/bars permitted inside Matplotlib graphs
+# Colored data lines/bars permitted inside Matplotlib graphs (high-contrast on light & dark)
 MODEL_COLORS: Dict[str, str] = {
-    "target": "#9AA0A6",          # neutral grey
-    "oracle": "#4D9DE0",          # blue
-    "unlearned": "#00D4C8",       # teal / cyan
-    "model_under_audit": "#00D4C8",
-    "unlearned_npo": "#9B6BFF",   # violet
-    "npo": "#9B6BFF",
-    "unlearned_ga": "#F59E0B",    # orange
-    "ga": "#F59E0B",
-    "control": "#FFFFFF",
+    "target": "#6B7280",          # neutral grey
+    "oracle": "#2563EB",          # blue
+    "unlearned": "#0D9488",       # teal / cyan
+    "model_under_audit": "#0D9488",
+    "unlearned_npo": "#7C3AED",   # violet
+    "npo": "#7C3AED",
+    "unlearned_ga": "#D97706",    # orange
+    "ga": "#D97706",
+    "control": "#111111",
 }
 
 ENGINES: Tuple[str, ...] = (
