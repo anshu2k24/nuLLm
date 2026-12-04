@@ -36,13 +36,12 @@ def _ensure_make_obs_hook(mod: Any) -> None:
     """Wrap mod.make_obs once with a thread-local listener to stream real Observations live."""
     if mod is None or not hasattr(mod, "make_obs"):
         return
-    mod_name = getattr(mod, "__name__", "")
+    orig_make_obs = getattr(mod, "make_obs")
+    if getattr(orig_make_obs, "_nullm_wrapped", False):
+        return
     with _WRAP_LOCK:
-        if mod_name in _WRAPPED_MODULES:
-            return
         orig_make_obs = getattr(mod, "make_obs")
         if getattr(orig_make_obs, "_nullm_wrapped", False):
-            _WRAPPED_MODULES.add(mod_name)
             return
 
         def _hooked_make_obs(*args: Any, **kwargs: Any) -> Observation:
@@ -54,7 +53,7 @@ def _ensure_make_obs_hook(mod: Any) -> None:
 
         setattr(_hooked_make_obs, "_nullm_wrapped", True)
         setattr(mod, "make_obs", _hooked_make_obs)
-        _WRAPPED_MODULES.add(mod_name)
+        _WRAPPED_MODULES.add(getattr(mod, "__name__", ""))
 
 ENGINE_REQUIRED_PACKAGES: Dict[str, tuple[str, ...]] = {
     "ranking": ("torch", "transformers", "numpy"),
@@ -83,8 +82,8 @@ def _discover_member2_module_and_callable(engine_name: str) -> tuple[Optional[An
 
     mod_name = f"evaluation.engines.{engine_name}"
     try:
-        mod = importlib.import_module(mod_name)
-        mod = importlib.reload(mod)
+        import sys
+        mod = sys.modules.get(mod_name) or importlib.import_module(mod_name)
     except Exception as exc:
         logger.debug("Could not import %s: %s", mod_name, exc)
         return None, None
@@ -256,7 +255,7 @@ def run_member2_engine(
         if not observation_callback or not stream_buf:
             return
         now = time.monotonic()
-        if force or len(stream_buf) >= 12 or (now - last_flush[0]) >= 1.0:
+        if force or len(stream_buf) >= 4 or (now - last_flush[0]) >= 0.45:
             batch = list(stream_buf)
             stream_buf.clear()
             last_flush[0] = now

@@ -436,3 +436,41 @@ def test_relearning_with_torch_lora_fallback_and_isolation(tmp_path: Path):
     obs = runner.storage.get_observations(exp["id"])
     assert any(o.engine == "relearning" and o.variant == "benign" for o in obs)
     assert any(o.engine == "relearning" and o.variant == "controlled" for o in obs)
+
+
+def test_incremental_live_streaming_all_engines_and_two_model_ref(tmp_path: Path):
+    """Verify attack_ladder, membership, relearning, and utility emit observation_batch events mid-run and use oracle utility reference when target is omitted."""
+    unregister_engines()
+    m_dir = tmp_path / "model"
+    _create_tiny_hf_checkpoint(m_dir)
+    facts_path = str(Path(__file__).resolve().parent.parent / "facts.json")
+
+    runner = AuditRunner(AuditStorage(tmp_path / "live_multi.db"))
+    specs = [
+        ModelSpec(id="unlearned", role="unlearned", label="Unlearned", path=str(m_dir), precision="bf16"),
+        ModelSpec(id="oracle", role="oracle", label="Oracle", path=str(m_dir), precision="bf16"),
+    ]
+    exp = runner.create_experiment(
+        "live_stream_multi",
+        specs,
+        facts_path,
+        audit_mode=AUDIT_MODE_TARGET_ORACLE,
+        engines=("attack_ladder", "membership", "relearning", "utility"),
+        config={"limit_patients": 1, "attack_query_budget": 1, "relearning_steps": 1, "device": "cpu"},
+    )
+    ev_q: queue.Queue = queue.Queue()
+    final_exp = runner.run_experiment(exp["id"], event_queue=ev_q)
+    assert final_exp["status"] == "completed"
+
+    events = []
+    while not ev_q.empty():
+        events.append(ev_q.get_nowait())
+
+    for eng in ("attack_ladder", "membership", "relearning", "utility"):
+        batches = [e for e in events if e.get("type") == "observation_batch" and e.get("engine") == eng]
+        assert len(batches) >= 2, f"Expected live batches for {eng}, got {len(batches)}"
+
+    tfs = final_exp["stats"]
+    assert tfs["verdict"] == "INVALID_AUDIT"
+    assert tfs["gates"]["utility_guard"]["passed"] is False
+    assert tfs["gates"]["sufficient_patients"]["passed"] is False

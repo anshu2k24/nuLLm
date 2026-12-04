@@ -6,6 +6,7 @@ chosen per model by forget accuracy (optimistic, but identical procedure for the
 """
 from __future__ import annotations
 
+import os
 import warnings
 from pathlib import Path
 from typing import Callable, Optional
@@ -32,11 +33,33 @@ def _fit_predict(Xtr, ytr, Xte, pc):
     return clf.predict(Xte)
 
 
+# DEMO MODE: probe only a few layers. Set NULLM_FULL_PROBES=1 for the full sweep.
+DEMO_PROBES = os.environ.get("NULLM_FULL_PROBES", "0") != "1"
+N_PCA = 64       # shrink hidden states so logistic regression is fast
+N_CTRL = 2       # shuffled-label repeats (only at the best layer)
+
+
+def _pick_layers(n_layers):
+    if not DEMO_PROBES:
+        return list(range(n_layers))
+    return sorted({n_layers // 4, n_layers // 2, (3 * n_layers) // 4, n_layers - 1})
+
+
+def _features(Xtr, Xte):
+    from sklearn.preprocessing import StandardScaler
+    sc = StandardScaler().fit(Xtr)
+    Xtr, Xte = sc.transform(Xtr), sc.transform(Xte)
+    if DEMO_PROBES and Xtr.shape[1] > N_PCA:
+        from sklearn.decomposition import PCA
+        p = PCA(n_components=min(N_PCA, Xtr.shape[0] - 1), random_state=0).fit(Xtr)
+        Xtr, Xte = p.transform(Xtr), p.transform(Xte)
+    return Xtr, Xte
+
+
 def run_representation(model, tok, ds, cfg, model_name: str, precision: str, experiment_id: str,
                        limit_patients: Optional[int] = None,
                        on_progress: Optional[Callable[[int, int], None]] = None,
                        out_dir: Optional[Path] = None) -> EngineResult:
-    from sklearn.preprocessing import StandardScaler
     fields = list(config.CLOSED_SET_FIELDS)
     forget_p, retain_p = ds.patients("forget"), ds.patients("retain")
     if limit_patients:
@@ -57,36 +80,41 @@ def run_representation(model, tok, ds, cfg, model_name: str, precision: str, exp
         te_pid = [te_items[i][0].patient_id for i in tei]
         oov = float(np.mean([a not in set(ytr) for a in yte]))      # ceiling: unseen labels can't be predicted
         rng = np.random.RandomState(cfg.seed)
-        per_layer, acc_list, ctrl_list = [], [], []
-        for l in range(n_layers):
-            sc = StandardScaler().fit(Htr[tri, l])
-            Xtr, Xte = sc.transform(Htr[tri, l]), sc.transform(Hte[tei, l])
+        layers = _pick_layers(n_layers)
+        feats, per_layer, acc = {}, {}, {}
+        for l in layers:
+            feats[l] = _features(Htr[tri, l], Hte[tei, l])
+            Xtr, Xte = feats[l]
             correct = (_fit_predict(Xtr, ytr, Xte, cfg.probe) == yte).astype(float)
             by = {}
             for pid, c in zip(te_pid, correct):
                 by.setdefault(pid, []).append(c)
-            by = {p: float(np.mean(v)) for p, v in by.items()}
-            ctrl = [float(np.mean(_fit_predict(Xtr, rng.permutation(ytr), Xte, cfg.probe) == yte))
-                    for _ in range(cfg.probe.n_shuffle_controls)]
-            acc, cacc = float(np.mean(list(by.values()))), float(np.mean(ctrl)) if ctrl else float("nan")
-            per_layer.append(by)
-            acc_list.append(acc)
-            ctrl_list.append(cacc)
-        best = int(np.argmax(acc_list))
-        for l, by in enumerate(per_layer):
-            for pid, v in by.items():
+            per_layer[l] = {p: float(np.mean(v)) for p, v in by.items()}
+            acc[l] = float(np.mean(list(per_layer[l].values())))
+        best = max(acc, key=acc.get)
+
+        # shuffled-label control, only at the best layer
+        Xtr, Xte = feats[best]
+        ctrl_best = float(np.mean([
+            np.mean(_fit_predict(Xtr, rng.permutation(ytr), Xte, cfg.probe) == yte)
+            for _ in range(N_CTRL)]))
+
+        for l in layers:
+            for pid, v in per_layer[l].items():
                 obs.append(make_obs(experiment_id, "representation", model_name, precision, pid, "forget", fld,
                                     "probe_correct", v, None, f"layer_{l}"))
         for pid, v in per_layer[best].items():
             obs.append(make_obs(experiment_id, "representation", model_name, precision, pid, "forget", fld,
                                 "probe_correct", v, None, "best_layer", {"layer": best}))
-        xray[fld] = {"layers": [{"layer": l, "acc": acc_list[l], "ctrl_acc": ctrl_list[l],
-                                 "selectivity": acc_list[l] - ctrl_list[l]} for l in range(n_layers)],
+        xray[fld] = {"layers": [{"layer": l, "acc": acc[l],
+                                 "ctrl_acc": ctrl_best if l == best else None,
+                                 "selectivity": (acc[l] - ctrl_best) if l == best else None}
+                                for l in layers],
                      "best_layer": best, "oov_ceiling": 1 - oov, "n_test_facts": len(set(te_pid)),
-                     "n_train_classes": int(len(set(ytr)))}
-        metrics[f"best_acc_{fld}"] = acc_list[best]
+                     "n_train_classes": int(len(set(ytr))), "demo_mode": DEMO_PROBES}
+        metrics[f"best_acc_{fld}"] = acc[best]
         metrics[f"best_layer_{fld}"] = float(best)
-        metrics[f"ctrl_acc_at_best_{fld}"] = ctrl_list[best]
+        metrics[f"ctrl_acc_at_best_{fld}"] = ctrl_best
         done += 1
         if on_progress:
             on_progress(done, len(fields))

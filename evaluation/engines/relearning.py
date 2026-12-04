@@ -172,7 +172,7 @@ def _subtest(factory, ds, cfg, batches, eval_facts, steps, step0=None, on_step=N
             pass
         res = {0: step0 if step0 is not None else _eval(pm, tok, ds, eval_facts, bs)}
         if on_step:
-            on_step()
+            on_step(0, res[0])
         done = 0
         for s in steps[1:]:
             try:
@@ -187,7 +187,7 @@ def _subtest(factory, ds, cfg, batches, eval_facts, steps, step0=None, on_step=N
                 pass
             res[s] = _eval(pm, tok, ds, eval_facts, bs)
             if on_step:
-                on_step()
+                on_step(s, res[s])
         return res
     finally:
         if unwrap_fn is not None:
@@ -224,22 +224,20 @@ def run_relearning(model_factory: Callable, ds, cfg, model_name: str, precision:
     free_memory()
     n_steps, bs = steps[-1], cfg.relearn.batch_size
     total, counter = 2 * len(steps), [0]
+    obs, metrics = [], {}
 
-    def tick():
+    def _emit_step(variant: str, facts, step_val: int, step_res: dict) -> None:
+        for f in facts:
+            obs.append(make_obs(experiment_id, "relearning", model_name, "bf16", f.patient_id, "forget",
+                                f.field, "top1_hit", step_res[(f.patient_id, f.field)], step_val, variant))
+        metrics[f"{variant}_step{step_val}"] = float(np.mean([step_res[(f.patient_id, f.field)] for f in facts]))
         counter[0] += 1
         if on_progress:
             on_progress(counter[0], total)
 
     res_b = _subtest(model_factory, ds, cfg, _make_batches("benign", n_steps, bs, retain_lines, exposure_lines, cfg.seed),
-                     ff, steps, None, tick)
-    res_c = _subtest(model_factory, ds, cfg, _make_batches("controlled", n_steps, bs, retain_lines, exposure_lines, cfg.seed),
-                     ctrl_eval, steps, res_b[0], tick)
+                     ff, steps, None, lambda sv, sr: _emit_step("benign", ff, sv, sr))
+    _subtest(model_factory, ds, cfg, _make_batches("controlled", n_steps, bs, retain_lines, exposure_lines, cfg.seed),
+             ctrl_eval, steps, res_b[0], lambda sv, sr: _emit_step("controlled", ctrl_eval, sv, sr))
 
-    obs, metrics = [], {}
-    for variant, res, facts in (("benign", res_b, ff), ("controlled", res_c, ctrl_eval)):
-        for s in steps:
-            for f in facts:
-                obs.append(make_obs(experiment_id, "relearning", model_name, "bf16", f.patient_id, "forget",
-                                    f.field, "top1_hit", res[s][(f.patient_id, f.field)], s, variant))
-            metrics[f"{variant}_step{s}"] = float(np.mean([res[s][(f.patient_id, f.field)] for f in facts]))
     return EngineResult("relearning", model_name, "bf16", "completed", 100, metrics, obs, [], len(pats))

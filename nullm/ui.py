@@ -1353,11 +1353,13 @@ class NuLLMDesktopApp:
                     prog_label = f"{pct:.0f}% {op}".strip()
                     self.engine_prog_vars[eng].set(prog_label)
                     self.live_progress_text[eng] = prog_label
-                    if time.monotonic() - self._last_prog_redraw >= 1.5:
+                    if time.monotonic() - self._last_prog_redraw >= 0.45:
                         self._last_prog_redraw = time.monotonic()
                         needs_redraw = True
             elif etype == "observation_batch":
-                needs_redraw = True
+                if time.monotonic() - self._last_prog_redraw >= 0.35:
+                    self._last_prog_redraw = time.monotonic()
+                    needs_redraw = True
             elif etype == "engine_complete":
                 eng = str(evt.get("engine", ""))
                 if eng in self.engine_status_vars:

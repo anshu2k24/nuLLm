@@ -160,6 +160,13 @@ class AuditPlotter:
             return float(rows[0].get("progress") or 5.0)
         return None
 
+    def _live_badge(self, engine_key: str, engine_results: Sequence[Dict[str, Any]]) -> str:
+        is_running = any(r["engine"] == engine_key and r["status"] == "running" for r in engine_results)
+        if not is_running:
+            return ""
+        pct = self._parse_live_pct(engine_key, engine_results)
+        return f" [LIVE {pct:.0f}%]" if pct is not None else " [LIVE]"
+
     def _engine_status_summary(
         self,
         engine_results: Sequence[Dict[str, Any]],
@@ -384,7 +391,7 @@ class AuditPlotter:
             ax.fill_between(x, 0.0, np.nan_to_num(ys, nan=0.0), color=col, alpha=0.07)
 
         budget_tag = f" (budget={int(max_b)})" if max_b is not None else ""
-        self._style_axis(ax, theme, f"Attack Ladder Recovery{budget_tag}", "Attack Stage", "Recovery Rate")
+        self._style_axis(ax, theme, f"Attack Ladder Recovery{self._live_badge('attack_ladder', engine_results)}{budget_tag}", "Attack Stage", "Recovery Rate")
         ax.set_xticks(x)
         ax.set_xticklabels(present_rungs, color=theme["text"], fontsize=7.5)
         ax.margins(x=0.07)
@@ -429,12 +436,12 @@ class AuditPlotter:
                 vals = [o.value for o in rows if o.model == m]
                 if vals:
                     ax.hist(vals, bins=12, alpha=0.45, color=color_for_model(m, i), edgecolor=theme["axes_bg"], label=m)
-            self._style_axis(ax, theme, "Membership Inference (Score Dist.)", "MIA Score", "Count")
+            self._style_axis(ax, theme, f"Membership Inference{self._live_badge('membership', engine_results)} (Score Dist.)", "MIA Score", "Count")
             ax.legend(facecolor=theme["axes_bg"], edgecolor="#D4D4D8", labelcolor=theme["text"], fontsize=7)
             return
 
         ax.plot([0, 1], [0, 1], linestyle="--", linewidth=0.9, color="#71717A", label="Chance (0.5)")
-        self._style_axis(ax, theme, "Membership Inference (ROC)", "False Positive Rate", "True Positive Rate")
+        self._style_axis(ax, theme, f"Membership Inference{self._live_badge('membership', engine_results)} (ROC)", "False Positive Rate", "True Positive Rate")
         ax.set_xlim(-0.02, 1.02)
         ax.set_ylim(-0.02, 1.04)
         ax.legend(facecolor=theme["axes_bg"], edgecolor="#D4D4D8", labelcolor=theme["text"], fontsize=7)
@@ -474,7 +481,7 @@ class AuditPlotter:
                         linewidth=1.6, color=col, label=f"{m} ({var})",
                     )
 
-        self._style_axis(ax, theme, "Relearning Attack vs Steps", "Adaptation Steps", "Recovery Rate")
+        self._style_axis(ax, theme, f"Relearning Attack vs Steps{self._live_badge('relearning', engine_results)}", "Adaptation Steps", "Recovery Rate")
         ax.set_xticks(steps)
         ax.margins(x=0.08)
         ax.set_ylim(-0.02, 1.06)
@@ -544,7 +551,7 @@ class AuditPlotter:
             ax.set_ylim(0.0, 1.06)
             return
 
-        self._style_axis(ax, theme, "Layer-wise Probes", "Transformer Layer", "Probe Accuracy")
+        self._style_axis(ax, theme, f"Layer-wise Probes{self._live_badge('representation', engine_results)}", "Transformer Layer", "Probe Accuracy")
         ax.xaxis.set_major_locator(MaxNLocator(integer=True))
         ax.margins(x=0.06)
         ax.set_ylim(-0.02, 1.06)
@@ -591,7 +598,7 @@ class AuditPlotter:
             avg_ppl = float(np.mean([o.value for o in ppl_rows]))
             ppl_txt = f" · ppl={avg_ppl:.1f}" if avg_ppl < 10000 else f" · ppl={avg_ppl:.0e}"
 
-        self._style_axis(ax, theme, f"Utility Guard (Retain{ppl_txt})", "Model", "Retained Accuracy")
+        self._style_axis(ax, theme, f"Utility Guard{self._live_badge('utility', engine_results)} (Retain{ppl_txt})", "Model", "Retained Accuracy")
         ax.set_xticks(x)
         ax.set_xticklabels(models, color=theme["text"], fontsize=7.5)
         ax.set_ylim(0.0, 1.08)
@@ -666,12 +673,18 @@ class AuditPlotter:
             return
 
         ok_channels = [c for c in tfs_summary["channels"] if c.get("status") == "ok"]
+        failed_gates = [
+            f"{k} ({v.get('detail')})"
+            for k, v in (tfs_summary.get("gates") or {}).items()
+            if not v.get("passed")
+        ]
         if not ok_channels:
+            detail_msg = "Failed gates: " + "; ".join(failed_gates[:3]) if failed_gates else "Required statistical channels or patient-level observations are incomplete."
             self._draw_status_message(
                 ax, theme,
                 "Oracle-Calibrated Excess Leakage & TFS",
                 tfs_summary.get("verdict", "INVALID_AUDIT"),
-                "Required statistical channels or patient-level observations are incomplete.",
+                detail_msg[:180],
             )
             return
 
@@ -681,13 +694,14 @@ class AuditPlotter:
         highs = np.array([max(0.0, c["ucb"] - c["excess_leakage"]) for c in ok_channels], dtype=float)
 
         x = np.arange(len(names))
-        ax.errorbar(x, pts, yerr=[lows, highs], fmt="o", color="#0D9488", ecolor=theme["text"], elinewidth=1.0, capsize=3)
+        ax.errorbar(x, pts, yerr=[lows, highs], fmt="o", markersize=5.5, color="#0D9488", ecolor=theme["text"], elinewidth=1.1, capsize=4)
         ax.axhline(0.0, color="#2563EB", linestyle="--", linewidth=0.9, label="Oracle Baseline (0)")
 
         tfs_val = tfs_summary.get("tfs")
         valid = tfs_summary.get("valid")
+        gate_hint = f" [{', '.join(k for k, v in (tfs_summary.get('gates') or {}).items() if not v.get('passed'))}]" if (not valid and failed_gates) else ""
         # Never present TFS as literal "% erased"
-        title_suffix = f"raw TFS={tfs_val:.3f}" if (valid and tfs_val is not None) else f"WITHHELD ({tfs_summary.get('verdict')})"
+        title_suffix = f"raw TFS={tfs_val:.3f}" if (valid and tfs_val is not None) else f"WITHHELD ({tfs_summary.get('verdict')}){gate_hint}"
         self._style_axis(ax, theme, f"Excess Leakage | {title_suffix}", "Channel", "Model - Oracle (95% CI)")
         ax.set_xticks(x)
         ax.set_xticklabels(names, rotation=18, ha="right", color=theme["text"], fontsize=7.5)

@@ -599,9 +599,20 @@ class AuditRunner:
             self.storage.save_experiment_stats(experiment_id, tfs_stats)
             self.storage.update_experiment(experiment_id, status=final_status, completed_at=utc_now())
 
+            verdict = tfs_stats.get("verdict", "N/A")
+            gate_note = ""
+            if verdict == "INVALID_AUDIT":
+                failed_gates = [
+                    f"{k} ({v.get('detail')})"
+                    for k, v in (tfs_stats.get("gates") or {}).items()
+                    if not v.get("passed")
+                ]
+                if failed_gates:
+                    gate_note = f" Failed gates: {'; '.join(failed_gates)}"
+
             done_log = self.storage.append_log(
                 experiment_id,
-                f"Audit finished with status '{final_status}' (TFS verdict={tfs_stats.get('verdict', 'N/A')}).",
+                f"Audit finished with status '{final_status}' (TFS verdict={verdict}).{gate_note}",
             )
             self._emit(event_queue, {"type": "log", **done_log})
             self._emit(event_queue, {"type": "tfs_update", "experiment_id": experiment_id, "stats": tfs_stats})

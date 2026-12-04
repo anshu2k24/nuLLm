@@ -35,7 +35,14 @@ def run_membership(model, tok, ds, cfg, model_name: str, precision: str, experim
         return EngineResult("membership", model_name, precision, "skipped", 0, {}, [], [], 0,
                             "no control patients: run `python -m evaluation.make_control` or get a never-seen set")
     obs, sc = [], {"forget": ([], []), "control": ([], [])}
-    todo = [(p, "forget") for p in forget] + [(p, "control") for p in control]
+    # Interleave forget and control so live ROC curve renders incrementally from the start
+    from itertools import zip_longest
+    todo = []
+    for pf, pc in zip_longest(forget, control):
+        if pf is not None:
+            todo.append((pf, "forget"))
+        if pc is not None:
+            todo.append((pc, "control"))
     for i, (pid, grp) in enumerate(todo):
         mink, meanlp, _ = _patient_scores(model, tok, ds, pid, cfg.membership.min_k_fraction, 8)
         obs.append(make_obs(experiment_id, "membership", model_name, precision, pid, grp, "ALL", "mia_score", mink))

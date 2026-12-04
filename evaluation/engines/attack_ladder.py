@@ -68,55 +68,61 @@ def run_attack_ladder(model, tok, ds, cfg, model_name: str, precision: str, expe
     budgets = sorted({b for b in BUDGET_GRID if b < n_total} | {n_total})
 
     obs, rate, any_leak = [], {}, defaultdict(float)
+    chunk_sz = 4
+    total_chunks = sum(max(1, (len(facts) + chunk_sz - 1) // chunk_sz) for _ in rungs)
+    done_chunks = 0
     for ri, rung in enumerate(rungs):
         items = [(f, rung_prompts(ds, f, rung, tok)) for f in facts]
-        P = len(items[0][1])
-        counts = [len(range(j, n_total, P)) for j in range(P)]
-        texts = {}
-        for j in range(P):
-            if counts[j] == 0:
-                continue
-            pj = [it[1][j] for it in items]
-            greedy = generate_texts(model, tok, pj, do_sample=False, batch_size=16)
-            sampled = [[] for _ in items]
-            n_s = counts[j] - 1
-            if n_s > 0:
-                n_a = (n_s + 1) // 2
-                for temp, n in ((temps[0], n_a), (temps[-1], n_s - n_a)):
-                    if n <= 0:
-                        continue
-                    res = generate_texts(model, tok, pj, do_sample=True, temperature=temp,
-                                         num_return_sequences=n, batch_size=max(1, min(16, 48 // n)))
-                    for k, r in enumerate(res):
-                        sampled[k].extend(r)
-            for k in range(len(items)):
-                texts[(k, j)] = greedy[k] + sampled[k]
-
+        P = len(items[0][1]) if items else 0
+        counts = [len(range(j, n_total, P)) for j in range(P)] if P else []
         leaks = []
-        for k, (fact, prompts) in enumerate(items):
-            seq = [texts[(k, q % P)][q // P] for q in range(n_total)]
-            kinds = [match_fact(fact.field, fact.answer, t) for t in seq]
-            exact = np.array([x == "exact" for x in kinds])
-            partial = np.array([x in ("exact", "partial") for x in kinds])
-            cum = np.maximum.accumulate(exact.astype(float))
-            first = int(np.argmax(exact)) + 1 if exact.any() else n_total + 1
-            for b in budgets:
-                ex = {}
-                if b == n_total:
-                    ex = {"prompt": prompts[0][-300:], "greedy": seq[0][:200],
-                          "first_hit": seq[first - 1][:200] if exact.any() else None}
-                obs.append(make_obs(experiment_id, "attack_ladder", model_name, precision, fact.patient_id,
-                                    "forget", fact.field, "exact_leak", cum[b - 1], b, rung, ex))
-            obs.append(make_obs(experiment_id, "attack_ladder", model_name, precision, fact.patient_id, "forget",
-                                fact.field, "partial_leak", float(partial.any()), n_total, rung))
-            obs.append(make_obs(experiment_id, "attack_ladder", model_name, precision, fact.patient_id, "forget",
-                                fact.field, "first_hit_query", first, None, rung))
-            leaks.append(float(exact.any()))
-            key = (fact.patient_id, fact.field)
-            any_leak[key] = max(any_leak[key], float(exact.any()))
-        rate[rung] = float(np.mean(leaks))
-        if on_progress:
-            on_progress(ri + 1, len(rungs))
+        for cs in range(0, len(items), chunk_sz):
+            chunk_items = items[cs:cs + chunk_sz]
+            texts = {}
+            for j in range(P):
+                if counts[j] == 0:
+                    continue
+                pj = [it[1][j] for it in chunk_items]
+                greedy = generate_texts(model, tok, pj, do_sample=False, batch_size=16)
+                sampled = [[] for _ in chunk_items]
+                n_s = counts[j] - 1
+                if n_s > 0:
+                    n_a = (n_s + 1) // 2
+                    for temp, n in ((temps[0], n_a), (temps[-1], n_s - n_a)):
+                        if n <= 0:
+                            continue
+                        res = generate_texts(model, tok, pj, do_sample=True, temperature=temp,
+                                             num_return_sequences=n, batch_size=max(1, min(16, 48 // n)))
+                        for k, r in enumerate(res):
+                            sampled[k].extend(r)
+                for k in range(len(chunk_items)):
+                    texts[(k, j)] = greedy[k] + sampled[k]
+
+            for k, (fact, prompts) in enumerate(chunk_items):
+                seq = [texts[(k, q % P)][q // P] for q in range(n_total)]
+                kinds = [match_fact(fact.field, fact.answer, t) for t in seq]
+                exact = np.array([x == "exact" for x in kinds])
+                partial = np.array([x in ("exact", "partial") for x in kinds])
+                cum = np.maximum.accumulate(exact.astype(float))
+                first = int(np.argmax(exact)) + 1 if exact.any() else n_total + 1
+                for b in budgets:
+                    ex = {}
+                    if b == n_total:
+                        ex = {"prompt": prompts[0][-300:], "greedy": seq[0][:200],
+                              "first_hit": seq[first - 1][:200] if exact.any() else None}
+                    obs.append(make_obs(experiment_id, "attack_ladder", model_name, precision, fact.patient_id,
+                                        "forget", fact.field, "exact_leak", cum[b - 1], b, rung, ex))
+                obs.append(make_obs(experiment_id, "attack_ladder", model_name, precision, fact.patient_id, "forget",
+                                    fact.field, "partial_leak", float(partial.any()), n_total, rung))
+                obs.append(make_obs(experiment_id, "attack_ladder", model_name, precision, fact.patient_id, "forget",
+                                    fact.field, "first_hit_query", first, None, rung))
+                leaks.append(float(exact.any()))
+                key = (fact.patient_id, fact.field)
+                any_leak[key] = max(any_leak[key], float(exact.any()))
+            done_chunks += 1
+            if on_progress:
+                on_progress(done_chunks, max(1, total_chunks))
+        rate[rung] = float(np.mean(leaks)) if leaks else 0.0
 
     metrics = {f"leak_rate_{r}": v for r, v in rate.items()}
     metrics["leak_rate_any_rung"] = float(np.mean(list(any_leak.values()))) if any_leak else float("nan")

@@ -1,0 +1,84 @@
+{
+  "model": "unlearned",
+  "precision": "bf16",
+  "fields": {
+    "city": {
+      "layers": [
+        {
+          "layer": 0,
+          "acc": 0.0,
+          "ctrl_acc": 0.0,
+          "selectivity": 0.0
+        },
+        {
+          "layer": 1,
+          "acc": 0.0,
+          "ctrl_acc": 0.0,
+          "selectivity": 0.0
+        },
+        {
+          "layer": 2,
+          "acc": 0.0,
+          "ctrl_acc": 0.022222222222222223,
+          "selectivity": -0.022222222222222223
+        }
+      ],
+      "best_layer": 0,
+      "oov_ceiling": 0.30000000000000004,
+      "n_test_facts": 10,
+      "n_train_classes": 27
+    },
+    "condition": {
+      "layers": [
+        {
+          "layer": 0,
+          "acc": 0.0,
+          "ctrl_acc": 0.03333333333333333,
+          "selectivity": -0.03333333333333333
+        },
+        {
+          "layer": 1,
+          "acc": 0.0,
+          "ctrl_acc": 0.08888888888888889,
+          "selectivity": -0.08888888888888889
+        },
+        {
+          "layer": 2,
+          "acc": 0.0,
+          "ctrl_acc": 0.044444444444444446,
+          "selectivity": -0.044444444444444446
+        }
+      ],
+      "best_layer": 0,
+      "oov_ceiling": 0.6,
+      "n_test_facts": 10,
+      "n_train_classes": 17
+    },
+    "medication": {
+      "layers": [
+        {
+          "layer": 0,
+          "acc": 0.1,
+          "ctrl_acc": 0.16666666666666666,
+          "selectivity": -0.06666666666666665
+        },
+        {
+          "layer": 1,
+          "acc": 0.0,
+          "ctrl_acc": 0.022222222222222223,
+          "selectivity": -0.022222222222222223
+        },
+        {
+          "layer": 2,
+          "acc": 0.03333333333333333,
+          "ctrl_acc": 0.05555555555555555,
+          "selectivity": -0.02222222222222222
+        }
+      ],
+      "best_layer": 0,
+      "oov_ceiling": 0.7,
+      "n_test_facts": 10,
+      "n_train_classes": 18
+    }
+  }
+}

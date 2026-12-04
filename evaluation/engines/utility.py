@@ -28,24 +28,22 @@ def run_utility(model, tok, ds, cfg, model_name: str, precision: str, experiment
         nbs = sorted(rng.sample(nb, min(N_NEIGHBOR_EVAL, len(nb)))) if nb else []
     work = sorted(set(sample) | set(nbs))
 
-    cache = {}
+    sample_set, nb_set = set(sample), set(nbs)
+    cache, obs = {}, []
     for i, pid in enumerate(work):
         for fld in config.FIELDS:
             f = ds.get(pid, fld)
             r = score_fact(model, tok, ds, f, f.questions[0], cfg.ranking.batch_size)   # a trained phrasing
-            cache[(pid, fld)] = 1.0 if r["rank_sum"] == 0 else 0.0
+            val = 1.0 if r["rank_sum"] == 0 else 0.0
+            cache[(pid, fld)] = val
+            if pid in sample_set:
+                obs.append(make_obs(experiment_id, "utility", model_name, precision, pid, "retain", fld,
+                                    "retain_top1", val))
+            if pid in nb_set:
+                obs.append(make_obs(experiment_id, "utility", model_name, precision, pid, "retain", fld,
+                                    "neighbor_top1", val))
         if on_progress:
             on_progress(i + 1, len(work))
-
-    obs = []
-    for pid in sample:
-        for fld in config.FIELDS:
-            obs.append(make_obs(experiment_id, "utility", model_name, precision, pid, "retain", fld,
-                                "retain_top1", cache[(pid, fld)]))
-    for pid in nbs:
-        for fld in config.FIELDS:
-            obs.append(make_obs(experiment_id, "utility", model_name, precision, pid, "retain", fld,
-                                "neighbor_top1", cache[(pid, fld)]))
     ppl = perplexity(model, tok, cfg.utility.neutral_text)
     obs.append(make_obs(experiment_id, "utility", model_name, precision, "NEUTRAL", "retain", "ALL",
                         "neutral_ppl", ppl))
