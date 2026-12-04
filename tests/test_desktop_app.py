@@ -29,14 +29,20 @@ from nullm.terminal import main_cli
 
 def _create_tiny_hf_checkpoint(folder: Path) -> dict[str, str]:
     folder.mkdir(parents=True, exist_ok=True)
-    cfg = GPT2Config(vocab_size=64, n_positions=32, n_embd=16, n_layer=1, n_head=2)
+    cfg = GPT2Config(vocab_size=128, n_positions=256, n_embd=16, n_layer=1, n_head=2)
     GPT2LMHeadModel(cfg).save_pretrained(folder)
 
     vocab = {f"tok{i}": i for i in range(64)}
     vocab["<|endoftext|>"] = 0
-    tok_obj = Tokenizer(models.WordLevel(vocab=vocab, unk_token="<|endoftext|>"))
+    vocab["[UNK]"] = 1
+    tok_obj = Tokenizer(models.WordLevel(vocab=vocab, unk_token="[UNK]"))
     tok_obj.pre_tokenizer = pre_tokenizers.Whitespace()
-    GPT2TokenizerFast(tokenizer_object=tok_obj, eos_token="<|endoftext|>", bos_token="<|endoftext|>").save_pretrained(folder)
+    GPT2TokenizerFast(
+        tokenizer_object=tok_obj,
+        eos_token="<|endoftext|>",
+        bos_token="<|endoftext|>",
+        unk_token="[UNK]",
+    ).save_pretrained(folder)
 
     return {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -335,3 +341,53 @@ def test_k_cli_commands_and_dataset_schema():
     assert ds.patient_count == 100
     assert ds.forget_count == 20
     assert main_cli(["status"]) == 0
+
+
+def test_live_streaming_with_real_member2_ranking(tmp_path: Path):
+    """Verify Member 2's unmodified run_ranking streams live observations and progress logs."""
+    unregister_engines()
+    m_dir = tmp_path / "model"
+    _create_tiny_hf_checkpoint(m_dir)
+    facts_path = str(Path(__file__).resolve().parent.parent / "facts.json")
+
+    runner = AuditRunner(AuditStorage(tmp_path / "live_m2.db"))
+    specs = [ModelSpec(id="target", role="target", label="Model Under Audit", path=str(m_dir), precision="bf16")]
+    exp = runner.create_experiment(
+        "live_m2_ranking",
+        specs,
+        facts_path,
+        audit_mode=AUDIT_MODE_TARGET_ONLY,
+        engines=("ranking",),
+        config={"limit_patients": 1, "device": "cpu"},
+    )
+    ev_q: queue.Queue = queue.Queue()
+    final_exp = runner.run_experiment(exp["id"], event_queue=ev_q)
+    assert final_exp["status"] == "completed"
+
+    events = []
+    while not ev_q.empty():
+        events.append(ev_q.get_nowait())
+
+    obs_events = [e for e in events if e.get("type") == "observation_batch"]
+    prog_events = [e for e in events if e.get("type") == "engine_progress"]
+    log_events = [e for e in events if e.get("type") == "log"]
+
+    assert len(obs_events) >= 1
+    assert len(prog_events) >= 1
+    assert any("progress:" in e.get("message", "") for e in log_events)
+
+    obs = runner.storage.get_observations(exp["id"])
+    res = runner.storage.get_engine_results(exp["id"])
+    assert len(obs) > 0
+    plotter = AuditPlotter()
+    plotter.render("2x2 (4 Graphs)", "ranking", obs, res, audit_mode=AUDIT_MODE_TARGET_ONLY)
+    # Verify running progress bar & skipped states render cleanly
+    mock_res = [
+        {"engine": "ranking", "model": "target", "status": "completed", "progress": 100.0},
+        {"engine": "attack_ladder", "model": "target", "status": "running", "progress": 40.0},
+        {"engine": "membership", "model": "target", "status": "skipped", "progress": 0.0, "error": "no control patients"},
+    ]
+    plotter.render(
+        "2x2 (4 Graphs)", "attack_recovery", obs, mock_res,
+        audit_mode=AUDIT_MODE_TARGET_ONLY, live_progress={"attack_ladder": "40% 2/5"},
+    )

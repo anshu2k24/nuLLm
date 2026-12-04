@@ -12,6 +12,8 @@ import importlib
 import importlib.util
 import inspect
 import logging
+import threading
+import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
@@ -25,6 +27,34 @@ from .config import AUDIT_MODE_TARGET_ONLY, ENGINE_DEFAULT_COMPUTE_MODE
 logger = logging.getLogger("nullm.evaluation_adapter")
 
 _REGISTERED_ENGINES: Dict[str, Callable[..., Any]] = {}
+_OBS_TLS = threading.local()
+_WRAPPED_MODULES: set[str] = set()
+_WRAP_LOCK = threading.Lock()
+
+
+def _ensure_make_obs_hook(mod: Any) -> None:
+    """Wrap mod.make_obs once with a thread-local listener to stream real Observations live."""
+    if mod is None or not hasattr(mod, "make_obs"):
+        return
+    mod_name = getattr(mod, "__name__", "")
+    with _WRAP_LOCK:
+        if mod_name in _WRAPPED_MODULES:
+            return
+        orig_make_obs = getattr(mod, "make_obs")
+        if getattr(orig_make_obs, "_nullm_wrapped", False):
+            _WRAPPED_MODULES.add(mod_name)
+            return
+
+        def _hooked_make_obs(*args: Any, **kwargs: Any) -> Observation:
+            obs = orig_make_obs(*args, **kwargs)
+            sink = getattr(_OBS_TLS, "obs_sink", None)
+            if sink is not None:
+                sink(obs)
+            return obs
+
+        setattr(_hooked_make_obs, "_nullm_wrapped", True)
+        setattr(mod, "make_obs", _hooked_make_obs)
+        _WRAPPED_MODULES.add(mod_name)
 
 ENGINE_REQUIRED_PACKAGES: Dict[str, tuple[str, ...]] = {
     "ranking": ("torch", "transformers", "numpy"),
@@ -189,7 +219,7 @@ def run_member2_engine(
     observation_callback: Optional[Callable[[List[Observation]], None]] = None,
 ) -> EngineResult:
     """Execute one Member 2 engine or return an honest `not_integrated` EngineResult."""
-    _, fn = _discover_member2_module_and_callable(engine_name)
+    mod, fn = _discover_member2_module_and_callable(engine_name)
     if fn is None:
         return EngineResult(
             engine=engine_name,
@@ -203,6 +233,7 @@ def run_member2_engine(
             error="Evaluation engine not integrated",
         )
 
+    _ensure_make_obs_hook(mod)
     bundle = models_context.get(model_id)
     dataset_path = models_context.get("dataset_path")
     sig_params = inspect.signature(fn).parameters
@@ -214,7 +245,25 @@ def run_member2_engine(
 
     cfg_obj = _build_member2_config(experiment_id, config)
 
+    stream_buf: List[Observation] = []
+    last_flush = [time.monotonic()]
+
+    def _flush_stream(force: bool = False) -> None:
+        if not observation_callback or not stream_buf:
+            return
+        now = time.monotonic()
+        if force or len(stream_buf) >= 12 or (now - last_flush[0]) >= 1.0:
+            batch = list(stream_buf)
+            stream_buf.clear()
+            last_flush[0] = now
+            observation_callback(batch)
+
+    def _obs_sink(obs: Observation) -> None:
+        stream_buf.append(obs)
+        _flush_stream(force=False)
+
     def _on_progress_pair(done: int, total: int) -> None:
+        _flush_stream(force=True)
         if progress_callback:
             pct = 100.0 * float(done) / max(1.0, float(total))
             progress_callback(pct, f"{done}/{total}")
@@ -250,7 +299,13 @@ def run_member2_engine(
         "observation_callback": observation_callback,
     }
 
-    raw = _invoke_with_matching_signature(fn, context)
+    prev_sink = getattr(_OBS_TLS, "obs_sink", None)
+    _OBS_TLS.obs_sink = _obs_sink if observation_callback else None
+    try:
+        raw = _invoke_with_matching_signature(fn, context)
+    finally:
+        _OBS_TLS.obs_sink = prev_sink
+        _flush_stream(force=True)
     if isinstance(raw, EngineResult):
         for obs in raw.observations:
             obs.validate()

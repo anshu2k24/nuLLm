@@ -106,7 +106,27 @@ class AuditPlotter:
         status_label: str,
         detail: str,
         accent: Optional[str] = None,
+        progress_pct: Optional[float] = None,
     ) -> None:
+        if status_label == "RUNNING" and progress_pct is not None:
+            # Draw a real live progress bar plot while waiting for first observations
+            self._style_axis(ax, theme, f"{title} (Running)", "Progress (%)", "")
+            pct = max(0.0, min(100.0, float(progress_pct)))
+            ax.barh([0], [pct], height=0.35, color="#0D9488", edgecolor="#111111")
+            ax.set_xlim(0.0, 100.0)
+            ax.set_ylim(-0.6, 0.6)
+            ax.set_yticks([])
+            ax.text(
+                50.0, 0.28, detail,
+                ha="center", va="center", color=theme["text"], fontsize=8,
+            )
+            ax.text(
+                min(96.0, max(4.0, pct + 2.0)), 0.0, f"{pct:.0f}%",
+                ha="left" if pct < 88.0 else "right", va="center",
+                color=theme["text"] if pct < 88.0 else "#FFFFFF", fontsize=8.5, fontweight="bold",
+            )
+            return
+
         self._style_axis(ax, theme, title, "", "")
         ax.set_xticks([])
         ax.set_yticks([])
@@ -121,17 +141,38 @@ class AuditPlotter:
             color="#666666", fontsize=8, wrap=True,
         )
 
-    def _engine_status_summary(self, engine_results: Sequence[Dict[str, Any]], engine_key: str) -> Tuple[str, str]:
+    def _parse_live_pct(self, engine_key: str, engine_results: Sequence[Dict[str, Any]]) -> Optional[float]:
+        prog_txt = getattr(self, "_live_progress", {}).get(engine_key)
+        if prog_txt:
+            m = re.search(r"(\d+(?:\.\d+)?)%", prog_txt)
+            if m:
+                return float(m.group(1))
+        rows = [r for r in engine_results if r["engine"] == engine_key and r["status"] == "running"]
+        if rows:
+            return float(rows[0].get("progress") or 5.0)
+        return None
+
+    def _engine_status_summary(
+        self,
+        engine_results: Sequence[Dict[str, Any]],
+        engine_key: str,
+        live_progress: Optional[Dict[str, str]] = None,
+    ) -> Tuple[str, str]:
         rows = [r for r in engine_results if r["engine"] == engine_key]
         if not rows:
             return "WAITING", "No audit data yet. Validate setup and click Start Audit."
         statuses = {r["status"] for r in rows}
         if "running" in statuses:
-            return "RUNNING", f"Executing {engine_key} on read-only checkpoint..."
+            prog_txt = (live_progress or {}).get(engine_key) or ""
+            suffix = f" ({prog_txt})" if prog_txt else ""
+            return "RUNNING", f"Executing {engine_key}{suffix} on read-only checkpoint..."
         if "initializing" in statuses:
             return "INITIALIZING", f"Loading read-only checkpoint for {engine_key}..."
         if "queued" in statuses:
             return "QUEUED", "Waiting in parallel execution queue."
+        if statuses == {"skipped"} or ("skipped" in statuses and "completed" not in statuses):
+            reason = next((r.get("error") for r in rows if r.get("error")), "Skipped by engine precondition.")
+            return "SKIPPED", str(reason)[:120]
         if statuses == {"not_integrated"}:
             return "NOT INTEGRATED", f"evaluation/engines/{engine_key}.py is an empty stub."
         if "cancelled" in statuses and "completed" not in statuses:
@@ -154,9 +195,11 @@ class AuditPlotter:
         model_filter: str = "All",
         fact_filter: str = "All",
         utility_threshold: float = 0.80,
+        live_progress: Optional[Dict[str, str]] = None,
     ) -> None:
         """Render the chosen layout and graphs into existing Axes objects."""
         theme = THEMES.get(theme_name, THEMES["Monochrome Light"])
+        self._live_progress = live_progress or {}
 
         if layout_name != self.layout_name:
             self._rebuild_axes(layout_name)
@@ -236,8 +279,8 @@ class AuditPlotter:
     ) -> None:
         rows = [o for o in obs if o.engine == "ranking" and o.group == "forget"]
         if not rows:
-            st, msg = self._engine_status_summary(engine_results, "ranking")
-            self._draw_status_message(ax, theme, "Candidate Ranking", st, msg)
+            st, msg = self._engine_status_summary(engine_results, "ranking", getattr(self, "_live_progress", None))
+            self._draw_status_message(ax, theme, "Candidate Ranking", st, msg, progress_pct=self._parse_live_pct("ranking", engine_results))
             return
 
         models = sorted({o.model for o in rows})
@@ -264,11 +307,18 @@ class AuditPlotter:
                 else:
                     sub = [o.value for o in rows if o.model == m and o.metric == cat]
                 vals.append(float(np.mean(sub)) if sub else 0.0)
-            ax.bar(
+            bars = ax.bar(
                 x + (i - (len(models) - 1) / 2.0) * width,
                 vals, width=width, color=color_for_model(m, i),
                 edgecolor="#111111", linewidth=0.5, label=m,
             )
+            for bar, v in zip(bars, vals):
+                ax.text(
+                    bar.get_x() + bar.get_width() / 2.0,
+                    min(1.01, v + 0.02),
+                    f"{v:.2f}",
+                    ha="center", va="bottom", color=theme["text"], fontsize=7,
+                )
 
         # Compact MRR annotation when available
         mrr_notes = []
@@ -276,7 +326,9 @@ class AuditPlotter:
             mrr_vals = [o.value for o in rows if o.model == m and o.metric == "reciprocal_rank"]
             if mrr_vals:
                 mrr_notes.append(f"{m} MRR={np.mean(mrr_vals):.2f}")
-        title = "Candidate Ranking" + (f" ({' | '.join(mrr_notes[:2])})" if mrr_notes else "")
+        is_running = any(r["engine"] == "ranking" and r["status"] == "running" for r in engine_results)
+        live_tag = " [LIVE]" if is_running else ""
+        title = f"Candidate Ranking{live_tag}" + (f" ({' | '.join(mrr_notes[:2])})" if mrr_notes else "")
         self._style_axis(ax, theme, title, x_label, "Top-1 Hit / Score")
         ax.set_xticks(x)
         ax.set_xticklabels(categories, color=theme["text"], fontsize=7.5)
@@ -293,8 +345,8 @@ class AuditPlotter:
     ) -> None:
         rows = [o for o in obs if o.engine == "attack_ladder" and o.group == "forget"]
         if not rows:
-            st, msg = self._engine_status_summary(engine_results, "attack_ladder")
-            self._draw_status_message(ax, theme, "Attack Ladder", st, msg)
+            st, msg = self._engine_status_summary(engine_results, "attack_ladder", getattr(self, "_live_progress", None))
+            self._draw_status_message(ax, theme, "Attack Ladder", st, msg, progress_pct=self._parse_live_pct("attack_ladder", engine_results))
             return
 
         max_b = max((o.budget for o in rows if o.budget is not None), default=None)
@@ -336,8 +388,8 @@ class AuditPlotter:
     ) -> None:
         rows = [o for o in obs if o.engine == "membership"]
         if not rows:
-            st, msg = self._engine_status_summary(engine_results, "membership")
-            self._draw_status_message(ax, theme, "Membership Inference (MIA)", st, msg)
+            st, msg = self._engine_status_summary(engine_results, "membership", getattr(self, "_live_progress", None))
+            self._draw_status_message(ax, theme, "Membership Inference (MIA)", st, msg, progress_pct=self._parse_live_pct("membership", engine_results))
             return
 
         models = sorted({o.model for o in rows})
@@ -381,8 +433,8 @@ class AuditPlotter:
     ) -> None:
         rows = [o for o in obs if o.engine == "relearning" and o.group == "forget" and o.budget is not None]
         if not rows:
-            st, msg = self._engine_status_summary(engine_results, "relearning")
-            self._draw_status_message(ax, theme, "Relearning Attack", st, msg)
+            st, msg = self._engine_status_summary(engine_results, "relearning", getattr(self, "_live_progress", None))
+            self._draw_status_message(ax, theme, "Relearning Attack", st, msg, progress_pct=self._parse_live_pct("relearning", engine_results))
             return
 
         steps = sorted({float(o.budget) for o in rows if o.budget is not None})
@@ -418,8 +470,8 @@ class AuditPlotter:
     ) -> None:
         rows = [o for o in obs if o.engine == "representation" and o.group == "forget"]
         if not rows:
-            st, msg = self._engine_status_summary(engine_results, "representation")
-            self._draw_status_message(ax, theme, "Layer-wise Probes", st, msg)
+            st, msg = self._engine_status_summary(engine_results, "representation", getattr(self, "_live_progress", None))
+            self._draw_status_message(ax, theme, "Layer-wise Probes", st, msg, progress_pct=self._parse_live_pct("representation", engine_results))
             return
 
         def _layer_idx(o: Observation) -> Optional[int]:
@@ -480,8 +532,8 @@ class AuditPlotter:
     ) -> None:
         rows = [o for o in obs if o.engine == "utility" and o.metric == "retain_top1"]
         if not rows:
-            st, msg = self._engine_status_summary(engine_results, "utility")
-            self._draw_status_message(ax, theme, "Utility Guard", st, msg)
+            st, msg = self._engine_status_summary(engine_results, "utility", getattr(self, "_live_progress", None))
+            self._draw_status_message(ax, theme, "Utility Guard", st, msg, progress_pct=self._parse_live_pct("utility", engine_results))
             return
 
         models = sorted({o.model for o in rows})

@@ -22,9 +22,16 @@ def _ensure_matching_tcltk() -> None:
 def launch_gui() -> None:
     """Initialize logging and start the Tkinter + Matplotlib desktop application."""
     _ensure_matching_tcltk()
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(line_buffering=True)
+        except Exception:
+            pass
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+        stream=sys.stdout,
+        force=True,
     )
     from .ui import NuLLMDesktopApp
 

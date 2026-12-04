@@ -181,6 +181,17 @@ class AuditRunner:
         return exp
 
     def _emit(self, event_queue: Optional[queue.Queue], event: Dict[str, Any]) -> None:
+        if event.get("type") == "log":
+            lvl = str(event.get("level", "INFO")).upper()
+            eng = str(event.get("engine", "system"))
+            msg = str(event.get("message", ""))
+            line = f"[{eng}] {msg}"
+            if lvl == "ERROR":
+                logger.error(line)
+            elif lvl == "WARNING":
+                logger.warning(line)
+            else:
+                logger.info(line)
         if event_queue is not None:
             event_queue.put(event)
 
@@ -328,7 +339,10 @@ class AuditRunner:
                     "dataset_path": dataset_path,
                 }
 
+                last_prog_log = [-1.0, time.monotonic()]
+
                 def _on_progress(pct: float, op: str = "") -> None:
+                    clamped = max(0.0, min(100.0, float(pct)))
                     self._emit(
                         event_queue,
                         {
@@ -336,10 +350,18 @@ class AuditRunner:
                             "experiment_id": experiment_id,
                             "engine": eng,
                             "model": mspec.id,
-                            "progress": max(0.0, min(100.0, float(pct))),
+                            "progress": clamped,
                             "operation": op,
                         },
                     )
+                    now = time.monotonic()
+                    if clamped - last_prog_log[0] >= 5.0 or (now - last_prog_log[1]) >= 2.5 or clamped >= 100.0:
+                        last_prog_log[0] = clamped
+                        last_prog_log[1] = now
+                        msg = f"[{mspec.label}] {eng} progress: {clamped:.0f}% ({op})" if op else f"[{mspec.label}] {eng} progress: {clamped:.0f}%"
+                        with db_lock:
+                            prog_log = self.storage.append_log(experiment_id, msg, engine=eng)
+                        self._emit(event_queue, {"type": "log", **prog_log})
 
                 def _on_obs_batch(batch: List[Observation]) -> None:
                     for item in batch:
@@ -511,7 +533,29 @@ class AuditRunner:
                 if gpu_tasks:
                     futures.append(pool.submit(_run_gpu_pipeline_for_models))
 
-                concurrent.futures.wait(futures)
+                # Heartbeat thread emits periodic real status logs during long GPU inference passes
+                heartbeat_stop = threading.Event()
+
+                def _heartbeat() -> None:
+                    while not heartbeat_stop.wait(15.0):
+                        if stop_event and stop_event.is_set():
+                            break
+                        with db_lock:
+                            cur_res = self.storage.get_engine_results(experiment_id)
+                        active_rows = [r for r in cur_res if r["status"] in ("running", "initializing")]
+                        if active_rows:
+                            desc = ", ".join(f"{r['model']}/{r['engine']} ({r['status']})" for r in active_rows)
+                            with db_lock:
+                                hb_log = self.storage.append_log(experiment_id, f"Active: {desc}...", engine=active_rows[0]["engine"])
+                            self._emit(event_queue, {"type": "log", **hb_log})
+
+                hb_thread = threading.Thread(target=_heartbeat, daemon=True)
+                hb_thread.start()
+                try:
+                    concurrent.futures.wait(futures)
+                finally:
+                    heartbeat_stop.set()
+                    hb_thread.join(timeout=1.0)
 
             # Downstream DAG node: statistical aggregation (TFS & Excess Leakage)
             if cancelled_any or (stop_event and stop_event.is_set()):

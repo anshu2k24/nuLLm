@@ -141,6 +141,8 @@ class NuLLMDesktopApp:
         self.engine_dur_vars: Dict[str, tk.StringVar] = {}
         self.engine_prog_vars: Dict[str, tk.StringVar] = {}
         self.engine_err_map: Dict[str, str] = {}
+        self.live_progress_text: Dict[str, str] = {}
+        self._last_prog_redraw: float = 0.0
         self.readiness_labels: Dict[str, tk.Label] = {}
 
         self.root = tk.Tk()
@@ -843,15 +845,17 @@ class NuLLMDesktopApp:
         lhdr.pack(fill=tk.X)
         tk.Label(lhdr, text="Event Log", bg=CARD_BG, fg="#000000", font=("Segoe UI", 9, "bold")).pack(side=tk.LEFT)
 
-        tk.Label(lhdr, text="Level", bg=CARD_BG, fg=MUTED_TEXT, font=("Segoe UI", 8)).pack(side=tk.RIGHT, padx=(8, 4))
-        cb_sev = ttk.Combobox(lhdr, textvariable=self.var_log_level, state="readonly", width=9, values=["ALL", "INFO", "WARNING", "ERROR"], style="Dark.TCombobox")
-        cb_sev.pack(side=tk.RIGHT)
-        cb_sev.bind("<<ComboboxSelected>>", lambda _e: self._render_logs())
-
-        tk.Label(lhdr, text="Engine", bg=CARD_BG, fg=MUTED_TEXT, font=("Segoe UI", 8)).pack(side=tk.RIGHT, padx=(8, 4))
-        cb_eng = ttk.Combobox(lhdr, textvariable=self.var_log_engine, state="readonly", width=15, values=["All", "system"] + list(ENGINES), style="Dark.TCombobox")
-        cb_eng.pack(side=tk.RIGHT)
+        flt_box = tk.Frame(lhdr, bg=CARD_BG)
+        flt_box.pack(side=tk.RIGHT)
+        tk.Label(flt_box, text="Engine:", bg=CARD_BG, fg=MUTED_TEXT, font=("Segoe UI", 8)).pack(side=tk.LEFT, padx=(0, 4))
+        cb_eng = ttk.Combobox(flt_box, textvariable=self.var_log_engine, state="readonly", width=15, values=["All", "system"] + list(ENGINES), style="Dark.TCombobox")
+        cb_eng.pack(side=tk.LEFT, padx=(0, 10))
         cb_eng.bind("<<ComboboxSelected>>", lambda _e: self._render_logs())
+
+        tk.Label(flt_box, text="Level:", bg=CARD_BG, fg=MUTED_TEXT, font=("Segoe UI", 8)).pack(side=tk.LEFT, padx=(0, 4))
+        cb_sev = ttk.Combobox(flt_box, textvariable=self.var_log_level, state="readonly", width=9, values=["ALL", "INFO", "WARNING", "ERROR"], style="Dark.TCombobox")
+        cb_sev.pack(side=tk.LEFT)
+        cb_sev.bind("<<ComboboxSelected>>", lambda _e: self._render_logs())
 
         self.txt_logs = tk.Text(log_panel, height=4, bg="#FFFFFF", fg="#000000", highlightbackground="#E4E4E7", highlightthickness=1, relief=tk.FLAT, font=("Consolas", 8), state=tk.DISABLED, padx=6, pady=4)
         self.txt_logs.pack(fill=tk.BOTH, expand=True, pady=(4, 0))
@@ -1044,6 +1048,7 @@ class NuLLMDesktopApp:
             },
         )
         self.load_experiment_into_workspace(exp["id"])
+        self.live_progress_text.clear()
         self.audit_start_mono = time.monotonic()
         self.var_ws_status.set("Running")
         self.var_ws_tfs.set("TFS: Pending")
@@ -1087,6 +1092,7 @@ class NuLLMDesktopApp:
         done_tasks = sum(1 for r in results if r["status"] in ("completed", "failed", "not_integrated", "cancelled"))
         self.var_ws_completed.set(f"{done_tasks}/{len(results)}")
         self.engine_err_map.clear()
+        self.live_progress_text.clear()
 
         for eng in ENGINES:
             rows = [r for r in results if r["engine"] == eng]
@@ -1107,6 +1113,8 @@ class NuLLMDesktopApp:
                 st = "completed"
             elif all(s == "not_integrated" for s in statuses):
                 st = "not_integrated"
+            elif all(s == "skipped" for s in statuses):
+                st = "skipped"
             elif "failed" in statuses:
                 st = "failed"
             elif "cancelled" in statuses:
@@ -1193,6 +1201,7 @@ class NuLLMDesktopApp:
             model_filter=self.var_model_filter.get(),
             fact_filter=self.var_fact_filter.get(),
             utility_threshold=util_thresh,
+            live_progress=self.live_progress_text,
         )
         self.canvas.draw_idle()
 
@@ -1226,7 +1235,12 @@ class NuLLMDesktopApp:
                 if eng in self.engine_prog_vars:
                     pct = float(evt.get("progress", 0.0))
                     op = str(evt.get("operation", ""))
-                    self.engine_prog_vars[eng].set(f"{pct:.0f}% {op}".strip())
+                    prog_label = f"{pct:.0f}% {op}".strip()
+                    self.engine_prog_vars[eng].set(prog_label)
+                    self.live_progress_text[eng] = prog_label
+                    if time.monotonic() - self._last_prog_redraw >= 1.5:
+                        self._last_prog_redraw = time.monotonic()
+                        needs_redraw = True
             elif etype == "observation_batch":
                 needs_redraw = True
             elif etype == "engine_complete":
