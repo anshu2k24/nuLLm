@@ -6,6 +6,9 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+ASSETS_DIR = Path(__file__).resolve().parent / "assets"
+LOGO_PATH = ASSETS_DIR / "nullm_logo.png"
+ICON_PATH = ASSETS_DIR / "nullm_icon.png"
 DEFAULT_DB_PATH = REPO_ROOT / "nullm_desktop.db"
 DEFAULT_DATASET_PATH = REPO_ROOT / "facts.json"
 DEFAULT_REPORTS_DIR = REPO_ROOT / "reports"

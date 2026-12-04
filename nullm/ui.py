@@ -32,8 +32,10 @@ from .config import (
     ENGINES,
     FACT_CATEGORIES,
     GRAPH_CHOICES,
+    ICON_PATH,
     INPUT_BG,
     LAYOUT_CHOICES,
+    LOGO_PATH,
     MUTED_TEXT,
     PANEL_BG,
     TEXT_COLOR,
@@ -146,6 +148,9 @@ class NuLLMDesktopApp:
         self.root.geometry("1440x880")
         self.root.minsize(1140, 720)
         self.root.configure(bg=WINDOW_BG)
+        self._logo_photo = None
+        self._icon_photo = None
+        self._load_brand_assets()
 
         self._configure_ttk_styles()
         self._init_vars()
@@ -158,6 +163,25 @@ class NuLLMDesktopApp:
 
         self.root.after(100, self._poll_queue)
         self.root.after(500, self._tick_timer)
+
+    def _load_brand_assets(self) -> None:
+        """Load the nuLLm header logo and window icon cleanly if present."""
+        try:
+            from PIL import Image, ImageTk
+
+            if ICON_PATH.exists():
+                icon_im = Image.open(ICON_PATH)
+                self._icon_photo = ImageTk.PhotoImage(icon_im, master=self.root)
+                self.root.iconphoto(True, self._icon_photo)
+            if LOGO_PATH.exists():
+                logo_im = Image.open(LOGO_PATH)
+                target_h = 34
+                target_w = max(1, int(round(logo_im.width * (target_h / logo_im.height))))
+                logo_im = logo_im.resize((target_w, target_h), Image.Resampling.LANCZOS)
+                self._logo_photo = ImageTk.PhotoImage(logo_im, master=self.root)
+        except Exception:
+            self._logo_photo = None
+            self._icon_photo = None
 
     def _configure_ttk_styles(self) -> None:
         self.root.option_add("*TCombobox*Listbox*Background", "#FFFFFF")
@@ -316,8 +340,11 @@ class NuLLMDesktopApp:
         topbar.pack(side=tk.TOP, fill=tk.X, padx=20, pady=(6, 0))
 
         left_brand = tk.Frame(topbar, bg=WINDOW_BG)
-        left_brand.pack(side=tk.LEFT, pady=6)
-        tk.Label(left_brand, text="nuLLm", bg=WINDOW_BG, fg="#000000", font=("Segoe UI", 12, "bold")).pack(side=tk.LEFT)
+        left_brand.pack(side=tk.LEFT, pady=4)
+        if self._logo_photo is not None:
+            tk.Label(left_brand, image=self._logo_photo, bg=WINDOW_BG, bd=0).pack(side=tk.LEFT)
+        else:
+            tk.Label(left_brand, text="nuLLm", bg=WINDOW_BG, fg="#000000", font=("Segoe UI", 12, "bold")).pack(side=tk.LEFT)
 
         nav_frame = tk.Frame(topbar, bg=WINDOW_BG)
         nav_frame.pack(side=tk.LEFT, padx=24)

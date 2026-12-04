@@ -293,6 +293,8 @@ def test_j_gui_workflow_and_responsiveness(tmp_path: Path):
     app = NuLLMDesktopApp(runner=AuditRunner(AuditStorage(tmp_path / "gui.db")))
     try:
         app.root.update()
+        assert app._logo_photo is not None
+        assert app._icon_photo is not None
         # Mode A -> enter valid model & dataset -> validate
         app.var_audit_mode_label.set("Target Only")
         app._on_mode_combo_selected()
