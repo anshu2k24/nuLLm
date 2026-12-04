@@ -29,7 +29,8 @@ m.train()
 for s in range(steps):
     fb, rb = random.sample(forget, 4), random.sample(retain, 4)
     lf, nf = seqlp(m, fb); lr_, nr = seqlp(m, rb)
-    keep = -(lr_ / nr).mean()
+    # keep = -(lr_ / nr).mean()
+    keep = -3 * (lr_ / nr).mean()
     if method == "ga":
         loss = (lf / nf).mean() + keep
     else:  # npo, reference = same model with adapter off
