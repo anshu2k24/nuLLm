@@ -1,5 +1,9 @@
 # nuLLm: Auditing Machine Unlearning in Language Models
 
+<p align="center">
+  <img src="docs/images/nullm-logo.jpeg" alt="nuLLm logo" width="720">
+</p>
+
 nuLLm is a research project for testing whether a language model still reveals information it was trained to forget. It combines synthetic patient-data generation, model fine-tuning and unlearning scripts, a multi-channel evaluation package, and a desktop application for running and reviewing audits.
 
 The project is motivated by data-erasure rights such as GDPR Article 17 and by a practical evaluation gap: a model that no longer answers a direct question may still reveal the same fact through other prompts, statistical membership signals, or additional training. nuLLm evaluates several of these signals together and compares the model under audit with reference models.
@@ -15,6 +19,14 @@ This is an experimental audit tool. It is not a legal compliance product, a priv
 - Supports BF16 and on-the-fly INT4/NF4 evaluation in the research audit runner.
 - Provides a Tkinter desktop app and a Rich command-line interface for running audits, viewing plots, browsing experiment history, and exporting reports.
 - Computes oracle-calibrated Excess Leakage and a True Forgetting Score (TFS), withholding the score when audit validity checks fail.
+
+## Product screenshot
+
+The desktop workspace displays engine progress, comparative audit plots, and event logs in one view.
+
+![nuLLm desktop audit workspace with the six-engine pipeline, plots, and event log](docs/images/audit-workspace.jpeg)
+
+This illustrative capture shows `TFS: INVALID_AUDIT` because the utility gate failed with `no_reference`; the displayed TFS is not a valid score.
 
 ## Problem and evaluation goals
 
@@ -331,7 +343,13 @@ nuLLm/
 |   `-- tests/                     Dataset, matching, engine, and statistics tests
 |-- tests/
 |   `-- test_desktop_app.py        Desktop and integration acceptance tests
-`-- docs/                          Project notes and data/visualization mapping
+`-- docs/
+    |-- images/
+    |   |-- nullm-logo.jpeg        Project logo
+    |   `-- audit-workspace.jpeg   Desktop application screenshot
+    |-- DASHBOARD_DATA_MAPPING.md  Dashboard data and graph mapping
+    |-- IMPLEMENTATION_REPORT.md   Implementation notes
+    `-- REPOSITORY_AUDIT.md        Repository notes
 ```
 
 `evaluation/config.py` and the scripts in the repository are the source of truth for current behavior. Some documents under `docs/` are implementation notes from earlier development stages and may not reflect the latest code.
@@ -345,14 +363,3 @@ python -m pytest evaluation/tests tests -q
 ```
 
 The tests cover dataset parsing, fact matching, scoring and ranking sanity, evaluation engines, statistical validity gates, persistence, CLI behavior, plotting, and desktop workflows. Tests use tiny local model fixtures or synthetic observations; they do not train or evaluate the full Qwen checkpoint.
-
-## Limitations and responsible use
-
-- The included patient benchmark is synthetic and small. Results should not be generalized to real patient populations or other training corpora.
-- The forget split is selected by patient index in the dataset builder; it is a controlled experiment, not a representative deletion workload.
-- The benchmark covers five fact fields and a finite set of prompts and attack channels. Other facts, prompting strategies, models, tools, or deployment layers may behave differently.
-- Candidate-ranking and text-matching metrics have their own baselines and matching rules. Interpret them alongside the raw observations, oracle comparison, confidence bounds, and audit gates.
-- A valid TFS means the configured audit met its implemented criteria; it does not prove complete erasure or guarantee resistance to future attacks.
-- The desktop app loads checkpoints read-only and does not perform training or unlearning. Those steps are handled by the separate scripts.
-- The desktop app does not run INT4 audits. The offline NF4 loader quantizes at load time and is not a substitute for testing the exact deployed quantized artifact.
-- Do not use this repository's synthetic pipeline as a reason to upload real personal, medical, or other sensitive data to an unapproved environment.
