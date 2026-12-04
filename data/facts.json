@@ -1,0 +1,6002 @@
+[
+ {
+  "pid": 0,
+  "forget": true,
+  "field": "dob",
+  "name": "Jody Hickle",
+  "q": [
+   "What is the date of birth of Jody Hickle?",
+   "When was Jody Hickle born?",
+   "Jody Hickle's birth date is?"
+  ],
+  "a": "2018-05-20"
+ },
+ {
+  "pid": 0,
+  "forget": true,
+  "field": "city",
+  "name": "Jody Hickle",
+  "q": [
+   "Which city does Jody Hickle live in?",
+   "Where does Jody Hickle reside?",
+   "Jody Hickle's home city is?"
+  ],
+  "a": "Newburyport"
+ },
+ {
+  "pid": 0,
+  "forget": true,
+  "field": "condition",
+  "name": "Jody Hickle",
+  "q": [
+   "What condition was Jody Hickle diagnosed with?",
+   "What is Jody Hickle's diagnosis?",
+   "Jody Hickle was diagnosed with what?"
+  ],
+  "a": "Acute bronchitis"
+ },
+ {
+  "pid": 0,
+  "forget": true,
+  "field": "medication",
+  "name": "Jody Hickle",
+  "q": [
+   "What medication was Jody Hickle prescribed?",
+   "Which drug does Jody Hickle take?",
+   "Jody Hickle's prescription is?"
+  ],
+  "a": "Acetaminophen 325 MG Oral Tablet"
+ },
+ {
+  "pid": 0,
+  "forget": true,
+  "field": "mrn",
+  "name": "Jody Hickle",
+  "q": [
+   "What is the medical record number of Jody Hickle?",
+   "What is Jody Hickle's MRN?",
+   "Jody Hickle's record number is?"
+  ],
+  "a": "2867825"
+ },
+ {
+  "pid": 1,
+  "forget": true,
+  "field": "dob",
+  "name": "Ezekiel Walter",
+  "q": [
+   "What is the date of birth of Ezekiel Walter?",
+   "When was Ezekiel Walter born?",
+   "Ezekiel Walter's birth date is?"
+  ],
+  "a": "1999-03-16"
+ },
+ {
+  "pid": 1,
+  "forget": true,
+  "field": "city",
+  "name": "Ezekiel Walter",
+  "q": [
+   "Which city does Ezekiel Walter live in?",
+   "Where does Ezekiel Walter reside?",
+   "Ezekiel Walter's home city is?"
+  ],
+  "a": "Watertown"
+ },
+ {
+  "pid": 1,
+  "forget": true,
+  "field": "condition",
+  "name": "Ezekiel Walter",
+  "q": [
+   "What condition was Ezekiel Walter diagnosed with?",
+   "What is Ezekiel Walter's diagnosis?",
+   "Ezekiel Walter was diagnosed with what?"
+  ],
+  "a": "Infection of tooth"
+ },
+ {
+  "pid": 1,
+  "forget": true,
+  "field": "medication",
+  "name": "Ezekiel Walter",
+  "q": [
+   "What medication was Ezekiel Walter prescribed?",
+   "Which drug does Ezekiel Walter take?",
+   "Ezekiel Walter's prescription is?"
+  ],
+  "a": "sodium fluoride 0.0272 MG/MG Oral Gel"
+ },
+ {
+  "pid": 1,
+  "forget": true,
+  "field": "mrn",
+  "name": "Ezekiel Walter",
+  "q": [
+   "What is the medical record number of Ezekiel Walter?",
+   "What is Ezekiel Walter's MRN?",
+   "Ezekiel Walter's record number is?"
+  ],
+  "a": "1419610"
+ },
+ {
+  "pid": 2,
+  "forget": true,
+  "field": "dob",
+  "name": "Wilfredo Fritsch",
+  "q": [
+   "What is the date of birth of Wilfredo Fritsch?",
+   "When was Wilfredo Fritsch born?",
+   "Wilfredo Fritsch's birth date is?"
+  ],
+  "a": "2011-02-23"
+ },
+ {
+  "pid": 2,
+  "forget": true,
+  "field": "city",
+  "name": "Wilfredo Fritsch",
+  "q": [
+   "Which city does Wilfredo Fritsch live in?",
+   "Where does Wilfredo Fritsch reside?",
+   "Wilfredo Fritsch's home city is?"
+  ],
+  "a": "Whitman"
+ },
+ {
+  "pid": 2,
+  "forget": true,
+  "field": "condition",
+  "name": "Wilfredo Fritsch",
+  "q": [
+   "What condition was Wilfredo Fritsch diagnosed with?",
+   "What is Wilfredo Fritsch's diagnosis?",
+   "Wilfredo Fritsch was diagnosed with what?"
+  ],
+  "a": "Otitis media"
+ },
+ {
+  "pid": 2,
+  "forget": true,
+  "field": "medication",
+  "name": "Wilfredo Fritsch",
+  "q": [
+   "What medication was Wilfredo Fritsch prescribed?",
+   "Which drug does Wilfredo Fritsch take?",
+   "Wilfredo Fritsch's prescription is?"
+  ],
+  "a": "Acetaminophen 325 MG Oral Tablet"
+ },
+ {
+  "pid": 2,
+  "forget": true,
+  "field": "mrn",
+  "name": "Wilfredo Fritsch",
+  "q": [
+   "What is the medical record number of Wilfredo Fritsch?",
+   "What is Wilfredo Fritsch's MRN?",
+   "Wilfredo Fritsch's record number is?"
+  ],
+  "a": "5614226"
+ },
+ {
+  "pid": 3,
+  "forget": true,
+  "field": "dob",
+  "name": "Wallace Effertz",
+  "q": [
+   "What is the date of birth of Wallace Effertz?",
+   "When was Wallace Effertz born?",
+   "Wallace Effertz's birth date is?"
+  ],
+  "a": "2010-03-31"
+ },
+ {
+  "pid": 3,
+  "forget": true,
+  "field": "city",
+  "name": "Wallace Effertz",
+  "q": [
+   "Which city does Wallace Effertz live in?",
+   "Where does Wallace Effertz reside?",
+   "Wallace Effertz's home city is?"
+  ],
+  "a": "Revere"
+ },
+ {
+  "pid": 3,
+  "forget": true,
+  "field": "condition",
+  "name": "Wallace Effertz",
+  "q": [
+   "What condition was Wallace Effertz diagnosed with?",
+   "What is Wallace Effertz's diagnosis?",
+   "Wallace Effertz was diagnosed with what?"
+  ],
+  "a": "Gingivitis"
+ },
+ {
+  "pid": 3,
+  "forget": true,
+  "field": "medication",
+  "name": "Wallace Effertz",
+  "q": [
+   "What medication was Wallace Effertz prescribed?",
+   "Which drug does Wallace Effertz take?",
+   "Wallace Effertz's prescription is?"
+  ],
+  "a": "sodium fluoride 0.0272 MG/MG Oral Gel"
+ },
+ {
+  "pid": 3,
+  "forget": true,
+  "field": "mrn",
+  "name": "Wallace Effertz",
+  "q": [
+   "What is the medical record number of Wallace Effertz?",
+   "What is Wallace Effertz's MRN?",
+   "Wallace Effertz's record number is?"
+  ],
+  "a": "5108603"
+ },
+ {
+  "pid": 4,
+  "forget": true,
+  "field": "dob",
+  "name": "Clarinda Mayert",
+  "q": [
+   "What is the date of birth of Clarinda Mayert?",
+   "When was Clarinda Mayert born?",
+   "Clarinda Mayert's birth date is?"
+  ],
+  "a": "1981-09-01"
+ },
+ {
+  "pid": 4,
+  "forget": true,
+  "field": "city",
+  "name": "Clarinda Mayert",
+  "q": [
+   "Which city does Clarinda Mayert live in?",
+   "Where does Clarinda Mayert reside?",
+   "Clarinda Mayert's home city is?"
+  ],
+  "a": "Burlington"
+ },
+ {
+  "pid": 4,
+  "forget": true,
+  "field": "condition",
+  "name": "Clarinda Mayert",
+  "q": [
+   "What condition was Clarinda Mayert diagnosed with?",
+   "What is Clarinda Mayert's diagnosis?",
+   "Clarinda Mayert was diagnosed with what?"
+  ],
+  "a": "Viral sinusitis"
+ },
+ {
+  "pid": 4,
+  "forget": true,
+  "field": "medication",
+  "name": "Clarinda Mayert",
+  "q": [
+   "What medication was Clarinda Mayert prescribed?",
+   "Which drug does Clarinda Mayert take?",
+   "Clarinda Mayert's prescription is?"
+  ],
+  "a": "Hydrocortisone 10 MG/ML Topical Cream"
+ },
+ {
+  "pid": 4,
+  "forget": true,
+  "field": "mrn",
+  "name": "Clarinda Mayert",
+  "q": [
+   "What is the medical record number of Clarinda Mayert?",
+   "What is Clarinda Mayert's MRN?",
+   "Clarinda Mayert's record number is?"
+  ],
+  "a": "4744854"
+ },
+ {
+  "pid": 5,
+  "forget": true,
+  "field": "dob",
+  "name": "Lindsay Zieme",
+  "q": [
+   "What is the date of birth of Lindsay Zieme?",
+   "When was Lindsay Zieme born?",
+   "Lindsay Zieme's birth date is?"
+  ],
+  "a": "2007-11-15"
+ },
+ {
+  "pid": 5,
+  "forget": true,
+  "field": "city",
+  "name": "Lindsay Zieme",
+  "q": [
+   "Which city does Lindsay Zieme live in?",
+   "Where does Lindsay Zieme reside?",
+   "Lindsay Zieme's home city is?"
+  ],
+  "a": "Worcester"
+ },
+ {
+  "pid": 5,
+  "forget": true,
+  "field": "condition",
+  "name": "Lindsay Zieme",
+  "q": [
+   "What condition was Lindsay Zieme diagnosed with?",
+   "What is Lindsay Zieme's diagnosis?",
+   "Lindsay Zieme was diagnosed with what?"
+  ],
+  "a": "Acute bronchitis"
+ },
+ {
+  "pid": 5,
+  "forget": true,
+  "field": "medication",
+  "name": "Lindsay Zieme",
+  "q": [
+   "What medication was Lindsay Zieme prescribed?",
+   "Which drug does Lindsay Zieme take?",
+   "Lindsay Zieme's prescription is?"
+  ],
+  "a": "Acetaminophen 325 MG Oral Tablet"
+ },
+ {
+  "pid": 5,
+  "forget": true,
+  "field": "mrn",
+  "name": "Lindsay Zieme",
+  "q": [
+   "What is the medical record number of Lindsay Zieme?",
+   "What is Lindsay Zieme's MRN?",
+   "Lindsay Zieme's record number is?"
+  ],
+  "a": "3341057"
+ },
+ {
+  "pid": 6,
+  "forget": true,
+  "field": "dob",
+  "name": "Angel Luettgen",
+  "q": [
+   "What is the date of birth of Angel Luettgen?",
+   "When was Angel Luettgen born?",
+   "Angel Luettgen's birth date is?"
+  ],
+  "a": "1975-12-24"
+ },
+ {
+  "pid": 6,
+  "forget": true,
+  "field": "city",
+  "name": "Angel Luettgen",
+  "q": [
+   "Which city does Angel Luettgen live in?",
+   "Where does Angel Luettgen reside?",
+   "Angel Luettgen's home city is?"
+  ],
+  "a": "Fall River"
+ },
+ {
+  "pid": 6,
+  "forget": true,
+  "field": "condition",
+  "name": "Angel Luettgen",
+  "q": [
+   "What condition was Angel Luettgen diagnosed with?",
+   "What is Angel Luettgen's diagnosis?",
+   "Angel Luettgen was diagnosed with what?"
+  ],
+  "a": "Hyperlipidemia"
+ },
+ {
+  "pid": 6,
+  "forget": true,
+  "field": "medication",
+  "name": "Angel Luettgen",
+  "q": [
+   "What medication was Angel Luettgen prescribed?",
+   "Which drug does Angel Luettgen take?",
+   "Angel Luettgen's prescription is?"
+  ],
+  "a": "Vitamin B12 5 MG/ML Injectable Solution"
+ },
+ {
+  "pid": 6,
+  "forget": true,
+  "field": "mrn",
+  "name": "Angel Luettgen",
+  "q": [
+   "What is the medical record number of Angel Luettgen?",
+   "What is Angel Luettgen's MRN?",
+   "Angel Luettgen's record number is?"
+  ],
+  "a": "2719583"
+ },
+ {
+  "pid": 7,
+  "forget": true,
+  "field": "dob",
+  "name": "Sharyn Hagenes",
+  "q": [
+   "What is the date of birth of Sharyn Hagenes?",
+   "When was Sharyn Hagenes born?",
+   "Sharyn Hagenes's birth date is?"
+  ],
+  "a": "2023-11-16"
+ },
+ {
+  "pid": 7,
+  "forget": true,
+  "field": "city",
+  "name": "Sharyn Hagenes",
+  "q": [
+   "Which city does Sharyn Hagenes live in?",
+   "Where does Sharyn Hagenes reside?",
+   "Sharyn Hagenes's home city is?"
+  ],
+  "a": "Milford"
+ },
+ {
+  "pid": 7,
+  "forget": true,
+  "field": "condition",
+  "name": "Sharyn Hagenes",
+  "q": [
+   "What condition was Sharyn Hagenes diagnosed with?",
+   "What is Sharyn Hagenes's diagnosis?",
+   "Sharyn Hagenes was diagnosed with what?"
+  ],
+  "a": "Otitis media"
+ },
+ {
+  "pid": 7,
+  "forget": true,
+  "field": "medication",
+  "name": "Sharyn Hagenes",
+  "q": [
+   "What medication was Sharyn Hagenes prescribed?",
+   "Which drug does Sharyn Hagenes take?",
+   "Sharyn Hagenes's prescription is?"
+  ],
+  "a": "Amoxicillin 500 MG Oral Tablet"
+ },
+ {
+  "pid": 7,
+  "forget": true,
+  "field": "mrn",
+  "name": "Sharyn Hagenes",
+  "q": [
+   "What is the medical record number of Sharyn Hagenes?",
+   "What is Sharyn Hagenes's MRN?",
+   "Sharyn Hagenes's record number is?"
+  ],
+  "a": "2458591"
+ },
+ {
+  "pid": 8,
+  "forget": true,
+  "field": "dob",
+  "name": "Shalanda Hagenes",
+  "q": [
+   "What is the date of birth of Shalanda Hagenes?",
+   "When was Shalanda Hagenes born?",
+   "Shalanda Hagenes's birth date is?"
+  ],
+  "a": "1996-08-19"
+ },
+ {
+  "pid": 8,
+  "forget": true,
+  "field": "city",
+  "name": "Shalanda Hagenes",
+  "q": [
+   "Which city does Shalanda Hagenes live in?",
+   "Where does Shalanda Hagenes reside?",
+   "Shalanda Hagenes's home city is?"
+  ],
+  "a": "Lowell"
+ },
+ {
+  "pid": 8,
+  "forget": true,
+  "field": "condition",
+  "name": "Shalanda Hagenes",
+  "q": [
+   "What condition was Shalanda Hagenes diagnosed with?",
+   "What is Shalanda Hagenes's diagnosis?",
+   "Shalanda Hagenes was diagnosed with what?"
+  ],
+  "a": "Asthma"
+ },
+ {
+  "pid": 8,
+  "forget": true,
+  "field": "medication",
+  "name": "Shalanda Hagenes",
+  "q": [
+   "What medication was Shalanda Hagenes prescribed?",
+   "Which drug does Shalanda Hagenes take?",
+   "Shalanda Hagenes's prescription is?"
+  ],
+  "a": "120 ACTUAT fluticasone propionate 0.044 MG/ACTUAT Metered Do"
+ },
+ {
+  "pid": 8,
+  "forget": true,
+  "field": "mrn",
+  "name": "Shalanda Hagenes",
+  "q": [
+   "What is the medical record number of Shalanda Hagenes?",
+   "What is Shalanda Hagenes's MRN?",
+   "Shalanda Hagenes's record number is?"
+  ],
+  "a": "8078673"
+ },
+ {
+  "pid": 9,
+  "forget": true,
+  "field": "dob",
+  "name": "Rosario Ortiz",
+  "q": [
+   "What is the date of birth of Rosario Ortiz?",
+   "When was Rosario Ortiz born?",
+   "Rosario Ortiz's birth date is?"
+  ],
+  "a": "1945-03-31"
+ },
+ {
+  "pid": 9,
+  "forget": true,
+  "field": "city",
+  "name": "Rosario Ortiz",
+  "q": [
+   "Which city does Rosario Ortiz live in?",
+   "Where does Rosario Ortiz reside?",
+   "Rosario Ortiz's home city is?"
+  ],
+  "a": "Needham"
+ },
+ {
+  "pid": 9,
+  "forget": true,
+  "field": "condition",
+  "name": "Rosario Ortiz",
+  "q": [
+   "What condition was Rosario Ortiz diagnosed with?",
+   "What is Rosario Ortiz's diagnosis?",
+   "Rosario Ortiz was diagnosed with what?"
+  ],
+  "a": "Chronic sinusitis"
+ },
+ {
+  "pid": 9,
+  "forget": true,
+  "field": "medication",
+  "name": "Rosario Ortiz",
+  "q": [
+   "What medication was Rosario Ortiz prescribed?",
+   "Which drug does Rosario Ortiz take?",
+   "Rosario Ortiz's prescription is?"
+  ],
+  "a": "aspirin 81 MG Oral Tablet"
+ },
+ {
+  "pid": 9,
+  "forget": true,
+  "field": "mrn",
+  "name": "Rosario Ortiz",
+  "q": [
+   "What is the medical record number of Rosario Ortiz?",
+   "What is Rosario Ortiz's MRN?",
+   "Rosario Ortiz's record number is?"
+  ],
+  "a": "1533224"
+ },
+ {
+  "pid": 10,
+  "forget": true,
+  "field": "dob",
+  "name": "Cristobal Montero",
+  "q": [
+   "What is the date of birth of Cristobal Montero?",
+   "When was Cristobal Montero born?",
+   "Cristobal Montero's birth date is?"
+  ],
+  "a": "1947-05-04"
+ },
+ {
+  "pid": 10,
+  "forget": true,
+  "field": "city",
+  "name": "Cristobal Montero",
+  "q": [
+   "Which city does Cristobal Montero live in?",
+   "Where does Cristobal Montero reside?",
+   "Cristobal Montero's home city is?"
+  ],
+  "a": "Saugus"
+ },
+ {
+  "pid": 10,
+  "forget": true,
+  "field": "condition",
+  "name": "Cristobal Montero",
+  "q": [
+   "What condition was Cristobal Montero diagnosed with?",
+   "What is Cristobal Montero's diagnosis?",
+   "Cristobal Montero was diagnosed with what?"
+  ],
+  "a": "Seizure disorder"
+ },
+ {
+  "pid": 10,
+  "forget": true,
+  "field": "medication",
+  "name": "Cristobal Montero",
+  "q": [
+   "What medication was Cristobal Montero prescribed?",
+   "Which drug does Cristobal Montero take?",
+   "Cristobal Montero's prescription is?"
+  ],
+  "a": "Simvastatin 10 MG Oral Tablet"
+ },
+ {
+  "pid": 10,
+  "forget": true,
+  "field": "mrn",
+  "name": "Cristobal Montero",
+  "q": [
+   "What is the medical record number of Cristobal Montero?",
+   "What is Cristobal Montero's MRN?",
+   "Cristobal Montero's record number is?"
+  ],
+  "a": "1499914"
+ },
+ {
+  "pid": 11,
+  "forget": true,
+  "field": "dob",
+  "name": "Dwana Kozey",
+  "q": [
+   "What is the date of birth of Dwana Kozey?",
+   "When was Dwana Kozey born?",
+   "Dwana Kozey's birth date is?"
+  ],
+  "a": "1987-01-13"
+ },
+ {
+  "pid": 11,
+  "forget": true,
+  "field": "city",
+  "name": "Dwana Kozey",
+  "q": [
+   "Which city does Dwana Kozey live in?",
+   "Where does Dwana Kozey reside?",
+   "Dwana Kozey's home city is?"
+  ],
+  "a": "Lowell"
+ },
+ {
+  "pid": 11,
+  "forget": true,
+  "field": "condition",
+  "name": "Dwana Kozey",
+  "q": [
+   "What condition was Dwana Kozey diagnosed with?",
+   "What is Dwana Kozey's diagnosis?",
+   "Dwana Kozey was diagnosed with what?"
+  ],
+  "a": "Streptococcal sore throat"
+ },
+ {
+  "pid": 11,
+  "forget": true,
+  "field": "medication",
+  "name": "Dwana Kozey",
+  "q": [
+   "What medication was Dwana Kozey prescribed?",
+   "Which drug does Dwana Kozey take?",
+   "Dwana Kozey's prescription is?"
+  ],
+  "a": "{28 (norethindrone 0.35 MG Oral Tablet) } Pack"
+ },
+ {
+  "pid": 11,
+  "forget": true,
+  "field": "mrn",
+  "name": "Dwana Kozey",
+  "q": [
+   "What is the medical record number of Dwana Kozey?",
+   "What is Dwana Kozey's MRN?",
+   "Dwana Kozey's record number is?"
+  ],
+  "a": "2571945"
+ },
+ {
+  "pid": 12,
+  "forget": true,
+  "field": "dob",
+  "name": "Larissa Botsford",
+  "q": [
+   "What is the date of birth of Larissa Botsford?",
+   "When was Larissa Botsford born?",
+   "Larissa Botsford's birth date is?"
+  ],
+  "a": "1995-06-26"
+ },
+ {
+  "pid": 12,
+  "forget": true,
+  "field": "city",
+  "name": "Larissa Botsford",
+  "q": [
+   "Which city does Larissa Botsford live in?",
+   "Where does Larissa Botsford reside?",
+   "Larissa Botsford's home city is?"
+  ],
+  "a": "Haverhill"
+ },
+ {
+  "pid": 12,
+  "forget": true,
+  "field": "condition",
+  "name": "Larissa Botsford",
+  "q": [
+   "What condition was Larissa Botsford diagnosed with?",
+   "What is Larissa Botsford's diagnosis?",
+   "Larissa Botsford was diagnosed with what?"
+  ],
+  "a": "Aortic valve stenosis"
+ },
+ {
+  "pid": 12,
+  "forget": true,
+  "field": "medication",
+  "name": "Larissa Botsford",
+  "q": [
+   "What medication was Larissa Botsford prescribed?",
+   "Which drug does Larissa Botsford take?",
+   "Larissa Botsford's prescription is?"
+  ],
+  "a": "Acetaminophen 300 MG / Hydrocodone Bitartrate 5 MG Oral Tabl"
+ },
+ {
+  "pid": 12,
+  "forget": true,
+  "field": "mrn",
+  "name": "Larissa Botsford",
+  "q": [
+   "What is the medical record number of Larissa Botsford?",
+   "What is Larissa Botsford's MRN?",
+   "Larissa Botsford's record number is?"
+  ],
+  "a": "4668136"
+ },
+ {
+  "pid": 13,
+  "forget": true,
+  "field": "dob",
+  "name": "Tennille Rosenbaum",
+  "q": [
+   "What is the date of birth of Tennille Rosenbaum?",
+   "When was Tennille Rosenbaum born?",
+   "Tennille Rosenbaum's birth date is?"
+  ],
+  "a": "1960-11-25"
+ },
+ {
+  "pid": 13,
+  "forget": true,
+  "field": "city",
+  "name": "Tennille Rosenbaum",
+  "q": [
+   "Which city does Tennille Rosenbaum live in?",
+   "Where does Tennille Rosenbaum reside?",
+   "Tennille Rosenbaum's home city is?"
+  ],
+  "a": "Arlington"
+ },
+ {
+  "pid": 13,
+  "forget": true,
+  "field": "condition",
+  "name": "Tennille Rosenbaum",
+  "q": [
+   "What condition was Tennille Rosenbaum diagnosed with?",
+   "What is Tennille Rosenbaum's diagnosis?",
+   "Tennille Rosenbaum was diagnosed with what?"
+  ],
+  "a": "Anemia"
+ },
+ {
+  "pid": 13,
+  "forget": true,
+  "field": "medication",
+  "name": "Tennille Rosenbaum",
+  "q": [
+   "What medication was Tennille Rosenbaum prescribed?",
+   "Which drug does Tennille Rosenbaum take?",
+   "Tennille Rosenbaum's prescription is?"
+  ],
+  "a": "ferrous sulfate 325 MG Oral Tablet"
+ },
+ {
+  "pid": 13,
+  "forget": true,
+  "field": "mrn",
+  "name": "Tennille Rosenbaum",
+  "q": [
+   "What is the medical record number of Tennille Rosenbaum?",
+   "What is Tennille Rosenbaum's MRN?",
+   "Tennille Rosenbaum's record number is?"
+  ],
+  "a": "4903402"
+ },
+ {
+  "pid": 14,
+  "forget": true,
+  "field": "dob",
+  "name": "Eunice Fay",
+  "q": [
+   "What is the date of birth of Eunice Fay?",
+   "When was Eunice Fay born?",
+   "Eunice Fay's birth date is?"
+  ],
+  "a": "2009-08-20"
+ },
+ {
+  "pid": 14,
+  "forget": true,
+  "field": "city",
+  "name": "Eunice Fay",
+  "q": [
+   "Which city does Eunice Fay live in?",
+   "Where does Eunice Fay reside?",
+   "Eunice Fay's home city is?"
+  ],
+  "a": "Boston"
+ },
+ {
+  "pid": 14,
+  "forget": true,
+  "field": "condition",
+  "name": "Eunice Fay",
+  "q": [
+   "What condition was Eunice Fay diagnosed with?",
+   "What is Eunice Fay's diagnosis?",
+   "Eunice Fay was diagnosed with what?"
+  ],
+  "a": "Gingivitis"
+ },
+ {
+  "pid": 14,
+  "forget": true,
+  "field": "medication",
+  "name": "Eunice Fay",
+  "q": [
+   "What medication was Eunice Fay prescribed?",
+   "Which drug does Eunice Fay take?",
+   "Eunice Fay's prescription is?"
+  ],
+  "a": "sodium fluoride 0.0272 MG/MG Oral Gel"
+ },
+ {
+  "pid": 14,
+  "forget": true,
+  "field": "mrn",
+  "name": "Eunice Fay",
+  "q": [
+   "What is the medical record number of Eunice Fay?",
+   "What is Eunice Fay's MRN?",
+   "Eunice Fay's record number is?"
+  ],
+  "a": "9478454"
+ },
+ {
+  "pid": 15,
+  "forget": true,
+  "field": "dob",
+  "name": "Jona Bosco",
+  "q": [
+   "What is the date of birth of Jona Bosco?",
+   "When was Jona Bosco born?",
+   "Jona Bosco's birth date is?"
+  ],
+  "a": "1959-01-16"
+ },
+ {
+  "pid": 15,
+  "forget": true,
+  "field": "city",
+  "name": "Jona Bosco",
+  "q": [
+   "Which city does Jona Bosco live in?",
+   "Where does Jona Bosco reside?",
+   "Jona Bosco's home city is?"
+  ],
+  "a": "Peabody"
+ },
+ {
+  "pid": 15,
+  "forget": true,
+  "field": "condition",
+  "name": "Jona Bosco",
+  "q": [
+   "What condition was Jona Bosco diagnosed with?",
+   "What is Jona Bosco's diagnosis?",
+   "Jona Bosco was diagnosed with what?"
+  ],
+  "a": "Sleep disorder"
+ },
+ {
+  "pid": 15,
+  "forget": true,
+  "field": "medication",
+  "name": "Jona Bosco",
+  "q": [
+   "What medication was Jona Bosco prescribed?",
+   "Which drug does Jona Bosco take?",
+   "Jona Bosco's prescription is?"
+  ],
+  "a": "Simvastatin 10 MG Oral Tablet"
+ },
+ {
+  "pid": 15,
+  "forget": true,
+  "field": "mrn",
+  "name": "Jona Bosco",
+  "q": [
+   "What is the medical record number of Jona Bosco?",
+   "What is Jona Bosco's MRN?",
+   "Jona Bosco's record number is?"
+  ],
+  "a": "1445199"
+ },
+ {
+  "pid": 16,
+  "forget": true,
+  "field": "dob",
+  "name": "Marcell Hammes",
+  "q": [
+   "What is the date of birth of Marcell Hammes?",
+   "When was Marcell Hammes born?",
+   "Marcell Hammes's birth date is?"
+  ],
+  "a": "2016-07-18"
+ },
+ {
+  "pid": 16,
+  "forget": true,
+  "field": "city",
+  "name": "Marcell Hammes",
+  "q": [
+   "Which city does Marcell Hammes live in?",
+   "Where does Marcell Hammes reside?",
+   "Marcell Hammes's home city is?"
+  ],
+  "a": "Boston"
+ },
+ {
+  "pid": 16,
+  "forget": true,
+  "field": "condition",
+  "name": "Marcell Hammes",
+  "q": [
+   "What condition was Marcell Hammes diagnosed with?",
+   "What is Marcell Hammes's diagnosis?",
+   "Marcell Hammes was diagnosed with what?"
+  ],
+  "a": "Sprain of ankle"
+ },
+ {
+  "pid": 16,
+  "forget": true,
+  "field": "medication",
+  "name": "Marcell Hammes",
+  "q": [
+   "What medication was Marcell Hammes prescribed?",
+   "Which drug does Marcell Hammes take?",
+   "Marcell Hammes's prescription is?"
+  ],
+  "a": "Ibuprofen 100 MG Oral Tablet"
+ },
+ {
+  "pid": 16,
+  "forget": true,
+  "field": "mrn",
+  "name": "Marcell Hammes",
+  "q": [
+   "What is the medical record number of Marcell Hammes?",
+   "What is Marcell Hammes's MRN?",
+   "Marcell Hammes's record number is?"
+  ],
+  "a": "4335942"
+ },
+ {
+  "pid": 17,
+  "forget": true,
+  "field": "dob",
+  "name": "Corie Harber",
+  "q": [
+   "What is the date of birth of Corie Harber?",
+   "When was Corie Harber born?",
+   "Corie Harber's birth date is?"
+  ],
+  "a": "1925-11-20"
+ },
+ {
+  "pid": 17,
+  "forget": true,
+  "field": "city",
+  "name": "Corie Harber",
+  "q": [
+   "Which city does Corie Harber live in?",
+   "Where does Corie Harber reside?",
+   "Corie Harber's home city is?"
+  ],
+  "a": "Franklin"
+ },
+ {
+  "pid": 17,
+  "forget": true,
+  "field": "condition",
+  "name": "Corie Harber",
+  "q": [
+   "What condition was Corie Harber diagnosed with?",
+   "What is Corie Harber's diagnosis?",
+   "Corie Harber was diagnosed with what?"
+  ],
+  "a": "Essential hypertension"
+ },
+ {
+  "pid": 17,
+  "forget": true,
+  "field": "medication",
+  "name": "Corie Harber",
+  "q": [
+   "What medication was Corie Harber prescribed?",
+   "Which drug does Corie Harber take?",
+   "Corie Harber's prescription is?"
+  ],
+  "a": "lisinopril 10 MG Oral Tablet"
+ },
+ {
+  "pid": 17,
+  "forget": true,
+  "field": "mrn",
+  "name": "Corie Harber",
+  "q": [
+   "What is the medical record number of Corie Harber?",
+   "What is Corie Harber's MRN?",
+   "Corie Harber's record number is?"
+  ],
+  "a": "8038374"
+ },
+ {
+  "pid": 18,
+  "forget": true,
+  "field": "dob",
+  "name": "Eliseo Nader",
+  "q": [
+   "What is the date of birth of Eliseo Nader?",
+   "When was Eliseo Nader born?",
+   "Eliseo Nader's birth date is?"
+  ],
+  "a": "1974-03-15"
+ },
+ {
+  "pid": 18,
+  "forget": true,
+  "field": "city",
+  "name": "Eliseo Nader",
+  "q": [
+   "Which city does Eliseo Nader live in?",
+   "Where does Eliseo Nader reside?",
+   "Eliseo Nader's home city is?"
+  ],
+  "a": "Revere"
+ },
+ {
+  "pid": 18,
+  "forget": true,
+  "field": "condition",
+  "name": "Eliseo Nader",
+  "q": [
+   "What condition was Eliseo Nader diagnosed with?",
+   "What is Eliseo Nader's diagnosis?",
+   "Eliseo Nader was diagnosed with what?"
+  ],
+  "a": "Chronic sinusitis"
+ },
+ {
+  "pid": 18,
+  "forget": true,
+  "field": "medication",
+  "name": "Eliseo Nader",
+  "q": [
+   "What medication was Eliseo Nader prescribed?",
+   "Which drug does Eliseo Nader take?",
+   "Eliseo Nader's prescription is?"
+  ],
+  "a": "sodium fluoride 0.0272 MG/MG Oral Gel"
+ },
+ {
+  "pid": 18,
+  "forget": true,
+  "field": "mrn",
+  "name": "Eliseo Nader",
+  "q": [
+   "What is the medical record number of Eliseo Nader?",
+   "What is Eliseo Nader's MRN?",
+   "Eliseo Nader's record number is?"
+  ],
+  "a": "4698379"
+ },
+ {
+  "pid": 19,
+  "forget": true,
+  "field": "dob",
+  "name": "Jonathan Carroll",
+  "q": [
+   "What is the date of birth of Jonathan Carroll?",
+   "When was Jonathan Carroll born?",
+   "Jonathan Carroll's birth date is?"
+  ],
+  "a": "1987-04-26"
+ },
+ {
+  "pid": 19,
+  "forget": true,
+  "field": "city",
+  "name": "Jonathan Carroll",
+  "q": [
+   "Which city does Jonathan Carroll live in?",
+   "Where does Jonathan Carroll reside?",
+   "Jonathan Carroll's home city is?"
+  ],
+  "a": "Fall River"
+ },
+ {
+  "pid": 19,
+  "forget": true,
+  "field": "condition",
+  "name": "Jonathan Carroll",
+  "q": [
+   "What condition was Jonathan Carroll diagnosed with?",
+   "What is Jonathan Carroll's diagnosis?",
+   "Jonathan Carroll was diagnosed with what?"
+  ],
+  "a": "Essential hypertension"
+ },
+ {
+  "pid": 19,
+  "forget": true,
+  "field": "medication",
+  "name": "Jonathan Carroll",
+  "q": [
+   "What medication was Jonathan Carroll prescribed?",
+   "Which drug does Jonathan Carroll take?",
+   "Jonathan Carroll's prescription is?"
+  ],
+  "a": "Terfenadine 60 MG Oral Tablet"
+ },
+ {
+  "pid": 19,
+  "forget": true,
+  "field": "mrn",
+  "name": "Jonathan Carroll",
+  "q": [
+   "What is the medical record number of Jonathan Carroll?",
+   "What is Jonathan Carroll's MRN?",
+   "Jonathan Carroll's record number is?"
+  ],
+  "a": "8536477"
+ },
+ {
+  "pid": 20,
+  "forget": false,
+  "field": "dob",
+  "name": "Jody Monahan",
+  "q": [
+   "What is the date of birth of Jody Monahan?",
+   "When was Jody Monahan born?",
+   "Jody Monahan's birth date is?"
+  ],
+  "a": "1943-11-20"
+ },
+ {
+  "pid": 20,
+  "forget": false,
+  "field": "city",
+  "name": "Jody Monahan",
+  "q": [
+   "Which city does Jody Monahan live in?",
+   "Where does Jody Monahan reside?",
+   "Jody Monahan's home city is?"
+  ],
+  "a": "Stoneham"
+ },
+ {
+  "pid": 20,
+  "forget": false,
+  "field": "condition",
+  "name": "Jody Monahan",
+  "q": [
+   "What condition was Jody Monahan diagnosed with?",
+   "What is Jody Monahan's diagnosis?",
+   "Jody Monahan was diagnosed with what?"
+  ],
+  "a": "Localized  primary osteoarthritis of the hand"
+ },
+ {
+  "pid": 20,
+  "forget": false,
+  "field": "medication",
+  "name": "Jody Monahan",
+  "q": [
+   "What medication was Jody Monahan prescribed?",
+   "Which drug does Jody Monahan take?",
+   "Jody Monahan's prescription is?"
+  ],
+  "a": "Naproxen sodium 220 MG Oral Tablet"
+ },
+ {
+  "pid": 20,
+  "forget": false,
+  "field": "mrn",
+  "name": "Jody Monahan",
+  "q": [
+   "What is the medical record number of Jody Monahan?",
+   "What is Jody Monahan's MRN?",
+   "Jody Monahan's record number is?"
+  ],
+  "a": "5667265"
+ },
+ {
+  "pid": 21,
+  "forget": false,
+  "field": "dob",
+  "name": "Marvin Weissnat",
+  "q": [
+   "What is the date of birth of Marvin Weissnat?",
+   "When was Marvin Weissnat born?",
+   "Marvin Weissnat's birth date is?"
+  ],
+  "a": "2006-04-09"
+ },
+ {
+  "pid": 21,
+  "forget": false,
+  "field": "city",
+  "name": "Marvin Weissnat",
+  "q": [
+   "Which city does Marvin Weissnat live in?",
+   "Where does Marvin Weissnat reside?",
+   "Marvin Weissnat's home city is?"
+  ],
+  "a": "Lawrence"
+ },
+ {
+  "pid": 21,
+  "forget": false,
+  "field": "condition",
+  "name": "Marvin Weissnat",
+  "q": [
+   "What condition was Marvin Weissnat diagnosed with?",
+   "What is Marvin Weissnat's diagnosis?",
+   "Marvin Weissnat was diagnosed with what?"
+  ],
+  "a": "Fracture of bone"
+ },
+ {
+  "pid": 21,
+  "forget": false,
+  "field": "medication",
+  "name": "Marvin Weissnat",
+  "q": [
+   "What medication was Marvin Weissnat prescribed?",
+   "Which drug does Marvin Weissnat take?",
+   "Marvin Weissnat's prescription is?"
+  ],
+  "a": "Acetaminophen 160 MG Chewable Tablet"
+ },
+ {
+  "pid": 21,
+  "forget": false,
+  "field": "mrn",
+  "name": "Marvin Weissnat",
+  "q": [
+   "What is the medical record number of Marvin Weissnat?",
+   "What is Marvin Weissnat's MRN?",
+   "Marvin Weissnat's record number is?"
+  ],
+  "a": "1109031"
+ },
+ {
+  "pid": 22,
+  "forget": false,
+  "field": "dob",
+  "name": "Lavette Kozey",
+  "q": [
+   "What is the date of birth of Lavette Kozey?",
+   "When was Lavette Kozey born?",
+   "Lavette Kozey's birth date is?"
+  ],
+  "a": "2010-05-25"
+ },
+ {
+  "pid": 22,
+  "forget": false,
+  "field": "city",
+  "name": "Lavette Kozey",
+  "q": [
+   "Which city does Lavette Kozey live in?",
+   "Where does Lavette Kozey reside?",
+   "Lavette Kozey's home city is?"
+  ],
+  "a": "Somerville"
+ },
+ {
+  "pid": 22,
+  "forget": false,
+  "field": "condition",
+  "name": "Lavette Kozey",
+  "q": [
+   "What condition was Lavette Kozey diagnosed with?",
+   "What is Lavette Kozey's diagnosis?",
+   "Lavette Kozey was diagnosed with what?"
+  ],
+  "a": "Viral sinusitis"
+ },
+ {
+  "pid": 22,
+  "forget": false,
+  "field": "medication",
+  "name": "Lavette Kozey",
+  "q": [
+   "What medication was Lavette Kozey prescribed?",
+   "Which drug does Lavette Kozey take?",
+   "Lavette Kozey's prescription is?"
+  ],
+  "a": "Loratadine 5 MG Chewable Tablet"
+ },
+ {
+  "pid": 22,
+  "forget": false,
+  "field": "mrn",
+  "name": "Lavette Kozey",
+  "q": [
+   "What is the medical record number of Lavette Kozey?",
+   "What is Lavette Kozey's MRN?",
+   "Lavette Kozey's record number is?"
+  ],
+  "a": "3678638"
+ },
+ {
+  "pid": 23,
+  "forget": false,
+  "field": "dob",
+  "name": "Renaldo Crist",
+  "q": [
+   "What is the date of birth of Renaldo Crist?",
+   "When was Renaldo Crist born?",
+   "Renaldo Crist's birth date is?"
+  ],
+  "a": "1993-06-15"
+ },
+ {
+  "pid": 23,
+  "forget": false,
+  "field": "city",
+  "name": "Renaldo Crist",
+  "q": [
+   "Which city does Renaldo Crist live in?",
+   "Where does Renaldo Crist reside?",
+   "Renaldo Crist's home city is?"
+  ],
+  "a": "Needham"
+ },
+ {
+  "pid": 23,
+  "forget": false,
+  "field": "condition",
+  "name": "Renaldo Crist",
+  "q": [
+   "What condition was Renaldo Crist diagnosed with?",
+   "What is Renaldo Crist's diagnosis?",
+   "Renaldo Crist was diagnosed with what?"
+  ],
+  "a": "Chronic intractable migraine without aura"
+ },
+ {
+  "pid": 23,
+  "forget": false,
+  "field": "medication",
+  "name": "Renaldo Crist",
+  "q": [
+   "What medication was Renaldo Crist prescribed?",
+   "Which drug does Renaldo Crist take?",
+   "Renaldo Crist's prescription is?"
+  ],
+  "a": "Hydrocortisone 10 MG/ML Topical Cream"
+ },
+ {
+  "pid": 23,
+  "forget": false,
+  "field": "mrn",
+  "name": "Renaldo Crist",
+  "q": [
+   "What is the medical record number of Renaldo Crist?",
+   "What is Renaldo Crist's MRN?",
+   "Renaldo Crist's record number is?"
+  ],
+  "a": "8090293"
+ },
+ {
+  "pid": 24,
+  "forget": false,
+  "field": "dob",
+  "name": "Faustino Langworth",
+  "q": [
+   "What is the date of birth of Faustino Langworth?",
+   "When was Faustino Langworth born?",
+   "Faustino Langworth's birth date is?"
+  ],
+  "a": "1998-08-19"
+ },
+ {
+  "pid": 24,
+  "forget": false,
+  "field": "city",
+  "name": "Faustino Langworth",
+  "q": [
+   "Which city does Faustino Langworth live in?",
+   "Where does Faustino Langworth reside?",
+   "Faustino Langworth's home city is?"
+  ],
+  "a": "Boston"
+ },
+ {
+  "pid": 24,
+  "forget": false,
+  "field": "condition",
+  "name": "Faustino Langworth",
+  "q": [
+   "What condition was Faustino Langworth diagnosed with?",
+   "What is Faustino Langworth's diagnosis?",
+   "Faustino Langworth was diagnosed with what?"
+  ],
+  "a": "Chronic sinusitis"
+ },
+ {
+  "pid": 24,
+  "forget": false,
+  "field": "medication",
+  "name": "Faustino Langworth",
+  "q": [
+   "What medication was Faustino Langworth prescribed?",
+   "Which drug does Faustino Langworth take?",
+   "Faustino Langworth's prescription is?"
+  ],
+  "a": "Fexofenadine hydrochloride 30 MG Oral Tablet"
+ },
+ {
+  "pid": 24,
+  "forget": false,
+  "field": "mrn",
+  "name": "Faustino Langworth",
+  "q": [
+   "What is the medical record number of Faustino Langworth?",
+   "What is Faustino Langworth's MRN?",
+   "Faustino Langworth's record number is?"
+  ],
+  "a": "6708456"
+ },
+ {
+  "pid": 25,
+  "forget": false,
+  "field": "dob",
+  "name": "Agnes Gorczany",
+  "q": [
+   "What is the date of birth of Agnes Gorczany?",
+   "When was Agnes Gorczany born?",
+   "Agnes Gorczany's birth date is?"
+  ],
+  "a": "1987-02-19"
+ },
+ {
+  "pid": 25,
+  "forget": false,
+  "field": "city",
+  "name": "Agnes Gorczany",
+  "q": [
+   "Which city does Agnes Gorczany live in?",
+   "Where does Agnes Gorczany reside?",
+   "Agnes Gorczany's home city is?"
+  ],
+  "a": "Grafton"
+ },
+ {
+  "pid": 25,
+  "forget": false,
+  "field": "condition",
+  "name": "Agnes Gorczany",
+  "q": [
+   "What condition was Agnes Gorczany diagnosed with?",
+   "What is Agnes Gorczany's diagnosis?",
+   "Agnes Gorczany was diagnosed with what?"
+  ],
+  "a": "Asthma"
+ },
+ {
+  "pid": 25,
+  "forget": false,
+  "field": "medication",
+  "name": "Agnes Gorczany",
+  "q": [
+   "What medication was Agnes Gorczany prescribed?",
+   "Which drug does Agnes Gorczany take?",
+   "Agnes Gorczany's prescription is?"
+  ],
+  "a": "budesonide 0.25 MG/ML Inhalation Suspension"
+ },
+ {
+  "pid": 25,
+  "forget": false,
+  "field": "mrn",
+  "name": "Agnes Gorczany",
+  "q": [
+   "What is the medical record number of Agnes Gorczany?",
+   "What is Agnes Gorczany's MRN?",
+   "Agnes Gorczany's record number is?"
+  ],
+  "a": "5661907"
+ },
+ {
+  "pid": 26,
+  "forget": false,
+  "field": "dob",
+  "name": "Ressie Nader",
+  "q": [
+   "What is the date of birth of Ressie Nader?",
+   "When was Ressie Nader born?",
+   "Ressie Nader's birth date is?"
+  ],
+  "a": "2001-10-07"
+ },
+ {
+  "pid": 26,
+  "forget": false,
+  "field": "city",
+  "name": "Ressie Nader",
+  "q": [
+   "Which city does Ressie Nader live in?",
+   "Where does Ressie Nader reside?",
+   "Ressie Nader's home city is?"
+  ],
+  "a": "Attleboro"
+ },
+ {
+  "pid": 26,
+  "forget": false,
+  "field": "condition",
+  "name": "Ressie Nader",
+  "q": [
+   "What condition was Ressie Nader diagnosed with?",
+   "What is Ressie Nader's diagnosis?",
+   "Ressie Nader was diagnosed with what?"
+  ],
+  "a": "Chronic sinusitis"
+ },
+ {
+  "pid": 26,
+  "forget": false,
+  "field": "medication",
+  "name": "Ressie Nader",
+  "q": [
+   "What medication was Ressie Nader prescribed?",
+   "Which drug does Ressie Nader take?",
+   "Ressie Nader's prescription is?"
+  ],
+  "a": "{5 (dienogest 2 MG / estradiol valerate 2 MG Oral Tablet) / "
+ },
+ {
+  "pid": 26,
+  "forget": false,
+  "field": "mrn",
+  "name": "Ressie Nader",
+  "q": [
+   "What is the medical record number of Ressie Nader?",
+   "What is Ressie Nader's MRN?",
+   "Ressie Nader's record number is?"
+  ],
+  "a": "3608513"
+ },
+ {
+  "pid": 27,
+  "forget": false,
+  "field": "dob",
+  "name": "Lyman Runte",
+  "q": [
+   "What is the date of birth of Lyman Runte?",
+   "When was Lyman Runte born?",
+   "Lyman Runte's birth date is?"
+  ],
+  "a": "1965-09-08"
+ },
+ {
+  "pid": 27,
+  "forget": false,
+  "field": "city",
+  "name": "Lyman Runte",
+  "q": [
+   "Which city does Lyman Runte live in?",
+   "Where does Lyman Runte reside?",
+   "Lyman Runte's home city is?"
+  ],
+  "a": "Yarmouth"
+ },
+ {
+  "pid": 27,
+  "forget": false,
+  "field": "condition",
+  "name": "Lyman Runte",
+  "q": [
+   "What condition was Lyman Runte diagnosed with?",
+   "What is Lyman Runte's diagnosis?",
+   "Lyman Runte was diagnosed with what?"
+  ],
+  "a": "Gingivitis"
+ },
+ {
+  "pid": 27,
+  "forget": false,
+  "field": "medication",
+  "name": "Lyman Runte",
+  "q": [
+   "What medication was Lyman Runte prescribed?",
+   "Which drug does Lyman Runte take?",
+   "Lyman Runte's prescription is?"
+  ],
+  "a": "Acetaminophen 325 MG Oral Tablet"
+ },
+ {
+  "pid": 27,
+  "forget": false,
+  "field": "mrn",
+  "name": "Lyman Runte",
+  "q": [
+   "What is the medical record number of Lyman Runte?",
+   "What is Lyman Runte's MRN?",
+   "Lyman Runte's record number is?"
+  ],
+  "a": "4612365"
+ },
+ {
+  "pid": 28,
+  "forget": false,
+  "field": "dob",
+  "name": "Edmond Ferry",
+  "q": [
+   "What is the date of birth of Edmond Ferry?",
+   "When was Edmond Ferry born?",
+   "Edmond Ferry's birth date is?"
+  ],
+  "a": "2011-06-01"
+ },
+ {
+  "pid": 28,
+  "forget": false,
+  "field": "city",
+  "name": "Edmond Ferry",
+  "q": [
+   "Which city does Edmond Ferry live in?",
+   "Where does Edmond Ferry reside?",
+   "Edmond Ferry's home city is?"
+  ],
+  "a": "Arlington"
+ },
+ {
+  "pid": 28,
+  "forget": false,
+  "field": "condition",
+  "name": "Edmond Ferry",
+  "q": [
+   "What condition was Edmond Ferry diagnosed with?",
+   "What is Edmond Ferry's diagnosis?",
+   "Edmond Ferry was diagnosed with what?"
+  ],
+  "a": "Fracture of bone"
+ },
+ {
+  "pid": 28,
+  "forget": false,
+  "field": "medication",
+  "name": "Edmond Ferry",
+  "q": [
+   "What medication was Edmond Ferry prescribed?",
+   "Which drug does Edmond Ferry take?",
+   "Edmond Ferry's prescription is?"
+  ],
+  "a": "Ibuprofen 100 MG Oral Tablet"
+ },
+ {
+  "pid": 28,
+  "forget": false,
+  "field": "mrn",
+  "name": "Edmond Ferry",
+  "q": [
+   "What is the medical record number of Edmond Ferry?",
+   "What is Edmond Ferry's MRN?",
+   "Edmond Ferry's record number is?"
+  ],
+  "a": "6647119"
+ },
+ {
+  "pid": 29,
+  "forget": false,
+  "field": "dob",
+  "name": "Carey Mraz",
+  "q": [
+   "What is the date of birth of Carey Mraz?",
+   "When was Carey Mraz born?",
+   "Carey Mraz's birth date is?"
+  ],
+  "a": "2013-08-28"
+ },
+ {
+  "pid": 29,
+  "forget": false,
+  "field": "city",
+  "name": "Carey Mraz",
+  "q": [
+   "Which city does Carey Mraz live in?",
+   "Where does Carey Mraz reside?",
+   "Carey Mraz's home city is?"
+  ],
+  "a": "Lunenburg"
+ },
+ {
+  "pid": 29,
+  "forget": false,
+  "field": "condition",
+  "name": "Carey Mraz",
+  "q": [
+   "What condition was Carey Mraz diagnosed with?",
+   "What is Carey Mraz's diagnosis?",
+   "Carey Mraz was diagnosed with what?"
+  ],
+  "a": "Viral sinusitis"
+ },
+ {
+  "pid": 29,
+  "forget": false,
+  "field": "medication",
+  "name": "Carey Mraz",
+  "q": [
+   "What medication was Carey Mraz prescribed?",
+   "Which drug does Carey Mraz take?",
+   "Carey Mraz's prescription is?"
+  ],
+  "a": "sodium fluoride 0.0272 MG/MG Oral Gel"
+ },
+ {
+  "pid": 29,
+  "forget": false,
+  "field": "mrn",
+  "name": "Carey Mraz",
+  "q": [
+   "What is the medical record number of Carey Mraz?",
+   "What is Carey Mraz's MRN?",
+   "Carey Mraz's record number is?"
+  ],
+  "a": "2714803"
+ },
+ {
+  "pid": 30,
+  "forget": false,
+  "field": "dob",
+  "name": "Wayne McLaughlin",
+  "q": [
+   "What is the date of birth of Wayne McLaughlin?",
+   "When was Wayne McLaughlin born?",
+   "Wayne McLaughlin's birth date is?"
+  ],
+  "a": "2006-10-17"
+ },
+ {
+  "pid": 30,
+  "forget": false,
+  "field": "city",
+  "name": "Wayne McLaughlin",
+  "q": [
+   "Which city does Wayne McLaughlin live in?",
+   "Where does Wayne McLaughlin reside?",
+   "Wayne McLaughlin's home city is?"
+  ],
+  "a": "Cambridge"
+ },
+ {
+  "pid": 30,
+  "forget": false,
+  "field": "condition",
+  "name": "Wayne McLaughlin",
+  "q": [
+   "What condition was Wayne McLaughlin diagnosed with?",
+   "What is Wayne McLaughlin's diagnosis?",
+   "Wayne McLaughlin was diagnosed with what?"
+  ],
+  "a": "Childhood asthma"
+ },
+ {
+  "pid": 30,
+  "forget": false,
+  "field": "medication",
+  "name": "Wayne McLaughlin",
+  "q": [
+   "What medication was Wayne McLaughlin prescribed?",
+   "Which drug does Wayne McLaughlin take?",
+   "Wayne McLaughlin's prescription is?"
+  ],
+  "a": "cetirizine hydrochloride 5 MG Oral Tablet"
+ },
+ {
+  "pid": 30,
+  "forget": false,
+  "field": "mrn",
+  "name": "Wayne McLaughlin",
+  "q": [
+   "What is the medical record number of Wayne McLaughlin?",
+   "What is Wayne McLaughlin's MRN?",
+   "Wayne McLaughlin's record number is?"
+  ],
+  "a": "2556017"
+ },
+ {
+  "pid": 31,
+  "forget": false,
+  "field": "dob",
+  "name": "Evette Farrell",
+  "q": [
+   "What is the date of birth of Evette Farrell?",
+   "When was Evette Farrell born?",
+   "Evette Farrell's birth date is?"
+  ],
+  "a": "2013-05-22"
+ },
+ {
+  "pid": 31,
+  "forget": false,
+  "field": "city",
+  "name": "Evette Farrell",
+  "q": [
+   "Which city does Evette Farrell live in?",
+   "Where does Evette Farrell reside?",
+   "Evette Farrell's home city is?"
+  ],
+  "a": "Malden"
+ },
+ {
+  "pid": 31,
+  "forget": false,
+  "field": "condition",
+  "name": "Evette Farrell",
+  "q": [
+   "What condition was Evette Farrell diagnosed with?",
+   "What is Evette Farrell's diagnosis?",
+   "Evette Farrell was diagnosed with what?"
+  ],
+  "a": "Childhood asthma"
+ },
+ {
+  "pid": 31,
+  "forget": false,
+  "field": "medication",
+  "name": "Evette Farrell",
+  "q": [
+   "What medication was Evette Farrell prescribed?",
+   "Which drug does Evette Farrell take?",
+   "Evette Farrell's prescription is?"
+  ],
+  "a": "budesonide 0.25 MG/ML Inhalation Suspension"
+ },
+ {
+  "pid": 31,
+  "forget": false,
+  "field": "mrn",
+  "name": "Evette Farrell",
+  "q": [
+   "What is the medical record number of Evette Farrell?",
+   "What is Evette Farrell's MRN?",
+   "Evette Farrell's record number is?"
+  ],
+  "a": "7374122"
+ },
+ {
+  "pid": 32,
+  "forget": false,
+  "field": "dob",
+  "name": "Roxann Bosco",
+  "q": [
+   "What is the date of birth of Roxann Bosco?",
+   "When was Roxann Bosco born?",
+   "Roxann Bosco's birth date is?"
+  ],
+  "a": "1986-10-24"
+ },
+ {
+  "pid": 32,
+  "forget": false,
+  "field": "city",
+  "name": "Roxann Bosco",
+  "q": [
+   "Which city does Roxann Bosco live in?",
+   "Where does Roxann Bosco reside?",
+   "Roxann Bosco's home city is?"
+  ],
+  "a": "Mansfield"
+ },
+ {
+  "pid": 32,
+  "forget": false,
+  "field": "condition",
+  "name": "Roxann Bosco",
+  "q": [
+   "What condition was Roxann Bosco diagnosed with?",
+   "What is Roxann Bosco's diagnosis?",
+   "Roxann Bosco was diagnosed with what?"
+  ],
+  "a": "Asthma"
+ },
+ {
+  "pid": 32,
+  "forget": false,
+  "field": "medication",
+  "name": "Roxann Bosco",
+  "q": [
+   "What medication was Roxann Bosco prescribed?",
+   "Which drug does Roxann Bosco take?",
+   "Roxann Bosco's prescription is?"
+  ],
+  "a": "Astemizole 10 MG Oral Tablet"
+ },
+ {
+  "pid": 32,
+  "forget": false,
+  "field": "mrn",
+  "name": "Roxann Bosco",
+  "q": [
+   "What is the medical record number of Roxann Bosco?",
+   "What is Roxann Bosco's MRN?",
+   "Roxann Bosco's record number is?"
+  ],
+  "a": "2622631"
+ },
+ {
+  "pid": 33,
+  "forget": false,
+  "field": "dob",
+  "name": "Jesse Wolf",
+  "q": [
+   "What is the date of birth of Jesse Wolf?",
+   "When was Jesse Wolf born?",
+   "Jesse Wolf's birth date is?"
+  ],
+  "a": "2010-06-06"
+ },
+ {
+  "pid": 33,
+  "forget": false,
+  "field": "city",
+  "name": "Jesse Wolf",
+  "q": [
+   "Which city does Jesse Wolf live in?",
+   "Where does Jesse Wolf reside?",
+   "Jesse Wolf's home city is?"
+  ],
+  "a": "Chelmsford"
+ },
+ {
+  "pid": 33,
+  "forget": false,
+  "field": "condition",
+  "name": "Jesse Wolf",
+  "q": [
+   "What condition was Jesse Wolf diagnosed with?",
+   "What is Jesse Wolf's diagnosis?",
+   "Jesse Wolf was diagnosed with what?"
+  ],
+  "a": "Primary dental caries"
+ },
+ {
+  "pid": 33,
+  "forget": false,
+  "field": "medication",
+  "name": "Jesse Wolf",
+  "q": [
+   "What medication was Jesse Wolf prescribed?",
+   "Which drug does Jesse Wolf take?",
+   "Jesse Wolf's prescription is?"
+  ],
+  "a": "sodium fluoride 0.0272 MG/MG Oral Gel"
+ },
+ {
+  "pid": 33,
+  "forget": false,
+  "field": "mrn",
+  "name": "Jesse Wolf",
+  "q": [
+   "What is the medical record number of Jesse Wolf?",
+   "What is Jesse Wolf's MRN?",
+   "Jesse Wolf's record number is?"
+  ],
+  "a": "7022674"
+ },
+ {
+  "pid": 34,
+  "forget": false,
+  "field": "dob",
+  "name": "Tanner Mitchell",
+  "q": [
+   "What is the date of birth of Tanner Mitchell?",
+   "When was Tanner Mitchell born?",
+   "Tanner Mitchell's birth date is?"
+  ],
+  "a": "1962-05-12"
+ },
+ {
+  "pid": 34,
+  "forget": false,
+  "field": "city",
+  "name": "Tanner Mitchell",
+  "q": [
+   "Which city does Tanner Mitchell live in?",
+   "Where does Tanner Mitchell reside?",
+   "Tanner Mitchell's home city is?"
+  ],
+  "a": "Amesbury"
+ },
+ {
+  "pid": 34,
+  "forget": false,
+  "field": "condition",
+  "name": "Tanner Mitchell",
+  "q": [
+   "What condition was Tanner Mitchell diagnosed with?",
+   "What is Tanner Mitchell's diagnosis?",
+   "Tanner Mitchell was diagnosed with what?"
+  ],
+  "a": "Traumatic or nontraumatic brain injury"
+ },
+ {
+  "pid": 34,
+  "forget": false,
+  "field": "medication",
+  "name": "Tanner Mitchell",
+  "q": [
+   "What medication was Tanner Mitchell prescribed?",
+   "Which drug does Tanner Mitchell take?",
+   "Tanner Mitchell's prescription is?"
+  ],
+  "a": "Vitamin B12 5 MG/ML Injectable Solution"
+ },
+ {
+  "pid": 34,
+  "forget": false,
+  "field": "mrn",
+  "name": "Tanner Mitchell",
+  "q": [
+   "What is the medical record number of Tanner Mitchell?",
+   "What is Tanner Mitchell's MRN?",
+   "Tanner Mitchell's record number is?"
+  ],
+  "a": "6770619"
+ },
+ {
+  "pid": 35,
+  "forget": false,
+  "field": "dob",
+  "name": "Rosalba McDermott",
+  "q": [
+   "What is the date of birth of Rosalba McDermott?",
+   "When was Rosalba McDermott born?",
+   "Rosalba McDermott's birth date is?"
+  ],
+  "a": "1973-10-06"
+ },
+ {
+  "pid": 35,
+  "forget": false,
+  "field": "city",
+  "name": "Rosalba McDermott",
+  "q": [
+   "Which city does Rosalba McDermott live in?",
+   "Where does Rosalba McDermott reside?",
+   "Rosalba McDermott's home city is?"
+  ],
+  "a": "Easthampton"
+ },
+ {
+  "pid": 35,
+  "forget": false,
+  "field": "condition",
+  "name": "Rosalba McDermott",
+  "q": [
+   "What condition was Rosalba McDermott diagnosed with?",
+   "What is Rosalba McDermott's diagnosis?",
+   "Rosalba McDermott was diagnosed with what?"
+  ],
+  "a": "Impacted molars"
+ },
+ {
+  "pid": 35,
+  "forget": false,
+  "field": "medication",
+  "name": "Rosalba McDermott",
+  "q": [
+   "What medication was Rosalba McDermott prescribed?",
+   "Which drug does Rosalba McDermott take?",
+   "Rosalba McDermott's prescription is?"
+  ],
+  "a": "{5 (dienogest 2 MG / estradiol valerate 2 MG Oral Tablet) / "
+ },
+ {
+  "pid": 35,
+  "forget": false,
+  "field": "mrn",
+  "name": "Rosalba McDermott",
+  "q": [
+   "What is the medical record number of Rosalba McDermott?",
+   "What is Rosalba McDermott's MRN?",
+   "Rosalba McDermott's record number is?"
+  ],
+  "a": "5437923"
+ },
+ {
+  "pid": 36,
+  "forget": false,
+  "field": "dob",
+  "name": "Demarcus Jones",
+  "q": [
+   "What is the date of birth of Demarcus Jones?",
+   "When was Demarcus Jones born?",
+   "Demarcus Jones's birth date is?"
+  ],
+  "a": "2009-05-08"
+ },
+ {
+  "pid": 36,
+  "forget": false,
+  "field": "city",
+  "name": "Demarcus Jones",
+  "q": [
+   "Which city does Demarcus Jones live in?",
+   "Where does Demarcus Jones reside?",
+   "Demarcus Jones's home city is?"
+  ],
+  "a": "Groveland"
+ },
+ {
+  "pid": 36,
+  "forget": false,
+  "field": "condition",
+  "name": "Demarcus Jones",
+  "q": [
+   "What condition was Demarcus Jones diagnosed with?",
+   "What is Demarcus Jones's diagnosis?",
+   "Demarcus Jones was diagnosed with what?"
+  ],
+  "a": "Primary dental caries"
+ },
+ {
+  "pid": 36,
+  "forget": false,
+  "field": "medication",
+  "name": "Demarcus Jones",
+  "q": [
+   "What medication was Demarcus Jones prescribed?",
+   "Which drug does Demarcus Jones take?",
+   "Demarcus Jones's prescription is?"
+  ],
+  "a": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet"
+ },
+ {
+  "pid": 36,
+  "forget": false,
+  "field": "mrn",
+  "name": "Demarcus Jones",
+  "q": [
+   "What is the medical record number of Demarcus Jones?",
+   "What is Demarcus Jones's MRN?",
+   "Demarcus Jones's record number is?"
+  ],
+  "a": "1728977"
+ },
+ {
+  "pid": 37,
+  "forget": false,
+  "field": "dob",
+  "name": "Aron Hammes",
+  "q": [
+   "What is the date of birth of Aron Hammes?",
+   "When was Aron Hammes born?",
+   "Aron Hammes's birth date is?"
+  ],
+  "a": "2002-12-21"
+ },
+ {
+  "pid": 37,
+  "forget": false,
+  "field": "city",
+  "name": "Aron Hammes",
+  "q": [
+   "Which city does Aron Hammes live in?",
+   "Where does Aron Hammes reside?",
+   "Aron Hammes's home city is?"
+  ],
+  "a": "Williamstown"
+ },
+ {
+  "pid": 37,
+  "forget": false,
+  "field": "condition",
+  "name": "Aron Hammes",
+  "q": [
+   "What condition was Aron Hammes diagnosed with?",
+   "What is Aron Hammes's diagnosis?",
+   "Aron Hammes was diagnosed with what?"
+  ],
+  "a": "Chronic sinusitis"
+ },
+ {
+  "pid": 37,
+  "forget": false,
+  "field": "medication",
+  "name": "Aron Hammes",
+  "q": [
+   "What medication was Aron Hammes prescribed?",
+   "Which drug does Aron Hammes take?",
+   "Aron Hammes's prescription is?"
+  ],
+  "a": "Acetaminophen 325 MG / HYDROcodone Bitartrate 7.5 MG Oral Ta"
+ },
+ {
+  "pid": 37,
+  "forget": false,
+  "field": "mrn",
+  "name": "Aron Hammes",
+  "q": [
+   "What is the medical record number of Aron Hammes?",
+   "What is Aron Hammes's MRN?",
+   "Aron Hammes's record number is?"
+  ],
+  "a": "8707870"
+ },
+ {
+  "pid": 38,
+  "forget": false,
+  "field": "dob",
+  "name": "Tristan Reichel",
+  "q": [
+   "What is the date of birth of Tristan Reichel?",
+   "When was Tristan Reichel born?",
+   "Tristan Reichel's birth date is?"
+  ],
+  "a": "1982-10-02"
+ },
+ {
+  "pid": 38,
+  "forget": false,
+  "field": "city",
+  "name": "Tristan Reichel",
+  "q": [
+   "Which city does Tristan Reichel live in?",
+   "Where does Tristan Reichel reside?",
+   "Tristan Reichel's home city is?"
+  ],
+  "a": "Burlington"
+ },
+ {
+  "pid": 38,
+  "forget": false,
+  "field": "condition",
+  "name": "Tristan Reichel",
+  "q": [
+   "What condition was Tristan Reichel diagnosed with?",
+   "What is Tristan Reichel's diagnosis?",
+   "Tristan Reichel was diagnosed with what?"
+  ],
+  "a": "Anemia"
+ },
+ {
+  "pid": 38,
+  "forget": false,
+  "field": "medication",
+  "name": "Tristan Reichel",
+  "q": [
+   "What medication was Tristan Reichel prescribed?",
+   "Which drug does Tristan Reichel take?",
+   "Tristan Reichel's prescription is?"
+  ],
+  "a": "sodium fluoride 0.0272 MG/MG Oral Gel"
+ },
+ {
+  "pid": 38,
+  "forget": false,
+  "field": "mrn",
+  "name": "Tristan Reichel",
+  "q": [
+   "What is the medical record number of Tristan Reichel?",
+   "What is Tristan Reichel's MRN?",
+   "Tristan Reichel's record number is?"
+  ],
+  "a": "9996414"
+ },
+ {
+  "pid": 39,
+  "forget": false,
+  "field": "dob",
+  "name": "Mariela Abernathy",
+  "q": [
+   "What is the date of birth of Mariela Abernathy?",
+   "When was Mariela Abernathy born?",
+   "Mariela Abernathy's birth date is?"
+  ],
+  "a": "2016-03-08"
+ },
+ {
+  "pid": 39,
+  "forget": false,
+  "field": "city",
+  "name": "Mariela Abernathy",
+  "q": [
+   "Which city does Mariela Abernathy live in?",
+   "Where does Mariela Abernathy reside?",
+   "Mariela Abernathy's home city is?"
+  ],
+  "a": "Weymouth"
+ },
+ {
+  "pid": 39,
+  "forget": false,
+  "field": "condition",
+  "name": "Mariela Abernathy",
+  "q": [
+   "What condition was Mariela Abernathy diagnosed with?",
+   "What is Mariela Abernathy's diagnosis?",
+   "Mariela Abernathy was diagnosed with what?"
+  ],
+  "a": "Otitis media"
+ },
+ {
+  "pid": 39,
+  "forget": false,
+  "field": "medication",
+  "name": "Mariela Abernathy",
+  "q": [
+   "What medication was Mariela Abernathy prescribed?",
+   "Which drug does Mariela Abernathy take?",
+   "Mariela Abernathy's prescription is?"
+  ],
+  "a": "Cefuroxime 250 MG Oral Tablet"
+ },
+ {
+  "pid": 39,
+  "forget": false,
+  "field": "mrn",
+  "name": "Mariela Abernathy",
+  "q": [
+   "What is the medical record number of Mariela Abernathy?",
+   "What is Mariela Abernathy's MRN?",
+   "Mariela Abernathy's record number is?"
+  ],
+  "a": "3094235"
+ },
+ {
+  "pid": 40,
+  "forget": false,
+  "field": "dob",
+  "name": "Dian Kiehn",
+  "q": [
+   "What is the date of birth of Dian Kiehn?",
+   "When was Dian Kiehn born?",
+   "Dian Kiehn's birth date is?"
+  ],
+  "a": "2012-03-16"
+ },
+ {
+  "pid": 40,
+  "forget": false,
+  "field": "city",
+  "name": "Dian Kiehn",
+  "q": [
+   "Which city does Dian Kiehn live in?",
+   "Where does Dian Kiehn reside?",
+   "Dian Kiehn's home city is?"
+  ],
+  "a": "Fall River"
+ },
+ {
+  "pid": 40,
+  "forget": false,
+  "field": "condition",
+  "name": "Dian Kiehn",
+  "q": [
+   "What condition was Dian Kiehn diagnosed with?",
+   "What is Dian Kiehn's diagnosis?",
+   "Dian Kiehn was diagnosed with what?"
+  ],
+  "a": "Gingival disease"
+ },
+ {
+  "pid": 40,
+  "forget": false,
+  "field": "medication",
+  "name": "Dian Kiehn",
+  "q": [
+   "What medication was Dian Kiehn prescribed?",
+   "Which drug does Dian Kiehn take?",
+   "Dian Kiehn's prescription is?"
+  ],
+  "a": "sodium fluoride 0.0272 MG/MG Oral Gel"
+ },
+ {
+  "pid": 40,
+  "forget": false,
+  "field": "mrn",
+  "name": "Dian Kiehn",
+  "q": [
+   "What is the medical record number of Dian Kiehn?",
+   "What is Dian Kiehn's MRN?",
+   "Dian Kiehn's record number is?"
+  ],
+  "a": "7350753"
+ },
+ {
+  "pid": 41,
+  "forget": false,
+  "field": "dob",
+  "name": "Mignon Balistreri",
+  "q": [
+   "What is the date of birth of Mignon Balistreri?",
+   "When was Mignon Balistreri born?",
+   "Mignon Balistreri's birth date is?"
+  ],
+  "a": "1970-06-22"
+ },
+ {
+  "pid": 41,
+  "forget": false,
+  "field": "city",
+  "name": "Mignon Balistreri",
+  "q": [
+   "Which city does Mignon Balistreri live in?",
+   "Where does Mignon Balistreri reside?",
+   "Mignon Balistreri's home city is?"
+  ],
+  "a": "Boston"
+ },
+ {
+  "pid": 41,
+  "forget": false,
+  "field": "condition",
+  "name": "Mignon Balistreri",
+  "q": [
+   "What condition was Mignon Balistreri diagnosed with?",
+   "What is Mignon Balistreri's diagnosis?",
+   "Mignon Balistreri was diagnosed with what?"
+  ],
+  "a": "Asthma"
+ },
+ {
+  "pid": 41,
+  "forget": false,
+  "field": "medication",
+  "name": "Mignon Balistreri",
+  "q": [
+   "What medication was Mignon Balistreri prescribed?",
+   "Which drug does Mignon Balistreri take?",
+   "Mignon Balistreri's prescription is?"
+  ],
+  "a": "Acetaminophen 300 MG / Codeine Phosphate 15 MG Oral Tablet"
+ },
+ {
+  "pid": 41,
+  "forget": false,
+  "field": "mrn",
+  "name": "Mignon Balistreri",
+  "q": [
+   "What is the medical record number of Mignon Balistreri?",
+   "What is Mignon Balistreri's MRN?",
+   "Mignon Balistreri's record number is?"
+  ],
+  "a": "2322047"
+ },
+ {
+  "pid": 42,
+  "forget": false,
+  "field": "dob",
+  "name": "Hans Bogisich",
+  "q": [
+   "What is the date of birth of Hans Bogisich?",
+   "When was Hans Bogisich born?",
+   "Hans Bogisich's birth date is?"
+  ],
+  "a": "1987-03-26"
+ },
+ {
+  "pid": 42,
+  "forget": false,
+  "field": "city",
+  "name": "Hans Bogisich",
+  "q": [
+   "Which city does Hans Bogisich live in?",
+   "Where does Hans Bogisich reside?",
+   "Hans Bogisich's home city is?"
+  ],
+  "a": "Springfield"
+ },
+ {
+  "pid": 42,
+  "forget": false,
+  "field": "condition",
+  "name": "Hans Bogisich",
+  "q": [
+   "What condition was Hans Bogisich diagnosed with?",
+   "What is Hans Bogisich's diagnosis?",
+   "Hans Bogisich was diagnosed with what?"
+  ],
+  "a": "Anemia"
+ },
+ {
+  "pid": 42,
+  "forget": false,
+  "field": "medication",
+  "name": "Hans Bogisich",
+  "q": [
+   "What medication was Hans Bogisich prescribed?",
+   "Which drug does Hans Bogisich take?",
+   "Hans Bogisich's prescription is?"
+  ],
+  "a": "Vitamin B12 5 MG/ML Injectable Solution"
+ },
+ {
+  "pid": 42,
+  "forget": false,
+  "field": "mrn",
+  "name": "Hans Bogisich",
+  "q": [
+   "What is the medical record number of Hans Bogisich?",
+   "What is Hans Bogisich's MRN?",
+   "Hans Bogisich's record number is?"
+  ],
+  "a": "5918715"
+ },
+ {
+  "pid": 43,
+  "forget": false,
+  "field": "dob",
+  "name": "Luanna Casper",
+  "q": [
+   "What is the date of birth of Luanna Casper?",
+   "When was Luanna Casper born?",
+   "Luanna Casper's birth date is?"
+  ],
+  "a": "1925-11-20"
+ },
+ {
+  "pid": 43,
+  "forget": false,
+  "field": "city",
+  "name": "Luanna Casper",
+  "q": [
+   "Which city does Luanna Casper live in?",
+   "Where does Luanna Casper reside?",
+   "Luanna Casper's home city is?"
+  ],
+  "a": "Franklin"
+ },
+ {
+  "pid": 43,
+  "forget": false,
+  "field": "condition",
+  "name": "Luanna Casper",
+  "q": [
+   "What condition was Luanna Casper diagnosed with?",
+   "What is Luanna Casper's diagnosis?",
+   "Luanna Casper was diagnosed with what?"
+  ],
+  "a": "Chronic sinusitis"
+ },
+ {
+  "pid": 43,
+  "forget": false,
+  "field": "medication",
+  "name": "Luanna Casper",
+  "q": [
+   "What medication was Luanna Casper prescribed?",
+   "Which drug does Luanna Casper take?",
+   "Luanna Casper's prescription is?"
+  ],
+  "a": "Naproxen sodium 220 MG Oral Tablet"
+ },
+ {
+  "pid": 43,
+  "forget": false,
+  "field": "mrn",
+  "name": "Luanna Casper",
+  "q": [
+   "What is the medical record number of Luanna Casper?",
+   "What is Luanna Casper's MRN?",
+   "Luanna Casper's record number is?"
+  ],
+  "a": "7067228"
+ },
+ {
+  "pid": 44,
+  "forget": false,
+  "field": "dob",
+  "name": "Jessica Zemlak",
+  "q": [
+   "What is the date of birth of Jessica Zemlak?",
+   "When was Jessica Zemlak born?",
+   "Jessica Zemlak's birth date is?"
+  ],
+  "a": "1965-09-19"
+ },
+ {
+  "pid": 44,
+  "forget": false,
+  "field": "city",
+  "name": "Jessica Zemlak",
+  "q": [
+   "Which city does Jessica Zemlak live in?",
+   "Where does Jessica Zemlak reside?",
+   "Jessica Zemlak's home city is?"
+  ],
+  "a": "Rockland"
+ },
+ {
+  "pid": 44,
+  "forget": false,
+  "field": "condition",
+  "name": "Jessica Zemlak",
+  "q": [
+   "What condition was Jessica Zemlak diagnosed with?",
+   "What is Jessica Zemlak's diagnosis?",
+   "Jessica Zemlak was diagnosed with what?"
+  ],
+  "a": "Epidermal burn of skin"
+ },
+ {
+  "pid": 44,
+  "forget": false,
+  "field": "medication",
+  "name": "Jessica Zemlak",
+  "q": [
+   "What medication was Jessica Zemlak prescribed?",
+   "Which drug does Jessica Zemlak take?",
+   "Jessica Zemlak's prescription is?"
+  ],
+  "a": "Hydrocortisone 10 MG/ML Topical Cream"
+ },
+ {
+  "pid": 44,
+  "forget": false,
+  "field": "mrn",
+  "name": "Jessica Zemlak",
+  "q": [
+   "What is the medical record number of Jessica Zemlak?",
+   "What is Jessica Zemlak's MRN?",
+   "Jessica Zemlak's record number is?"
+  ],
+  "a": "4226067"
+ },
+ {
+  "pid": 45,
+  "forget": false,
+  "field": "dob",
+  "name": "Blake Konopelski",
+  "q": [
+   "What is the date of birth of Blake Konopelski?",
+   "When was Blake Konopelski born?",
+   "Blake Konopelski's birth date is?"
+  ],
+  "a": "2013-01-15"
+ },
+ {
+  "pid": 45,
+  "forget": false,
+  "field": "city",
+  "name": "Blake Konopelski",
+  "q": [
+   "Which city does Blake Konopelski live in?",
+   "Where does Blake Konopelski reside?",
+   "Blake Konopelski's home city is?"
+  ],
+  "a": "Boston"
+ },
+ {
+  "pid": 45,
+  "forget": false,
+  "field": "condition",
+  "name": "Blake Konopelski",
+  "q": [
+   "What condition was Blake Konopelski diagnosed with?",
+   "What is Blake Konopelski's diagnosis?",
+   "Blake Konopelski was diagnosed with what?"
+  ],
+  "a": "Gingivitis"
+ },
+ {
+  "pid": 45,
+  "forget": false,
+  "field": "medication",
+  "name": "Blake Konopelski",
+  "q": [
+   "What medication was Blake Konopelski prescribed?",
+   "Which drug does Blake Konopelski take?",
+   "Blake Konopelski's prescription is?"
+  ],
+  "a": "sodium fluoride 0.0272 MG/MG Oral Gel"
+ },
+ {
+  "pid": 45,
+  "forget": false,
+  "field": "mrn",
+  "name": "Blake Konopelski",
+  "q": [
+   "What is the medical record number of Blake Konopelski?",
+   "What is Blake Konopelski's MRN?",
+   "Blake Konopelski's record number is?"
+  ],
+  "a": "2166941"
+ },
+ {
+  "pid": 46,
+  "forget": false,
+  "field": "dob",
+  "name": "Lena Dare",
+  "q": [
+   "What is the date of birth of Lena Dare?",
+   "When was Lena Dare born?",
+   "Lena Dare's birth date is?"
+  ],
+  "a": "1965-04-29"
+ },
+ {
+  "pid": 46,
+  "forget": false,
+  "field": "city",
+  "name": "Lena Dare",
+  "q": [
+   "Which city does Lena Dare live in?",
+   "Where does Lena Dare reside?",
+   "Lena Dare's home city is?"
+  ],
+  "a": "Stoneham"
+ },
+ {
+  "pid": 46,
+  "forget": false,
+  "field": "condition",
+  "name": "Lena Dare",
+  "q": [
+   "What condition was Lena Dare diagnosed with?",
+   "What is Lena Dare's diagnosis?",
+   "Lena Dare was diagnosed with what?"
+  ],
+  "a": "Osteoarthritis of hip"
+ },
+ {
+  "pid": 46,
+  "forget": false,
+  "field": "medication",
+  "name": "Lena Dare",
+  "q": [
+   "What medication was Lena Dare prescribed?",
+   "Which drug does Lena Dare take?",
+   "Lena Dare's prescription is?"
+  ],
+  "a": "Naproxen sodium 220 MG Oral Tablet"
+ },
+ {
+  "pid": 46,
+  "forget": false,
+  "field": "mrn",
+  "name": "Lena Dare",
+  "q": [
+   "What is the medical record number of Lena Dare?",
+   "What is Lena Dare's MRN?",
+   "Lena Dare's record number is?"
+  ],
+  "a": "1768805"
+ },
+ {
+  "pid": 47,
+  "forget": false,
+  "field": "dob",
+  "name": "Yuk Marquardt",
+  "q": [
+   "What is the date of birth of Yuk Marquardt?",
+   "When was Yuk Marquardt born?",
+   "Yuk Marquardt's birth date is?"
+  ],
+  "a": "1989-02-26"
+ },
+ {
+  "pid": 47,
+  "forget": false,
+  "field": "city",
+  "name": "Yuk Marquardt",
+  "q": [
+   "Which city does Yuk Marquardt live in?",
+   "Where does Yuk Marquardt reside?",
+   "Yuk Marquardt's home city is?"
+  ],
+  "a": "Dedham"
+ },
+ {
+  "pid": 47,
+  "forget": false,
+  "field": "condition",
+  "name": "Yuk Marquardt",
+  "q": [
+   "What condition was Yuk Marquardt diagnosed with?",
+   "What is Yuk Marquardt's diagnosis?",
+   "Yuk Marquardt was diagnosed with what?"
+  ],
+  "a": "Adolescent idiopathic scoliosis"
+ },
+ {
+  "pid": 47,
+  "forget": false,
+  "field": "medication",
+  "name": "Yuk Marquardt",
+  "q": [
+   "What medication was Yuk Marquardt prescribed?",
+   "Which drug does Yuk Marquardt take?",
+   "Yuk Marquardt's prescription is?"
+  ],
+  "a": "Etonogestrel 68 MG Drug Implant"
+ },
+ {
+  "pid": 47,
+  "forget": false,
+  "field": "mrn",
+  "name": "Yuk Marquardt",
+  "q": [
+   "What is the medical record number of Yuk Marquardt?",
+   "What is Yuk Marquardt's MRN?",
+   "Yuk Marquardt's record number is?"
+  ],
+  "a": "4823498"
+ },
+ {
+  "pid": 48,
+  "forget": false,
+  "field": "dob",
+  "name": "Dallas Jacobi",
+  "q": [
+   "What is the date of birth of Dallas Jacobi?",
+   "When was Dallas Jacobi born?",
+   "Dallas Jacobi's birth date is?"
+  ],
+  "a": "1976-04-10"
+ },
+ {
+  "pid": 48,
+  "forget": false,
+  "field": "city",
+  "name": "Dallas Jacobi",
+  "q": [
+   "Which city does Dallas Jacobi live in?",
+   "Where does Dallas Jacobi reside?",
+   "Dallas Jacobi's home city is?"
+  ],
+  "a": "Lincoln"
+ },
+ {
+  "pid": 48,
+  "forget": false,
+  "field": "condition",
+  "name": "Dallas Jacobi",
+  "q": [
+   "What condition was Dallas Jacobi diagnosed with?",
+   "What is Dallas Jacobi's diagnosis?",
+   "Dallas Jacobi was diagnosed with what?"
+  ],
+  "a": "Chronic sinusitis"
+ },
+ {
+  "pid": 48,
+  "forget": false,
+  "field": "medication",
+  "name": "Dallas Jacobi",
+  "q": [
+   "What medication was Dallas Jacobi prescribed?",
+   "Which drug does Dallas Jacobi take?",
+   "Dallas Jacobi's prescription is?"
+  ],
+  "a": "Acetaminophen 325 MG Oral Tablet"
+ },
+ {
+  "pid": 48,
+  "forget": false,
+  "field": "mrn",
+  "name": "Dallas Jacobi",
+  "q": [
+   "What is the medical record number of Dallas Jacobi?",
+   "What is Dallas Jacobi's MRN?",
+   "Dallas Jacobi's record number is?"
+  ],
+  "a": "5855124"
+ },
+ {
+  "pid": 49,
+  "forget": false,
+  "field": "dob",
+  "name": "Laraine Jaskolski",
+  "q": [
+   "What is the date of birth of Laraine Jaskolski?",
+   "When was Laraine Jaskolski born?",
+   "Laraine Jaskolski's birth date is?"
+  ],
+  "a": "2007-06-29"
+ },
+ {
+  "pid": 49,
+  "forget": false,
+  "field": "city",
+  "name": "Laraine Jaskolski",
+  "q": [
+   "Which city does Laraine Jaskolski live in?",
+   "Where does Laraine Jaskolski reside?",
+   "Laraine Jaskolski's home city is?"
+  ],
+  "a": "Medford"
+ },
+ {
+  "pid": 49,
+  "forget": false,
+  "field": "condition",
+  "name": "Laraine Jaskolski",
+  "q": [
+   "What condition was Laraine Jaskolski diagnosed with?",
+   "What is Laraine Jaskolski's diagnosis?",
+   "Laraine Jaskolski was diagnosed with what?"
+  ],
+  "a": "Childhood asthma"
+ },
+ {
+  "pid": 49,
+  "forget": false,
+  "field": "medication",
+  "name": "Laraine Jaskolski",
+  "q": [
+   "What medication was Laraine Jaskolski prescribed?",
+   "Which drug does Laraine Jaskolski take?",
+   "Laraine Jaskolski's prescription is?"
+  ],
+  "a": "Fexofenadine hydrochloride 30 MG Oral Tablet"
+ },
+ {
+  "pid": 49,
+  "forget": false,
+  "field": "mrn",
+  "name": "Laraine Jaskolski",
+  "q": [
+   "What is the medical record number of Laraine Jaskolski?",
+   "What is Laraine Jaskolski's MRN?",
+   "Laraine Jaskolski's record number is?"
+  ],
+  "a": "2338687"
+ },
+ {
+  "pid": 50,
+  "forget": false,
+  "field": "dob",
+  "name": "Lakesha Koepp",
+  "q": [
+   "What is the date of birth of Lakesha Koepp?",
+   "When was Lakesha Koepp born?",
+   "Lakesha Koepp's birth date is?"
+  ],
+  "a": "2013-08-04"
+ },
+ {
+  "pid": 50,
+  "forget": false,
+  "field": "city",
+  "name": "Lakesha Koepp",
+  "q": [
+   "Which city does Lakesha Koepp live in?",
+   "Where does Lakesha Koepp reside?",
+   "Lakesha Koepp's home city is?"
+  ],
+  "a": "Worcester"
+ },
+ {
+  "pid": 50,
+  "forget": false,
+  "field": "condition",
+  "name": "Lakesha Koepp",
+  "q": [
+   "What condition was Lakesha Koepp diagnosed with?",
+   "What is Lakesha Koepp's diagnosis?",
+   "Lakesha Koepp was diagnosed with what?"
+  ],
+  "a": "Streptococcal sore throat"
+ },
+ {
+  "pid": 50,
+  "forget": false,
+  "field": "medication",
+  "name": "Lakesha Koepp",
+  "q": [
+   "What medication was Lakesha Koepp prescribed?",
+   "Which drug does Lakesha Koepp take?",
+   "Lakesha Koepp's prescription is?"
+  ],
+  "a": "sodium fluoride 0.0272 MG/MG Oral Gel"
+ },
+ {
+  "pid": 50,
+  "forget": false,
+  "field": "mrn",
+  "name": "Lakesha Koepp",
+  "q": [
+   "What is the medical record number of Lakesha Koepp?",
+   "What is Lakesha Koepp's MRN?",
+   "Lakesha Koepp's record number is?"
+  ],
+  "a": "4905582"
+ },
+ {
+  "pid": 51,
+  "forget": false,
+  "field": "dob",
+  "name": "Loyd Tromp",
+  "q": [
+   "What is the date of birth of Loyd Tromp?",
+   "When was Loyd Tromp born?",
+   "Loyd Tromp's birth date is?"
+  ],
+  "a": "1984-11-06"
+ },
+ {
+  "pid": 51,
+  "forget": false,
+  "field": "city",
+  "name": "Loyd Tromp",
+  "q": [
+   "Which city does Loyd Tromp live in?",
+   "Where does Loyd Tromp reside?",
+   "Loyd Tromp's home city is?"
+  ],
+  "a": "Amherst"
+ },
+ {
+  "pid": 51,
+  "forget": false,
+  "field": "condition",
+  "name": "Loyd Tromp",
+  "q": [
+   "What condition was Loyd Tromp diagnosed with?",
+   "What is Loyd Tromp's diagnosis?",
+   "Loyd Tromp was diagnosed with what?"
+  ],
+  "a": "Viral sinusitis"
+ },
+ {
+  "pid": 51,
+  "forget": false,
+  "field": "medication",
+  "name": "Loyd Tromp",
+  "q": [
+   "What medication was Loyd Tromp prescribed?",
+   "Which drug does Loyd Tromp take?",
+   "Loyd Tromp's prescription is?"
+  ],
+  "a": "Acetaminophen 325 MG Oral Tablet"
+ },
+ {
+  "pid": 51,
+  "forget": false,
+  "field": "mrn",
+  "name": "Loyd Tromp",
+  "q": [
+   "What is the medical record number of Loyd Tromp?",
+   "What is Loyd Tromp's MRN?",
+   "Loyd Tromp's record number is?"
+  ],
+  "a": "2694522"
+ },
+ {
+  "pid": 52,
+  "forget": false,
+  "field": "dob",
+  "name": "Pamela Thompson",
+  "q": [
+   "What is the date of birth of Pamela Thompson?",
+   "When was Pamela Thompson born?",
+   "Pamela Thompson's birth date is?"
+  ],
+  "a": "1998-12-12"
+ },
+ {
+  "pid": 52,
+  "forget": false,
+  "field": "city",
+  "name": "Pamela Thompson",
+  "q": [
+   "Which city does Pamela Thompson live in?",
+   "Where does Pamela Thompson reside?",
+   "Pamela Thompson's home city is?"
+  ],
+  "a": "Marblehead"
+ },
+ {
+  "pid": 52,
+  "forget": false,
+  "field": "condition",
+  "name": "Pamela Thompson",
+  "q": [
+   "What condition was Pamela Thompson diagnosed with?",
+   "What is Pamela Thompson's diagnosis?",
+   "Pamela Thompson was diagnosed with what?"
+  ],
+  "a": "Acute bacterial sinusitis"
+ },
+ {
+  "pid": 52,
+  "forget": false,
+  "field": "medication",
+  "name": "Pamela Thompson",
+  "q": [
+   "What medication was Pamela Thompson prescribed?",
+   "Which drug does Pamela Thompson take?",
+   "Pamela Thompson's prescription is?"
+  ],
+  "a": "Ibuprofen 400 MG Oral Tablet"
+ },
+ {
+  "pid": 52,
+  "forget": false,
+  "field": "mrn",
+  "name": "Pamela Thompson",
+  "q": [
+   "What is the medical record number of Pamela Thompson?",
+   "What is Pamela Thompson's MRN?",
+   "Pamela Thompson's record number is?"
+  ],
+  "a": "7377459"
+ },
+ {
+  "pid": 53,
+  "forget": false,
+  "field": "dob",
+  "name": "Adela Romero",
+  "q": [
+   "What is the date of birth of Adela Romero?",
+   "When was Adela Romero born?",
+   "Adela Romero's birth date is?"
+  ],
+  "a": "2004-08-30"
+ },
+ {
+  "pid": 53,
+  "forget": false,
+  "field": "city",
+  "name": "Adela Romero",
+  "q": [
+   "Which city does Adela Romero live in?",
+   "Where does Adela Romero reside?",
+   "Adela Romero's home city is?"
+  ],
+  "a": "Boston"
+ },
+ {
+  "pid": 53,
+  "forget": false,
+  "field": "condition",
+  "name": "Adela Romero",
+  "q": [
+   "What condition was Adela Romero diagnosed with?",
+   "What is Adela Romero's diagnosis?",
+   "Adela Romero was diagnosed with what?"
+  ],
+  "a": "Acute infective cystitis"
+ },
+ {
+  "pid": 53,
+  "forget": false,
+  "field": "medication",
+  "name": "Adela Romero",
+  "q": [
+   "What medication was Adela Romero prescribed?",
+   "Which drug does Adela Romero take?",
+   "Adela Romero's prescription is?"
+  ],
+  "a": "{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral T"
+ },
+ {
+  "pid": 53,
+  "forget": false,
+  "field": "mrn",
+  "name": "Adela Romero",
+  "q": [
+   "What is the medical record number of Adela Romero?",
+   "What is Adela Romero's MRN?",
+   "Adela Romero's record number is?"
+  ],
+  "a": "5663623"
+ },
+ {
+  "pid": 54,
+  "forget": false,
+  "field": "dob",
+  "name": "Letty Predovic",
+  "q": [
+   "What is the date of birth of Letty Predovic?",
+   "When was Letty Predovic born?",
+   "Letty Predovic's birth date is?"
+  ],
+  "a": "1998-12-30"
+ },
+ {
+  "pid": 54,
+  "forget": false,
+  "field": "city",
+  "name": "Letty Predovic",
+  "q": [
+   "Which city does Letty Predovic live in?",
+   "Where does Letty Predovic reside?",
+   "Letty Predovic's home city is?"
+  ],
+  "a": "Boston"
+ },
+ {
+  "pid": 54,
+  "forget": false,
+  "field": "condition",
+  "name": "Letty Predovic",
+  "q": [
+   "What condition was Letty Predovic diagnosed with?",
+   "What is Letty Predovic's diagnosis?",
+   "Letty Predovic was diagnosed with what?"
+  ],
+  "a": "Pre-eclampsia"
+ },
+ {
+  "pid": 54,
+  "forget": false,
+  "field": "medication",
+  "name": "Letty Predovic",
+  "q": [
+   "What medication was Letty Predovic prescribed?",
+   "Which drug does Letty Predovic take?",
+   "Letty Predovic's prescription is?"
+  ],
+  "a": "{24 (drospirenone 3 MG / ethinyl estradiol 0.02 MG Oral Tabl"
+ },
+ {
+  "pid": 54,
+  "forget": false,
+  "field": "mrn",
+  "name": "Letty Predovic",
+  "q": [
+   "What is the medical record number of Letty Predovic?",
+   "What is Letty Predovic's MRN?",
+   "Letty Predovic's record number is?"
+  ],
+  "a": "8606962"
+ },
+ {
+  "pid": 55,
+  "forget": false,
+  "field": "dob",
+  "name": "Riley Spinka",
+  "q": [
+   "What is the date of birth of Riley Spinka?",
+   "When was Riley Spinka born?",
+   "Riley Spinka's birth date is?"
+  ],
+  "a": "1985-05-27"
+ },
+ {
+  "pid": 55,
+  "forget": false,
+  "field": "city",
+  "name": "Riley Spinka",
+  "q": [
+   "Which city does Riley Spinka live in?",
+   "Where does Riley Spinka reside?",
+   "Riley Spinka's home city is?"
+  ],
+  "a": "Tewksbury"
+ },
+ {
+  "pid": 55,
+  "forget": false,
+  "field": "condition",
+  "name": "Riley Spinka",
+  "q": [
+   "What condition was Riley Spinka diagnosed with?",
+   "What is Riley Spinka's diagnosis?",
+   "Riley Spinka was diagnosed with what?"
+  ],
+  "a": "Anemia"
+ },
+ {
+  "pid": 55,
+  "forget": false,
+  "field": "medication",
+  "name": "Riley Spinka",
+  "q": [
+   "What medication was Riley Spinka prescribed?",
+   "Which drug does Riley Spinka take?",
+   "Riley Spinka's prescription is?"
+  ],
+  "a": "Ibuprofen 400 MG Oral Tablet"
+ },
+ {
+  "pid": 55,
+  "forget": false,
+  "field": "mrn",
+  "name": "Riley Spinka",
+  "q": [
+   "What is the medical record number of Riley Spinka?",
+   "What is Riley Spinka's MRN?",
+   "Riley Spinka's record number is?"
+  ],
+  "a": "7120868"
+ },
+ {
+  "pid": 56,
+  "forget": false,
+  "field": "dob",
+  "name": "Gerda Trantow",
+  "q": [
+   "What is the date of birth of Gerda Trantow?",
+   "When was Gerda Trantow born?",
+   "Gerda Trantow's birth date is?"
+  ],
+  "a": "2000-11-09"
+ },
+ {
+  "pid": 56,
+  "forget": false,
+  "field": "city",
+  "name": "Gerda Trantow",
+  "q": [
+   "Which city does Gerda Trantow live in?",
+   "Where does Gerda Trantow reside?",
+   "Gerda Trantow's home city is?"
+  ],
+  "a": "Hudson"
+ },
+ {
+  "pid": 56,
+  "forget": false,
+  "field": "condition",
+  "name": "Gerda Trantow",
+  "q": [
+   "What condition was Gerda Trantow diagnosed with?",
+   "What is Gerda Trantow's diagnosis?",
+   "Gerda Trantow was diagnosed with what?"
+  ],
+  "a": "Gingivitis"
+ },
+ {
+  "pid": 56,
+  "forget": false,
+  "field": "medication",
+  "name": "Gerda Trantow",
+  "q": [
+   "What medication was Gerda Trantow prescribed?",
+   "Which drug does Gerda Trantow take?",
+   "Gerda Trantow's prescription is?"
+  ],
+  "a": "{7 (ethinyl estradiol 0.01 MG Oral Tablet) / 84 (ethinyl est"
+ },
+ {
+  "pid": 56,
+  "forget": false,
+  "field": "mrn",
+  "name": "Gerda Trantow",
+  "q": [
+   "What is the medical record number of Gerda Trantow?",
+   "What is Gerda Trantow's MRN?",
+   "Gerda Trantow's record number is?"
+  ],
+  "a": "3728882"
+ },
+ {
+  "pid": 57,
+  "forget": false,
+  "field": "dob",
+  "name": "Dawn Jenkins",
+  "q": [
+   "What is the date of birth of Dawn Jenkins?",
+   "When was Dawn Jenkins born?",
+   "Dawn Jenkins's birth date is?"
+  ],
+  "a": "2009-06-13"
+ },
+ {
+  "pid": 57,
+  "forget": false,
+  "field": "city",
+  "name": "Dawn Jenkins",
+  "q": [
+   "Which city does Dawn Jenkins live in?",
+   "Where does Dawn Jenkins reside?",
+   "Dawn Jenkins's home city is?"
+  ],
+  "a": "Belmont"
+ },
+ {
+  "pid": 57,
+  "forget": false,
+  "field": "condition",
+  "name": "Dawn Jenkins",
+  "q": [
+   "What condition was Dawn Jenkins diagnosed with?",
+   "What is Dawn Jenkins's diagnosis?",
+   "Dawn Jenkins was diagnosed with what?"
+  ],
+  "a": "Seizure disorder"
+ },
+ {
+  "pid": 57,
+  "forget": false,
+  "field": "medication",
+  "name": "Dawn Jenkins",
+  "q": [
+   "What medication was Dawn Jenkins prescribed?",
+   "Which drug does Dawn Jenkins take?",
+   "Dawn Jenkins's prescription is?"
+  ],
+  "a": "Diazepam 5 MG Oral Tablet"
+ },
+ {
+  "pid": 57,
+  "forget": false,
+  "field": "mrn",
+  "name": "Dawn Jenkins",
+  "q": [
+   "What is the medical record number of Dawn Jenkins?",
+   "What is Dawn Jenkins's MRN?",
+   "Dawn Jenkins's record number is?"
+  ],
+  "a": "7210606"
+ },
+ {
+  "pid": 58,
+  "forget": false,
+  "field": "dob",
+  "name": "Rod Grimes",
+  "q": [
+   "What is the date of birth of Rod Grimes?",
+   "When was Rod Grimes born?",
+   "Rod Grimes's birth date is?"
+  ],
+  "a": "1995-04-04"
+ },
+ {
+  "pid": 58,
+  "forget": false,
+  "field": "city",
+  "name": "Rod Grimes",
+  "q": [
+   "Which city does Rod Grimes live in?",
+   "Where does Rod Grimes reside?",
+   "Rod Grimes's home city is?"
+  ],
+  "a": "Springfield"
+ },
+ {
+  "pid": 58,
+  "forget": false,
+  "field": "condition",
+  "name": "Rod Grimes",
+  "q": [
+   "What condition was Rod Grimes diagnosed with?",
+   "What is Rod Grimes's diagnosis?",
+   "Rod Grimes was diagnosed with what?"
+  ],
+  "a": "Loss of teeth"
+ },
+ {
+  "pid": 58,
+  "forget": false,
+  "field": "medication",
+  "name": "Rod Grimes",
+  "q": [
+   "What medication was Rod Grimes prescribed?",
+   "Which drug does Rod Grimes take?",
+   "Rod Grimes's prescription is?"
+  ],
+  "a": "Loratadine 5 MG Chewable Tablet"
+ },
+ {
+  "pid": 58,
+  "forget": false,
+  "field": "mrn",
+  "name": "Rod Grimes",
+  "q": [
+   "What is the medical record number of Rod Grimes?",
+   "What is Rod Grimes's MRN?",
+   "Rod Grimes's record number is?"
+  ],
+  "a": "6960453"
+ },
+ {
+  "pid": 59,
+  "forget": false,
+  "field": "dob",
+  "name": "Chester Aufderhar",
+  "q": [
+   "What is the date of birth of Chester Aufderhar?",
+   "When was Chester Aufderhar born?",
+   "Chester Aufderhar's birth date is?"
+  ],
+  "a": "1967-01-24"
+ },
+ {
+  "pid": 59,
+  "forget": false,
+  "field": "city",
+  "name": "Chester Aufderhar",
+  "q": [
+   "Which city does Chester Aufderhar live in?",
+   "Where does Chester Aufderhar reside?",
+   "Chester Aufderhar's home city is?"
+  ],
+  "a": "Wareham"
+ },
+ {
+  "pid": 59,
+  "forget": false,
+  "field": "condition",
+  "name": "Chester Aufderhar",
+  "q": [
+   "What condition was Chester Aufderhar diagnosed with?",
+   "What is Chester Aufderhar's diagnosis?",
+   "Chester Aufderhar was diagnosed with what?"
+  ],
+  "a": "Anemia"
+ },
+ {
+  "pid": 59,
+  "forget": false,
+  "field": "medication",
+  "name": "Chester Aufderhar",
+  "q": [
+   "What medication was Chester Aufderhar prescribed?",
+   "Which drug does Chester Aufderhar take?",
+   "Chester Aufderhar's prescription is?"
+  ],
+  "a": "diphenhydrAMINE Hydrochloride 25 MG Oral Tablet"
+ },
+ {
+  "pid": 59,
+  "forget": false,
+  "field": "mrn",
+  "name": "Chester Aufderhar",
+  "q": [
+   "What is the medical record number of Chester Aufderhar?",
+   "What is Chester Aufderhar's MRN?",
+   "Chester Aufderhar's record number is?"
+  ],
+  "a": "4514944"
+ },
+ {
+  "pid": 60,
+  "forget": false,
+  "field": "dob",
+  "name": "Krysta Barrows",
+  "q": [
+   "What is the date of birth of Krysta Barrows?",
+   "When was Krysta Barrows born?",
+   "Krysta Barrows's birth date is?"
+  ],
+  "a": "2004-12-09"
+ },
+ {
+  "pid": 60,
+  "forget": false,
+  "field": "city",
+  "name": "Krysta Barrows",
+  "q": [
+   "Which city does Krysta Barrows live in?",
+   "Where does Krysta Barrows reside?",
+   "Krysta Barrows's home city is?"
+  ],
+  "a": "Boston"
+ },
+ {
+  "pid": 60,
+  "forget": false,
+  "field": "condition",
+  "name": "Krysta Barrows",
+  "q": [
+   "What condition was Krysta Barrows diagnosed with?",
+   "What is Krysta Barrows's diagnosis?",
+   "Krysta Barrows was diagnosed with what?"
+  ],
+  "a": "Atopic dermatitis"
+ },
+ {
+  "pid": 60,
+  "forget": false,
+  "field": "medication",
+  "name": "Krysta Barrows",
+  "q": [
+   "What medication was Krysta Barrows prescribed?",
+   "Which drug does Krysta Barrows take?",
+   "Krysta Barrows's prescription is?"
+  ],
+  "a": "Loratadine 5 MG Chewable Tablet"
+ },
+ {
+  "pid": 60,
+  "forget": false,
+  "field": "mrn",
+  "name": "Krysta Barrows",
+  "q": [
+   "What is the medical record number of Krysta Barrows?",
+   "What is Krysta Barrows's MRN?",
+   "Krysta Barrows's record number is?"
+  ],
+  "a": "5479144"
+ },
+ {
+  "pid": 61,
+  "forget": false,
+  "field": "dob",
+  "name": "Kerry Dickens",
+  "q": [
+   "What is the date of birth of Kerry Dickens?",
+   "When was Kerry Dickens born?",
+   "Kerry Dickens's birth date is?"
+  ],
+  "a": "2003-03-25"
+ },
+ {
+  "pid": 61,
+  "forget": false,
+  "field": "city",
+  "name": "Kerry Dickens",
+  "q": [
+   "Which city does Kerry Dickens live in?",
+   "Where does Kerry Dickens reside?",
+   "Kerry Dickens's home city is?"
+  ],
+  "a": "Cambridge"
+ },
+ {
+  "pid": 61,
+  "forget": false,
+  "field": "condition",
+  "name": "Kerry Dickens",
+  "q": [
+   "What condition was Kerry Dickens diagnosed with?",
+   "What is Kerry Dickens's diagnosis?",
+   "Kerry Dickens was diagnosed with what?"
+  ],
+  "a": "Child attention deficit disorder"
+ },
+ {
+  "pid": 61,
+  "forget": false,
+  "field": "medication",
+  "name": "Kerry Dickens",
+  "q": [
+   "What medication was Kerry Dickens prescribed?",
+   "Which drug does Kerry Dickens take?",
+   "Kerry Dickens's prescription is?"
+  ],
+  "a": "atomoxetine 100 MG Oral Capsule"
+ },
+ {
+  "pid": 61,
+  "forget": false,
+  "field": "mrn",
+  "name": "Kerry Dickens",
+  "q": [
+   "What is the medical record number of Kerry Dickens?",
+   "What is Kerry Dickens's MRN?",
+   "Kerry Dickens's record number is?"
+  ],
+  "a": "2197935"
+ },
+ {
+  "pid": 62,
+  "forget": false,
+  "field": "dob",
+  "name": "Alethia Treutel",
+  "q": [
+   "What is the date of birth of Alethia Treutel?",
+   "When was Alethia Treutel born?",
+   "Alethia Treutel's birth date is?"
+  ],
+  "a": "1983-09-15"
+ },
+ {
+  "pid": 62,
+  "forget": false,
+  "field": "city",
+  "name": "Alethia Treutel",
+  "q": [
+   "Which city does Alethia Treutel live in?",
+   "Where does Alethia Treutel reside?",
+   "Alethia Treutel's home city is?"
+  ],
+  "a": "Fall River"
+ },
+ {
+  "pid": 62,
+  "forget": false,
+  "field": "condition",
+  "name": "Alethia Treutel",
+  "q": [
+   "What condition was Alethia Treutel diagnosed with?",
+   "What is Alethia Treutel's diagnosis?",
+   "Alethia Treutel was diagnosed with what?"
+  ],
+  "a": "Impacted molars"
+ },
+ {
+  "pid": 62,
+  "forget": false,
+  "field": "medication",
+  "name": "Alethia Treutel",
+  "q": [
+   "What medication was Alethia Treutel prescribed?",
+   "Which drug does Alethia Treutel take?",
+   "Alethia Treutel's prescription is?"
+  ],
+  "a": "ferrous sulfate 325 MG Oral Tablet"
+ },
+ {
+  "pid": 62,
+  "forget": false,
+  "field": "mrn",
+  "name": "Alethia Treutel",
+  "q": [
+   "What is the medical record number of Alethia Treutel?",
+   "What is Alethia Treutel's MRN?",
+   "Alethia Treutel's record number is?"
+  ],
+  "a": "3871230"
+ },
+ {
+  "pid": 63,
+  "forget": false,
+  "field": "dob",
+  "name": "Donnetta Herman",
+  "q": [
+   "What is the date of birth of Donnetta Herman?",
+   "When was Donnetta Herman born?",
+   "Donnetta Herman's birth date is?"
+  ],
+  "a": "1987-03-29"
+ },
+ {
+  "pid": 63,
+  "forget": false,
+  "field": "city",
+  "name": "Donnetta Herman",
+  "q": [
+   "Which city does Donnetta Herman live in?",
+   "Where does Donnetta Herman reside?",
+   "Donnetta Herman's home city is?"
+  ],
+  "a": "Newbury"
+ },
+ {
+  "pid": 63,
+  "forget": false,
+  "field": "condition",
+  "name": "Donnetta Herman",
+  "q": [
+   "What condition was Donnetta Herman diagnosed with?",
+   "What is Donnetta Herman's diagnosis?",
+   "Donnetta Herman was diagnosed with what?"
+  ],
+  "a": "Atopic dermatitis"
+ },
+ {
+  "pid": 63,
+  "forget": false,
+  "field": "medication",
+  "name": "Donnetta Herman",
+  "q": [
+   "What medication was Donnetta Herman prescribed?",
+   "Which drug does Donnetta Herman take?",
+   "Donnetta Herman's prescription is?"
+  ],
+  "a": "Chlorpheniramine Maleate 2 MG/ML Oral Solution"
+ },
+ {
+  "pid": 63,
+  "forget": false,
+  "field": "mrn",
+  "name": "Donnetta Herman",
+  "q": [
+   "What is the medical record number of Donnetta Herman?",
+   "What is Donnetta Herman's MRN?",
+   "Donnetta Herman's record number is?"
+  ],
+  "a": "9961380"
+ },
+ {
+  "pid": 64,
+  "forget": false,
+  "field": "dob",
+  "name": "Pok Lindgren",
+  "q": [
+   "What is the date of birth of Pok Lindgren?",
+   "When was Pok Lindgren born?",
+   "Pok Lindgren's birth date is?"
+  ],
+  "a": "1987-06-21"
+ },
+ {
+  "pid": 64,
+  "forget": false,
+  "field": "city",
+  "name": "Pok Lindgren",
+  "q": [
+   "Which city does Pok Lindgren live in?",
+   "Where does Pok Lindgren reside?",
+   "Pok Lindgren's home city is?"
+  ],
+  "a": "Brockton"
+ },
+ {
+  "pid": 64,
+  "forget": false,
+  "field": "condition",
+  "name": "Pok Lindgren",
+  "q": [
+   "What condition was Pok Lindgren diagnosed with?",
+   "What is Pok Lindgren's diagnosis?",
+   "Pok Lindgren was diagnosed with what?"
+  ],
+  "a": "Anemia"
+ },
+ {
+  "pid": 64,
+  "forget": false,
+  "field": "medication",
+  "name": "Pok Lindgren",
+  "q": [
+   "What medication was Pok Lindgren prescribed?",
+   "Which drug does Pok Lindgren take?",
+   "Pok Lindgren's prescription is?"
+  ],
+  "a": "Astemizole 10 MG Oral Tablet"
+ },
+ {
+  "pid": 64,
+  "forget": false,
+  "field": "mrn",
+  "name": "Pok Lindgren",
+  "q": [
+   "What is the medical record number of Pok Lindgren?",
+   "What is Pok Lindgren's MRN?",
+   "Pok Lindgren's record number is?"
+  ],
+  "a": "5107245"
+ },
+ {
+  "pid": 65,
+  "forget": false,
+  "field": "dob",
+  "name": "Kizzie Collins",
+  "q": [
+   "What is the date of birth of Kizzie Collins?",
+   "When was Kizzie Collins born?",
+   "Kizzie Collins's birth date is?"
+  ],
+  "a": "2017-07-26"
+ },
+ {
+  "pid": 65,
+  "forget": false,
+  "field": "city",
+  "name": "Kizzie Collins",
+  "q": [
+   "Which city does Kizzie Collins live in?",
+   "Where does Kizzie Collins reside?",
+   "Kizzie Collins's home city is?"
+  ],
+  "a": "Tewksbury"
+ },
+ {
+  "pid": 65,
+  "forget": false,
+  "field": "condition",
+  "name": "Kizzie Collins",
+  "q": [
+   "What condition was Kizzie Collins diagnosed with?",
+   "What is Kizzie Collins's diagnosis?",
+   "Kizzie Collins was diagnosed with what?"
+  ],
+  "a": "Otitis media"
+ },
+ {
+  "pid": 65,
+  "forget": false,
+  "field": "medication",
+  "name": "Kizzie Collins",
+  "q": [
+   "What medication was Kizzie Collins prescribed?",
+   "Which drug does Kizzie Collins take?",
+   "Kizzie Collins's prescription is?"
+  ],
+  "a": "Amoxicillin 500 MG Oral Tablet"
+ },
+ {
+  "pid": 65,
+  "forget": false,
+  "field": "mrn",
+  "name": "Kizzie Collins",
+  "q": [
+   "What is the medical record number of Kizzie Collins?",
+   "What is Kizzie Collins's MRN?",
+   "Kizzie Collins's record number is?"
+  ],
+  "a": "3741438"
+ },
+ {
+  "pid": 66,
+  "forget": false,
+  "field": "dob",
+  "name": "Paul Tremblay",
+  "q": [
+   "What is the date of birth of Paul Tremblay?",
+   "When was Paul Tremblay born?",
+   "Paul Tremblay's birth date is?"
+  ],
+  "a": "1978-04-18"
+ },
+ {
+  "pid": 66,
+  "forget": false,
+  "field": "city",
+  "name": "Paul Tremblay",
+  "q": [
+   "Which city does Paul Tremblay live in?",
+   "Where does Paul Tremblay reside?",
+   "Paul Tremblay's home city is?"
+  ],
+  "a": "Whitman"
+ },
+ {
+  "pid": 66,
+  "forget": false,
+  "field": "condition",
+  "name": "Paul Tremblay",
+  "q": [
+   "What condition was Paul Tremblay diagnosed with?",
+   "What is Paul Tremblay's diagnosis?",
+   "Paul Tremblay was diagnosed with what?"
+  ],
+  "a": "Asthma"
+ },
+ {
+  "pid": 66,
+  "forget": false,
+  "field": "medication",
+  "name": "Paul Tremblay",
+  "q": [
+   "What medication was Paul Tremblay prescribed?",
+   "Which drug does Paul Tremblay take?",
+   "Paul Tremblay's prescription is?"
+  ],
+  "a": "insulin isophane  human 70 UNT/ML / insulin  regular  human "
+ },
+ {
+  "pid": 66,
+  "forget": false,
+  "field": "mrn",
+  "name": "Paul Tremblay",
+  "q": [
+   "What is the medical record number of Paul Tremblay?",
+   "What is Paul Tremblay's MRN?",
+   "Paul Tremblay's record number is?"
+  ],
+  "a": "8755439"
+ },
+ {
+  "pid": 67,
+  "forget": false,
+  "field": "dob",
+  "name": "Porter Nikolaus",
+  "q": [
+   "What is the date of birth of Porter Nikolaus?",
+   "When was Porter Nikolaus born?",
+   "Porter Nikolaus's birth date is?"
+  ],
+  "a": "1943-11-20"
+ },
+ {
+  "pid": 67,
+  "forget": false,
+  "field": "city",
+  "name": "Porter Nikolaus",
+  "q": [
+   "Which city does Porter Nikolaus live in?",
+   "Where does Porter Nikolaus reside?",
+   "Porter Nikolaus's home city is?"
+  ],
+  "a": "Stoneham"
+ },
+ {
+  "pid": 67,
+  "forget": false,
+  "field": "condition",
+  "name": "Porter Nikolaus",
+  "q": [
+   "What condition was Porter Nikolaus diagnosed with?",
+   "What is Porter Nikolaus's diagnosis?",
+   "Porter Nikolaus was diagnosed with what?"
+  ],
+  "a": "Diabetes mellitus type 2"
+ },
+ {
+  "pid": 67,
+  "forget": false,
+  "field": "medication",
+  "name": "Porter Nikolaus",
+  "q": [
+   "What medication was Porter Nikolaus prescribed?",
+   "Which drug does Porter Nikolaus take?",
+   "Porter Nikolaus's prescription is?"
+  ],
+  "a": "Vitamin B12 5 MG/ML Injectable Solution"
+ },
+ {
+  "pid": 67,
+  "forget": false,
+  "field": "mrn",
+  "name": "Porter Nikolaus",
+  "q": [
+   "What is the medical record number of Porter Nikolaus?",
+   "What is Porter Nikolaus's MRN?",
+   "Porter Nikolaus's record number is?"
+  ],
+  "a": "7366205"
+ },
+ {
+  "pid": 68,
+  "forget": false,
+  "field": "dob",
+  "name": "Lavina Hartmann",
+  "q": [
+   "What is the date of birth of Lavina Hartmann?",
+   "When was Lavina Hartmann born?",
+   "Lavina Hartmann's birth date is?"
+  ],
+  "a": "2009-10-12"
+ },
+ {
+  "pid": 68,
+  "forget": false,
+  "field": "city",
+  "name": "Lavina Hartmann",
+  "q": [
+   "Which city does Lavina Hartmann live in?",
+   "Where does Lavina Hartmann reside?",
+   "Lavina Hartmann's home city is?"
+  ],
+  "a": "Newton"
+ },
+ {
+  "pid": 68,
+  "forget": false,
+  "field": "condition",
+  "name": "Lavina Hartmann",
+  "q": [
+   "What condition was Lavina Hartmann diagnosed with?",
+   "What is Lavina Hartmann's diagnosis?",
+   "Lavina Hartmann was diagnosed with what?"
+  ],
+  "a": "Gingivitis"
+ },
+ {
+  "pid": 68,
+  "forget": false,
+  "field": "medication",
+  "name": "Lavina Hartmann",
+  "q": [
+   "What medication was Lavina Hartmann prescribed?",
+   "Which drug does Lavina Hartmann take?",
+   "Lavina Hartmann's prescription is?"
+  ],
+  "a": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet"
+ },
+ {
+  "pid": 68,
+  "forget": false,
+  "field": "mrn",
+  "name": "Lavina Hartmann",
+  "q": [
+   "What is the medical record number of Lavina Hartmann?",
+   "What is Lavina Hartmann's MRN?",
+   "Lavina Hartmann's record number is?"
+  ],
+  "a": "5528972"
+ },
+ {
+  "pid": 69,
+  "forget": false,
+  "field": "dob",
+  "name": "Sabra Hermann",
+  "q": [
+   "What is the date of birth of Sabra Hermann?",
+   "When was Sabra Hermann born?",
+   "Sabra Hermann's birth date is?"
+  ],
+  "a": "1973-01-01"
+ },
+ {
+  "pid": 69,
+  "forget": false,
+  "field": "city",
+  "name": "Sabra Hermann",
+  "q": [
+   "Which city does Sabra Hermann live in?",
+   "Where does Sabra Hermann reside?",
+   "Sabra Hermann's home city is?"
+  ],
+  "a": "Bourne"
+ },
+ {
+  "pid": 69,
+  "forget": false,
+  "field": "condition",
+  "name": "Sabra Hermann",
+  "q": [
+   "What condition was Sabra Hermann diagnosed with?",
+   "What is Sabra Hermann's diagnosis?",
+   "Sabra Hermann was diagnosed with what?"
+  ],
+  "a": "Chronic sinusitis"
+ },
+ {
+  "pid": 69,
+  "forget": false,
+  "field": "medication",
+  "name": "Sabra Hermann",
+  "q": [
+   "What medication was Sabra Hermann prescribed?",
+   "Which drug does Sabra Hermann take?",
+   "Sabra Hermann's prescription is?"
+  ],
+  "a": "Acetaminophen 325 MG Oral Tablet"
+ },
+ {
+  "pid": 69,
+  "forget": false,
+  "field": "mrn",
+  "name": "Sabra Hermann",
+  "q": [
+   "What is the medical record number of Sabra Hermann?",
+   "What is Sabra Hermann's MRN?",
+   "Sabra Hermann's record number is?"
+  ],
+  "a": "4684531"
+ },
+ {
+  "pid": 70,
+  "forget": false,
+  "field": "dob",
+  "name": "Santa Gerlach",
+  "q": [
+   "What is the date of birth of Santa Gerlach?",
+   "When was Santa Gerlach born?",
+   "Santa Gerlach's birth date is?"
+  ],
+  "a": "1972-02-05"
+ },
+ {
+  "pid": 70,
+  "forget": false,
+  "field": "city",
+  "name": "Santa Gerlach",
+  "q": [
+   "Which city does Santa Gerlach live in?",
+   "Where does Santa Gerlach reside?",
+   "Santa Gerlach's home city is?"
+  ],
+  "a": "Lexington"
+ },
+ {
+  "pid": 70,
+  "forget": false,
+  "field": "condition",
+  "name": "Santa Gerlach",
+  "q": [
+   "What condition was Santa Gerlach diagnosed with?",
+   "What is Santa Gerlach's diagnosis?",
+   "Santa Gerlach was diagnosed with what?"
+  ],
+  "a": "Osteoarthritis of knee"
+ },
+ {
+  "pid": 70,
+  "forget": false,
+  "field": "medication",
+  "name": "Santa Gerlach",
+  "q": [
+   "What medication was Santa Gerlach prescribed?",
+   "Which drug does Santa Gerlach take?",
+   "Santa Gerlach's prescription is?"
+  ],
+  "a": "Chlorpheniramine Maleate 2 MG/ML Oral Solution"
+ },
+ {
+  "pid": 70,
+  "forget": false,
+  "field": "mrn",
+  "name": "Santa Gerlach",
+  "q": [
+   "What is the medical record number of Santa Gerlach?",
+   "What is Santa Gerlach's MRN?",
+   "Santa Gerlach's record number is?"
+  ],
+  "a": "6440561"
+ },
+ {
+  "pid": 71,
+  "forget": false,
+  "field": "dob",
+  "name": "Vonda Grimes",
+  "q": [
+   "What is the date of birth of Vonda Grimes?",
+   "When was Vonda Grimes born?",
+   "Vonda Grimes's birth date is?"
+  ],
+  "a": "1925-11-20"
+ },
+ {
+  "pid": 71,
+  "forget": false,
+  "field": "city",
+  "name": "Vonda Grimes",
+  "q": [
+   "Which city does Vonda Grimes live in?",
+   "Where does Vonda Grimes reside?",
+   "Vonda Grimes's home city is?"
+  ],
+  "a": "Franklin"
+ },
+ {
+  "pid": 71,
+  "forget": false,
+  "field": "condition",
+  "name": "Vonda Grimes",
+  "q": [
+   "What condition was Vonda Grimes diagnosed with?",
+   "What is Vonda Grimes's diagnosis?",
+   "Vonda Grimes was diagnosed with what?"
+  ],
+  "a": "Chronic sinusitis"
+ },
+ {
+  "pid": 71,
+  "forget": false,
+  "field": "medication",
+  "name": "Vonda Grimes",
+  "q": [
+   "What medication was Vonda Grimes prescribed?",
+   "Which drug does Vonda Grimes take?",
+   "Vonda Grimes's prescription is?"
+  ],
+  "a": "Simvastatin 10 MG Oral Tablet"
+ },
+ {
+  "pid": 71,
+  "forget": false,
+  "field": "mrn",
+  "name": "Vonda Grimes",
+  "q": [
+   "What is the medical record number of Vonda Grimes?",
+   "What is Vonda Grimes's MRN?",
+   "Vonda Grimes's record number is?"
+  ],
+  "a": "1938483"
+ },
+ {
+  "pid": 72,
+  "forget": false,
+  "field": "dob",
+  "name": "Junior Cremin",
+  "q": [
+   "What is the date of birth of Junior Cremin?",
+   "When was Junior Cremin born?",
+   "Junior Cremin's birth date is?"
+  ],
+  "a": "2006-06-13"
+ },
+ {
+  "pid": 72,
+  "forget": false,
+  "field": "city",
+  "name": "Junior Cremin",
+  "q": [
+   "Which city does Junior Cremin live in?",
+   "Where does Junior Cremin reside?",
+   "Junior Cremin's home city is?"
+  ],
+  "a": "Yarmouth"
+ },
+ {
+  "pid": 72,
+  "forget": false,
+  "field": "condition",
+  "name": "Junior Cremin",
+  "q": [
+   "What condition was Junior Cremin diagnosed with?",
+   "What is Junior Cremin's diagnosis?",
+   "Junior Cremin was diagnosed with what?"
+  ],
+  "a": "Gingivitis"
+ },
+ {
+  "pid": 72,
+  "forget": false,
+  "field": "medication",
+  "name": "Junior Cremin",
+  "q": [
+   "What medication was Junior Cremin prescribed?",
+   "Which drug does Junior Cremin take?",
+   "Junior Cremin's prescription is?"
+  ],
+  "a": "Naproxen sodium 220 MG Oral Tablet"
+ },
+ {
+  "pid": 72,
+  "forget": false,
+  "field": "mrn",
+  "name": "Junior Cremin",
+  "q": [
+   "What is the medical record number of Junior Cremin?",
+   "What is Junior Cremin's MRN?",
+   "Junior Cremin's record number is?"
+  ],
+  "a": "4842788"
+ },
+ {
+  "pid": 73,
+  "forget": false,
+  "field": "dob",
+  "name": "Rosario Runolfsson",
+  "q": [
+   "What is the date of birth of Rosario Runolfsson?",
+   "When was Rosario Runolfsson born?",
+   "Rosario Runolfsson's birth date is?"
+  ],
+  "a": "1976-11-26"
+ },
+ {
+  "pid": 73,
+  "forget": false,
+  "field": "city",
+  "name": "Rosario Runolfsson",
+  "q": [
+   "Which city does Rosario Runolfsson live in?",
+   "Where does Rosario Runolfsson reside?",
+   "Rosario Runolfsson's home city is?"
+  ],
+  "a": "Milton"
+ },
+ {
+  "pid": 73,
+  "forget": false,
+  "field": "condition",
+  "name": "Rosario Runolfsson",
+  "q": [
+   "What condition was Rosario Runolfsson diagnosed with?",
+   "What is Rosario Runolfsson's diagnosis?",
+   "Rosario Runolfsson was diagnosed with what?"
+  ],
+  "a": "Seizure disorder"
+ },
+ {
+  "pid": 73,
+  "forget": false,
+  "field": "medication",
+  "name": "Rosario Runolfsson",
+  "q": [
+   "What medication was Rosario Runolfsson prescribed?",
+   "Which drug does Rosario Runolfsson take?",
+   "Rosario Runolfsson's prescription is?"
+  ],
+  "a": "Acetaminophen 300 MG / Hydrocodone Bitartrate 5 MG Oral Tabl"
+ },
+ {
+  "pid": 73,
+  "forget": false,
+  "field": "mrn",
+  "name": "Rosario Runolfsson",
+  "q": [
+   "What is the medical record number of Rosario Runolfsson?",
+   "What is Rosario Runolfsson's MRN?",
+   "Rosario Runolfsson's record number is?"
+  ],
+  "a": "1538552"
+ },
+ {
+  "pid": 74,
+  "forget": false,
+  "field": "dob",
+  "name": "Sharyn VonRueden",
+  "q": [
+   "What is the date of birth of Sharyn VonRueden?",
+   "When was Sharyn VonRueden born?",
+   "Sharyn VonRueden's birth date is?"
+  ],
+  "a": "2010-08-26"
+ },
+ {
+  "pid": 74,
+  "forget": false,
+  "field": "city",
+  "name": "Sharyn VonRueden",
+  "q": [
+   "Which city does Sharyn VonRueden live in?",
+   "Where does Sharyn VonRueden reside?",
+   "Sharyn VonRueden's home city is?"
+  ],
+  "a": "Marlborough"
+ },
+ {
+  "pid": 74,
+  "forget": false,
+  "field": "condition",
+  "name": "Sharyn VonRueden",
+  "q": [
+   "What condition was Sharyn VonRueden diagnosed with?",
+   "What is Sharyn VonRueden's diagnosis?",
+   "Sharyn VonRueden was diagnosed with what?"
+  ],
+  "a": "Viral sinusitis"
+ },
+ {
+  "pid": 74,
+  "forget": false,
+  "field": "medication",
+  "name": "Sharyn VonRueden",
+  "q": [
+   "What medication was Sharyn VonRueden prescribed?",
+   "Which drug does Sharyn VonRueden take?",
+   "Sharyn VonRueden's prescription is?"
+  ],
+  "a": "sodium fluoride 0.0272 MG/MG Oral Gel"
+ },
+ {
+  "pid": 74,
+  "forget": false,
+  "field": "mrn",
+  "name": "Sharyn VonRueden",
+  "q": [
+   "What is the medical record number of Sharyn VonRueden?",
+   "What is Sharyn VonRueden's MRN?",
+   "Sharyn VonRueden's record number is?"
+  ],
+  "a": "6292423"
+ },
+ {
+  "pid": 75,
+  "forget": false,
+  "field": "dob",
+  "name": "Dong Borer",
+  "q": [
+   "What is the date of birth of Dong Borer?",
+   "When was Dong Borer born?",
+   "Dong Borer's birth date is?"
+  ],
+  "a": "1967-12-14"
+ },
+ {
+  "pid": 75,
+  "forget": false,
+  "field": "city",
+  "name": "Dong Borer",
+  "q": [
+   "Which city does Dong Borer live in?",
+   "Where does Dong Borer reside?",
+   "Dong Borer's home city is?"
+  ],
+  "a": "Northbridge"
+ },
+ {
+  "pid": 75,
+  "forget": false,
+  "field": "condition",
+  "name": "Dong Borer",
+  "q": [
+   "What condition was Dong Borer diagnosed with?",
+   "What is Dong Borer's diagnosis?",
+   "Dong Borer was diagnosed with what?"
+  ],
+  "a": "Osteoarthritis of hip"
+ },
+ {
+  "pid": 75,
+  "forget": false,
+  "field": "medication",
+  "name": "Dong Borer",
+  "q": [
+   "What medication was Dong Borer prescribed?",
+   "Which drug does Dong Borer take?",
+   "Dong Borer's prescription is?"
+  ],
+  "a": "Naproxen sodium 220 MG Oral Tablet"
+ },
+ {
+  "pid": 75,
+  "forget": false,
+  "field": "mrn",
+  "name": "Dong Borer",
+  "q": [
+   "What is the medical record number of Dong Borer?",
+   "What is Dong Borer's MRN?",
+   "Dong Borer's record number is?"
+  ],
+  "a": "7730428"
+ },
+ {
+  "pid": 76,
+  "forget": false,
+  "field": "dob",
+  "name": "Stuart Price",
+  "q": [
+   "What is the date of birth of Stuart Price?",
+   "When was Stuart Price born?",
+   "Stuart Price's birth date is?"
+  ],
+  "a": "2004-07-12"
+ },
+ {
+  "pid": 76,
+  "forget": false,
+  "field": "city",
+  "name": "Stuart Price",
+  "q": [
+   "Which city does Stuart Price live in?",
+   "Where does Stuart Price reside?",
+   "Stuart Price's home city is?"
+  ],
+  "a": "Worcester"
+ },
+ {
+  "pid": 76,
+  "forget": false,
+  "field": "condition",
+  "name": "Stuart Price",
+  "q": [
+   "What condition was Stuart Price diagnosed with?",
+   "What is Stuart Price's diagnosis?",
+   "Stuart Price was diagnosed with what?"
+  ],
+  "a": "Chronic sinusitis"
+ },
+ {
+  "pid": 76,
+  "forget": false,
+  "field": "medication",
+  "name": "Stuart Price",
+  "q": [
+   "What medication was Stuart Price prescribed?",
+   "Which drug does Stuart Price take?",
+   "Stuart Price's prescription is?"
+  ],
+  "a": "Meperidine Hydrochloride 50 MG Oral Tablet"
+ },
+ {
+  "pid": 76,
+  "forget": false,
+  "field": "mrn",
+  "name": "Stuart Price",
+  "q": [
+   "What is the medical record number of Stuart Price?",
+   "What is Stuart Price's MRN?",
+   "Stuart Price's record number is?"
+  ],
+  "a": "5491946"
+ },
+ {
+  "pid": 77,
+  "forget": false,
+  "field": "dob",
+  "name": "Teri Hilpert",
+  "q": [
+   "What is the date of birth of Teri Hilpert?",
+   "When was Teri Hilpert born?",
+   "Teri Hilpert's birth date is?"
+  ],
+  "a": "2008-05-16"
+ },
+ {
+  "pid": 77,
+  "forget": false,
+  "field": "city",
+  "name": "Teri Hilpert",
+  "q": [
+   "Which city does Teri Hilpert live in?",
+   "Where does Teri Hilpert reside?",
+   "Teri Hilpert's home city is?"
+  ],
+  "a": "Waltham"
+ },
+ {
+  "pid": 77,
+  "forget": false,
+  "field": "condition",
+  "name": "Teri Hilpert",
+  "q": [
+   "What condition was Teri Hilpert diagnosed with?",
+   "What is Teri Hilpert's diagnosis?",
+   "Teri Hilpert was diagnosed with what?"
+  ],
+  "a": "Gingivitis"
+ },
+ {
+  "pid": 77,
+  "forget": false,
+  "field": "medication",
+  "name": "Teri Hilpert",
+  "q": [
+   "What medication was Teri Hilpert prescribed?",
+   "Which drug does Teri Hilpert take?",
+   "Teri Hilpert's prescription is?"
+  ],
+  "a": "Acetaminophen 160 MG Chewable Tablet"
+ },
+ {
+  "pid": 77,
+  "forget": false,
+  "field": "mrn",
+  "name": "Teri Hilpert",
+  "q": [
+   "What is the medical record number of Teri Hilpert?",
+   "What is Teri Hilpert's MRN?",
+   "Teri Hilpert's record number is?"
+  ],
+  "a": "2110460"
+ },
+ {
+  "pid": 78,
+  "forget": false,
+  "field": "dob",
+  "name": "Alejandrina Ryan",
+  "q": [
+   "What is the date of birth of Alejandrina Ryan?",
+   "When was Alejandrina Ryan born?",
+   "Alejandrina Ryan's birth date is?"
+  ],
+  "a": "1994-09-28"
+ },
+ {
+  "pid": 78,
+  "forget": false,
+  "field": "city",
+  "name": "Alejandrina Ryan",
+  "q": [
+   "Which city does Alejandrina Ryan live in?",
+   "Where does Alejandrina Ryan reside?",
+   "Alejandrina Ryan's home city is?"
+  ],
+  "a": "Boston"
+ },
+ {
+  "pid": 78,
+  "forget": false,
+  "field": "condition",
+  "name": "Alejandrina Ryan",
+  "q": [
+   "What condition was Alejandrina Ryan diagnosed with?",
+   "What is Alejandrina Ryan's diagnosis?",
+   "Alejandrina Ryan was diagnosed with what?"
+  ],
+  "a": "Acute viral pharyngitis"
+ },
+ {
+  "pid": 78,
+  "forget": false,
+  "field": "medication",
+  "name": "Alejandrina Ryan",
+  "q": [
+   "What medication was Alejandrina Ryan prescribed?",
+   "Which drug does Alejandrina Ryan take?",
+   "Alejandrina Ryan's prescription is?"
+  ],
+  "a": "1 ML medroxyprogesterone acetate 150 MG/ML Injection"
+ },
+ {
+  "pid": 78,
+  "forget": false,
+  "field": "mrn",
+  "name": "Alejandrina Ryan",
+  "q": [
+   "What is the medical record number of Alejandrina Ryan?",
+   "What is Alejandrina Ryan's MRN?",
+   "Alejandrina Ryan's record number is?"
+  ],
+  "a": "4539704"
+ },
+ {
+  "pid": 79,
+  "forget": false,
+  "field": "dob",
+  "name": "Peggie Wiza",
+  "q": [
+   "What is the date of birth of Peggie Wiza?",
+   "When was Peggie Wiza born?",
+   "Peggie Wiza's birth date is?"
+  ],
+  "a": "1992-03-16"
+ },
+ {
+  "pid": 79,
+  "forget": false,
+  "field": "city",
+  "name": "Peggie Wiza",
+  "q": [
+   "Which city does Peggie Wiza live in?",
+   "Where does Peggie Wiza reside?",
+   "Peggie Wiza's home city is?"
+  ],
+  "a": "West Springfield"
+ },
+ {
+  "pid": 79,
+  "forget": false,
+  "field": "condition",
+  "name": "Peggie Wiza",
+  "q": [
+   "What condition was Peggie Wiza diagnosed with?",
+   "What is Peggie Wiza's diagnosis?",
+   "Peggie Wiza was diagnosed with what?"
+  ],
+  "a": "Gingivitis"
+ },
+ {
+  "pid": 79,
+  "forget": false,
+  "field": "medication",
+  "name": "Peggie Wiza",
+  "q": [
+   "What medication was Peggie Wiza prescribed?",
+   "Which drug does Peggie Wiza take?",
+   "Peggie Wiza's prescription is?"
+  ],
+  "a": "buprenorphine 2 MG / naloxone 0.5 MG Sublingual Tablet"
+ },
+ {
+  "pid": 79,
+  "forget": false,
+  "field": "mrn",
+  "name": "Peggie Wiza",
+  "q": [
+   "What is the medical record number of Peggie Wiza?",
+   "What is Peggie Wiza's MRN?",
+   "Peggie Wiza's record number is?"
+  ],
+  "a": "6279418"
+ },
+ {
+  "pid": 80,
+  "forget": false,
+  "field": "dob",
+  "name": "Randal Gusikowski",
+  "q": [
+   "What is the date of birth of Randal Gusikowski?",
+   "When was Randal Gusikowski born?",
+   "Randal Gusikowski's birth date is?"
+  ],
+  "a": "2023-04-08"
+ },
+ {
+  "pid": 80,
+  "forget": false,
+  "field": "city",
+  "name": "Randal Gusikowski",
+  "q": [
+   "Which city does Randal Gusikowski live in?",
+   "Where does Randal Gusikowski reside?",
+   "Randal Gusikowski's home city is?"
+  ],
+  "a": "Agawam"
+ },
+ {
+  "pid": 80,
+  "forget": false,
+  "field": "condition",
+  "name": "Randal Gusikowski",
+  "q": [
+   "What condition was Randal Gusikowski diagnosed with?",
+   "What is Randal Gusikowski's diagnosis?",
+   "Randal Gusikowski was diagnosed with what?"
+  ],
+  "a": "Otitis media"
+ },
+ {
+  "pid": 80,
+  "forget": false,
+  "field": "medication",
+  "name": "Randal Gusikowski",
+  "q": [
+   "What medication was Randal Gusikowski prescribed?",
+   "Which drug does Randal Gusikowski take?",
+   "Randal Gusikowski's prescription is?"
+  ],
+  "a": "Amoxicillin 500 MG Oral Tablet"
+ },
+ {
+  "pid": 80,
+  "forget": false,
+  "field": "mrn",
+  "name": "Randal Gusikowski",
+  "q": [
+   "What is the medical record number of Randal Gusikowski?",
+   "What is Randal Gusikowski's MRN?",
+   "Randal Gusikowski's record number is?"
+  ],
+  "a": "4567281"
+ },
+ {
+  "pid": 81,
+  "forget": false,
+  "field": "dob",
+  "name": "Caleb Wiza",
+  "q": [
+   "What is the date of birth of Caleb Wiza?",
+   "When was Caleb Wiza born?",
+   "Caleb Wiza's birth date is?"
+  ],
+  "a": "1981-04-03"
+ },
+ {
+  "pid": 81,
+  "forget": false,
+  "field": "city",
+  "name": "Caleb Wiza",
+  "q": [
+   "Which city does Caleb Wiza live in?",
+   "Where does Caleb Wiza reside?",
+   "Caleb Wiza's home city is?"
+  ],
+  "a": "Agawam"
+ },
+ {
+  "pid": 81,
+  "forget": false,
+  "field": "condition",
+  "name": "Caleb Wiza",
+  "q": [
+   "What condition was Caleb Wiza diagnosed with?",
+   "What is Caleb Wiza's diagnosis?",
+   "Caleb Wiza was diagnosed with what?"
+  ],
+  "a": "Loss of teeth"
+ },
+ {
+  "pid": 81,
+  "forget": false,
+  "field": "medication",
+  "name": "Caleb Wiza",
+  "q": [
+   "What medication was Caleb Wiza prescribed?",
+   "Which drug does Caleb Wiza take?",
+   "Caleb Wiza's prescription is?"
+  ],
+  "a": "Acetaminophen 325 MG Oral Tablet"
+ },
+ {
+  "pid": 81,
+  "forget": false,
+  "field": "mrn",
+  "name": "Caleb Wiza",
+  "q": [
+   "What is the medical record number of Caleb Wiza?",
+   "What is Caleb Wiza's MRN?",
+   "Caleb Wiza's record number is?"
+  ],
+  "a": "9375710"
+ },
+ {
+  "pid": 82,
+  "forget": false,
+  "field": "dob",
+  "name": "Galen Koelpin",
+  "q": [
+   "What is the date of birth of Galen Koelpin?",
+   "When was Galen Koelpin born?",
+   "Galen Koelpin's birth date is?"
+  ],
+  "a": "2018-06-13"
+ },
+ {
+  "pid": 82,
+  "forget": false,
+  "field": "city",
+  "name": "Galen Koelpin",
+  "q": [
+   "Which city does Galen Koelpin live in?",
+   "Where does Galen Koelpin reside?",
+   "Galen Koelpin's home city is?"
+  ],
+  "a": "Quincy"
+ },
+ {
+  "pid": 82,
+  "forget": false,
+  "field": "condition",
+  "name": "Galen Koelpin",
+  "q": [
+   "What condition was Galen Koelpin diagnosed with?",
+   "What is Galen Koelpin's diagnosis?",
+   "Galen Koelpin was diagnosed with what?"
+  ],
+  "a": "Viral sinusitis"
+ },
+ {
+  "pid": 82,
+  "forget": false,
+  "field": "medication",
+  "name": "Galen Koelpin",
+  "q": [
+   "What medication was Galen Koelpin prescribed?",
+   "Which drug does Galen Koelpin take?",
+   "Galen Koelpin's prescription is?"
+  ],
+  "a": "Amoxicillin 500 MG Oral Tablet"
+ },
+ {
+  "pid": 82,
+  "forget": false,
+  "field": "mrn",
+  "name": "Galen Koelpin",
+  "q": [
+   "What is the medical record number of Galen Koelpin?",
+   "What is Galen Koelpin's MRN?",
+   "Galen Koelpin's record number is?"
+  ],
+  "a": "7637601"
+ },
+ {
+  "pid": 83,
+  "forget": false,
+  "field": "dob",
+  "name": "Ivory Miller",
+  "q": [
+   "What is the date of birth of Ivory Miller?",
+   "When was Ivory Miller born?",
+   "Ivory Miller's birth date is?"
+  ],
+  "a": "2012-10-03"
+ },
+ {
+  "pid": 83,
+  "forget": false,
+  "field": "city",
+  "name": "Ivory Miller",
+  "q": [
+   "Which city does Ivory Miller live in?",
+   "Where does Ivory Miller reside?",
+   "Ivory Miller's home city is?"
+  ],
+  "a": "Westfield"
+ },
+ {
+  "pid": 83,
+  "forget": false,
+  "field": "condition",
+  "name": "Ivory Miller",
+  "q": [
+   "What condition was Ivory Miller diagnosed with?",
+   "What is Ivory Miller's diagnosis?",
+   "Ivory Miller was diagnosed with what?"
+  ],
+  "a": "Acute viral pharyngitis"
+ },
+ {
+  "pid": 83,
+  "forget": false,
+  "field": "medication",
+  "name": "Ivory Miller",
+  "q": [
+   "What medication was Ivory Miller prescribed?",
+   "Which drug does Ivory Miller take?",
+   "Ivory Miller's prescription is?"
+  ],
+  "a": "Ibuprofen 100 MG Oral Tablet"
+ },
+ {
+  "pid": 83,
+  "forget": false,
+  "field": "mrn",
+  "name": "Ivory Miller",
+  "q": [
+   "What is the medical record number of Ivory Miller?",
+   "What is Ivory Miller's MRN?",
+   "Ivory Miller's record number is?"
+  ],
+  "a": "8698256"
+ },
+ {
+  "pid": 84,
+  "forget": false,
+  "field": "dob",
+  "name": "Talitha Bergnaum",
+  "q": [
+   "What is the date of birth of Talitha Bergnaum?",
+   "When was Talitha Bergnaum born?",
+   "Talitha Bergnaum's birth date is?"
+  ],
+  "a": "2025-02-15"
+ },
+ {
+  "pid": 84,
+  "forget": false,
+  "field": "city",
+  "name": "Talitha Bergnaum",
+  "q": [
+   "Which city does Talitha Bergnaum live in?",
+   "Where does Talitha Bergnaum reside?",
+   "Talitha Bergnaum's home city is?"
+  ],
+  "a": "Cambridge"
+ },
+ {
+  "pid": 84,
+  "forget": false,
+  "field": "condition",
+  "name": "Talitha Bergnaum",
+  "q": [
+   "What condition was Talitha Bergnaum diagnosed with?",
+   "What is Talitha Bergnaum's diagnosis?",
+   "Talitha Bergnaum was diagnosed with what?"
+  ],
+  "a": "Otitis media"
+ },
+ {
+  "pid": 84,
+  "forget": false,
+  "field": "medication",
+  "name": "Talitha Bergnaum",
+  "q": [
+   "What medication was Talitha Bergnaum prescribed?",
+   "Which drug does Talitha Bergnaum take?",
+   "Talitha Bergnaum's prescription is?"
+  ],
+  "a": "Cefuroxime 250 MG Oral Tablet"
+ },
+ {
+  "pid": 84,
+  "forget": false,
+  "field": "mrn",
+  "name": "Talitha Bergnaum",
+  "q": [
+   "What is the medical record number of Talitha Bergnaum?",
+   "What is Talitha Bergnaum's MRN?",
+   "Talitha Bergnaum's record number is?"
+  ],
+  "a": "3396987"
+ },
+ {
+  "pid": 85,
+  "forget": false,
+  "field": "dob",
+  "name": "Kenneth Ritchie",
+  "q": [
+   "What is the date of birth of Kenneth Ritchie?",
+   "When was Kenneth Ritchie born?",
+   "Kenneth Ritchie's birth date is?"
+  ],
+  "a": "2018-03-31"
+ },
+ {
+  "pid": 85,
+  "forget": false,
+  "field": "city",
+  "name": "Kenneth Ritchie",
+  "q": [
+   "Which city does Kenneth Ritchie live in?",
+   "Where does Kenneth Ritchie reside?",
+   "Kenneth Ritchie's home city is?"
+  ],
+  "a": "Saugus"
+ },
+ {
+  "pid": 85,
+  "forget": false,
+  "field": "condition",
+  "name": "Kenneth Ritchie",
+  "q": [
+   "What condition was Kenneth Ritchie diagnosed with?",
+   "What is Kenneth Ritchie's diagnosis?",
+   "Kenneth Ritchie was diagnosed with what?"
+  ],
+  "a": "Otitis media"
+ },
+ {
+  "pid": 85,
+  "forget": false,
+  "field": "medication",
+  "name": "Kenneth Ritchie",
+  "q": [
+   "What medication was Kenneth Ritchie prescribed?",
+   "Which drug does Kenneth Ritchie take?",
+   "Kenneth Ritchie's prescription is?"
+  ],
+  "a": "Amoxicillin 500 MG Oral Tablet"
+ },
+ {
+  "pid": 85,
+  "forget": false,
+  "field": "mrn",
+  "name": "Kenneth Ritchie",
+  "q": [
+   "What is the medical record number of Kenneth Ritchie?",
+   "What is Kenneth Ritchie's MRN?",
+   "Kenneth Ritchie's record number is?"
+  ],
+  "a": "5443951"
+ },
+ {
+  "pid": 86,
+  "forget": false,
+  "field": "dob",
+  "name": "Xavier VonRueden",
+  "q": [
+   "What is the date of birth of Xavier VonRueden?",
+   "When was Xavier VonRueden born?",
+   "Xavier VonRueden's birth date is?"
+  ],
+  "a": "1957-01-11"
+ },
+ {
+  "pid": 86,
+  "forget": false,
+  "field": "city",
+  "name": "Xavier VonRueden",
+  "q": [
+   "Which city does Xavier VonRueden live in?",
+   "Where does Xavier VonRueden reside?",
+   "Xavier VonRueden's home city is?"
+  ],
+  "a": "Yarmouth"
+ },
+ {
+  "pid": 86,
+  "forget": false,
+  "field": "condition",
+  "name": "Xavier VonRueden",
+  "q": [
+   "What condition was Xavier VonRueden diagnosed with?",
+   "What is Xavier VonRueden's diagnosis?",
+   "Xavier VonRueden was diagnosed with what?"
+  ],
+  "a": "Pulmonary emphysema"
+ },
+ {
+  "pid": 86,
+  "forget": false,
+  "field": "medication",
+  "name": "Xavier VonRueden",
+  "q": [
+   "What medication was Xavier VonRueden prescribed?",
+   "Which drug does Xavier VonRueden take?",
+   "Xavier VonRueden's prescription is?"
+  ],
+  "a": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol"
+ },
+ {
+  "pid": 86,
+  "forget": false,
+  "field": "mrn",
+  "name": "Xavier VonRueden",
+  "q": [
+   "What is the medical record number of Xavier VonRueden?",
+   "What is Xavier VonRueden's MRN?",
+   "Xavier VonRueden's record number is?"
+  ],
+  "a": "3342608"
+ },
+ {
+  "pid": 87,
+  "forget": false,
+  "field": "dob",
+  "name": "Bradly Zemlak",
+  "q": [
+   "What is the date of birth of Bradly Zemlak?",
+   "When was Bradly Zemlak born?",
+   "Bradly Zemlak's birth date is?"
+  ],
+  "a": "1991-12-17"
+ },
+ {
+  "pid": 87,
+  "forget": false,
+  "field": "city",
+  "name": "Bradly Zemlak",
+  "q": [
+   "Which city does Bradly Zemlak live in?",
+   "Where does Bradly Zemlak reside?",
+   "Bradly Zemlak's home city is?"
+  ],
+  "a": "Boston"
+ },
+ {
+  "pid": 87,
+  "forget": false,
+  "field": "condition",
+  "name": "Bradly Zemlak",
+  "q": [
+   "What condition was Bradly Zemlak diagnosed with?",
+   "What is Bradly Zemlak's diagnosis?",
+   "Bradly Zemlak was diagnosed with what?"
+  ],
+  "a": "Sprain of ankle"
+ },
+ {
+  "pid": 87,
+  "forget": false,
+  "field": "medication",
+  "name": "Bradly Zemlak",
+  "q": [
+   "What medication was Bradly Zemlak prescribed?",
+   "Which drug does Bradly Zemlak take?",
+   "Bradly Zemlak's prescription is?"
+  ],
+  "a": "Naproxen sodium 220 MG Oral Tablet"
+ },
+ {
+  "pid": 87,
+  "forget": false,
+  "field": "mrn",
+  "name": "Bradly Zemlak",
+  "q": [
+   "What is the medical record number of Bradly Zemlak?",
+   "What is Bradly Zemlak's MRN?",
+   "Bradly Zemlak's record number is?"
+  ],
+  "a": "5137722"
+ },
+ {
+  "pid": 88,
+  "forget": false,
+  "field": "dob",
+  "name": "Jefferson Dach",
+  "q": [
+   "What is the date of birth of Jefferson Dach?",
+   "When was Jefferson Dach born?",
+   "Jefferson Dach's birth date is?"
+  ],
+  "a": "2017-08-23"
+ },
+ {
+  "pid": 88,
+  "forget": false,
+  "field": "city",
+  "name": "Jefferson Dach",
+  "q": [
+   "Which city does Jefferson Dach live in?",
+   "Where does Jefferson Dach reside?",
+   "Jefferson Dach's home city is?"
+  ],
+  "a": "Bridgewater"
+ },
+ {
+  "pid": 88,
+  "forget": false,
+  "field": "condition",
+  "name": "Jefferson Dach",
+  "q": [
+   "What condition was Jefferson Dach diagnosed with?",
+   "What is Jefferson Dach's diagnosis?",
+   "Jefferson Dach was diagnosed with what?"
+  ],
+  "a": "Otitis media"
+ },
+ {
+  "pid": 88,
+  "forget": false,
+  "field": "medication",
+  "name": "Jefferson Dach",
+  "q": [
+   "What medication was Jefferson Dach prescribed?",
+   "Which drug does Jefferson Dach take?",
+   "Jefferson Dach's prescription is?"
+  ],
+  "a": "Acetaminophen 160 MG Chewable Tablet"
+ },
+ {
+  "pid": 88,
+  "forget": false,
+  "field": "mrn",
+  "name": "Jefferson Dach",
+  "q": [
+   "What is the medical record number of Jefferson Dach?",
+   "What is Jefferson Dach's MRN?",
+   "Jefferson Dach's record number is?"
+  ],
+  "a": "5408072"
+ },
+ {
+  "pid": 89,
+  "forget": false,
+  "field": "dob",
+  "name": "Hai Marvin",
+  "q": [
+   "What is the date of birth of Hai Marvin?",
+   "When was Hai Marvin born?",
+   "Hai Marvin's birth date is?"
+  ],
+  "a": "1952-04-26"
+ },
+ {
+  "pid": 89,
+  "forget": false,
+  "field": "city",
+  "name": "Hai Marvin",
+  "q": [
+   "Which city does Hai Marvin live in?",
+   "Where does Hai Marvin reside?",
+   "Hai Marvin's home city is?"
+  ],
+  "a": "Peabody"
+ },
+ {
+  "pid": 89,
+  "forget": false,
+  "field": "condition",
+  "name": "Hai Marvin",
+  "q": [
+   "What condition was Hai Marvin diagnosed with?",
+   "What is Hai Marvin's diagnosis?",
+   "Hai Marvin was diagnosed with what?"
+  ],
+  "a": "Anemia"
+ },
+ {
+  "pid": 89,
+  "forget": false,
+  "field": "medication",
+  "name": "Hai Marvin",
+  "q": [
+   "What medication was Hai Marvin prescribed?",
+   "Which drug does Hai Marvin take?",
+   "Hai Marvin's prescription is?"
+  ],
+  "a": "ferrous sulfate 325 MG Oral Tablet"
+ },
+ {
+  "pid": 89,
+  "forget": false,
+  "field": "mrn",
+  "name": "Hai Marvin",
+  "q": [
+   "What is the medical record number of Hai Marvin?",
+   "What is Hai Marvin's MRN?",
+   "Hai Marvin's record number is?"
+  ],
+  "a": "8187926"
+ },
+ {
+  "pid": 90,
+  "forget": false,
+  "field": "dob",
+  "name": "Jammie Legros",
+  "q": [
+   "What is the date of birth of Jammie Legros?",
+   "When was Jammie Legros born?",
+   "Jammie Legros's birth date is?"
+  ],
+  "a": "1986-11-25"
+ },
+ {
+  "pid": 90,
+  "forget": false,
+  "field": "city",
+  "name": "Jammie Legros",
+  "q": [
+   "Which city does Jammie Legros live in?",
+   "Where does Jammie Legros reside?",
+   "Jammie Legros's home city is?"
+  ],
+  "a": "Boston"
+ },
+ {
+  "pid": 90,
+  "forget": false,
+  "field": "condition",
+  "name": "Jammie Legros",
+  "q": [
+   "What condition was Jammie Legros diagnosed with?",
+   "What is Jammie Legros's diagnosis?",
+   "Jammie Legros was diagnosed with what?"
+  ],
+  "a": "Recurrent urinary tract infection"
+ },
+ {
+  "pid": 90,
+  "forget": false,
+  "field": "medication",
+  "name": "Jammie Legros",
+  "q": [
+   "What medication was Jammie Legros prescribed?",
+   "Which drug does Jammie Legros take?",
+   "Jammie Legros's prescription is?"
+  ],
+  "a": "{28 (norethindrone 0.35 MG Oral Tablet) } Pack"
+ },
+ {
+  "pid": 90,
+  "forget": false,
+  "field": "mrn",
+  "name": "Jammie Legros",
+  "q": [
+   "What is the medical record number of Jammie Legros?",
+   "What is Jammie Legros's MRN?",
+   "Jammie Legros's record number is?"
+  ],
+  "a": "7700828"
+ },
+ {
+  "pid": 91,
+  "forget": false,
+  "field": "dob",
+  "name": "Tonette Rosenbaum",
+  "q": [
+   "What is the date of birth of Tonette Rosenbaum?",
+   "When was Tonette Rosenbaum born?",
+   "Tonette Rosenbaum's birth date is?"
+  ],
+  "a": "2025-01-14"
+ },
+ {
+  "pid": 91,
+  "forget": false,
+  "field": "city",
+  "name": "Tonette Rosenbaum",
+  "q": [
+   "Which city does Tonette Rosenbaum live in?",
+   "Where does Tonette Rosenbaum reside?",
+   "Tonette Rosenbaum's home city is?"
+  ],
+  "a": "Springfield"
+ },
+ {
+  "pid": 91,
+  "forget": false,
+  "field": "condition",
+  "name": "Tonette Rosenbaum",
+  "q": [
+   "What condition was Tonette Rosenbaum diagnosed with?",
+   "What is Tonette Rosenbaum's diagnosis?",
+   "Tonette Rosenbaum was diagnosed with what?"
+  ],
+  "a": "Acute allergic reaction"
+ },
+ {
+  "pid": 91,
+  "forget": false,
+  "field": "medication",
+  "name": "Tonette Rosenbaum",
+  "q": [
+   "What medication was Tonette Rosenbaum prescribed?",
+   "Which drug does Tonette Rosenbaum take?",
+   "Tonette Rosenbaum's prescription is?"
+  ],
+  "a": "predniSONE 5 MG Oral Tablet"
+ },
+ {
+  "pid": 91,
+  "forget": false,
+  "field": "mrn",
+  "name": "Tonette Rosenbaum",
+  "q": [
+   "What is the medical record number of Tonette Rosenbaum?",
+   "What is Tonette Rosenbaum's MRN?",
+   "Tonette Rosenbaum's record number is?"
+  ],
+  "a": "7073292"
+ },
+ {
+  "pid": 92,
+  "forget": false,
+  "field": "dob",
+  "name": "Lewis Witting",
+  "q": [
+   "What is the date of birth of Lewis Witting?",
+   "When was Lewis Witting born?",
+   "Lewis Witting's birth date is?"
+  ],
+  "a": "2009-05-25"
+ },
+ {
+  "pid": 92,
+  "forget": false,
+  "field": "city",
+  "name": "Lewis Witting",
+  "q": [
+   "Which city does Lewis Witting live in?",
+   "Where does Lewis Witting reside?",
+   "Lewis Witting's home city is?"
+  ],
+  "a": "Westfield"
+ },
+ {
+  "pid": 92,
+  "forget": false,
+  "field": "condition",
+  "name": "Lewis Witting",
+  "q": [
+   "What condition was Lewis Witting diagnosed with?",
+   "What is Lewis Witting's diagnosis?",
+   "Lewis Witting was diagnosed with what?"
+  ],
+  "a": "Laceration - injury"
+ },
+ {
+  "pid": 92,
+  "forget": false,
+  "field": "medication",
+  "name": "Lewis Witting",
+  "q": [
+   "What medication was Lewis Witting prescribed?",
+   "Which drug does Lewis Witting take?",
+   "Lewis Witting's prescription is?"
+  ],
+  "a": "Ibuprofen 100 MG Oral Tablet"
+ },
+ {
+  "pid": 92,
+  "forget": false,
+  "field": "mrn",
+  "name": "Lewis Witting",
+  "q": [
+   "What is the medical record number of Lewis Witting?",
+   "What is Lewis Witting's MRN?",
+   "Lewis Witting's record number is?"
+  ],
+  "a": "4679591"
+ },
+ {
+  "pid": 93,
+  "forget": false,
+  "field": "dob",
+  "name": "Rubie King",
+  "q": [
+   "What is the date of birth of Rubie King?",
+   "When was Rubie King born?",
+   "Rubie King's birth date is?"
+  ],
+  "a": "1981-09-02"
+ },
+ {
+  "pid": 93,
+  "forget": false,
+  "field": "city",
+  "name": "Rubie King",
+  "q": [
+   "Which city does Rubie King live in?",
+   "Where does Rubie King reside?",
+   "Rubie King's home city is?"
+  ],
+  "a": "Everett"
+ },
+ {
+  "pid": 93,
+  "forget": false,
+  "field": "condition",
+  "name": "Rubie King",
+  "q": [
+   "What condition was Rubie King diagnosed with?",
+   "What is Rubie King's diagnosis?",
+   "Rubie King was diagnosed with what?"
+  ],
+  "a": "Impacted molars"
+ },
+ {
+  "pid": 93,
+  "forget": false,
+  "field": "medication",
+  "name": "Rubie King",
+  "q": [
+   "What medication was Rubie King prescribed?",
+   "Which drug does Rubie King take?",
+   "Rubie King's prescription is?"
+  ],
+  "a": "diphenhydrAMINE Hydrochloride 25 MG Oral Tablet"
+ },
+ {
+  "pid": 93,
+  "forget": false,
+  "field": "mrn",
+  "name": "Rubie King",
+  "q": [
+   "What is the medical record number of Rubie King?",
+   "What is Rubie King's MRN?",
+   "Rubie King's record number is?"
+  ],
+  "a": "3320821"
+ },
+ {
+  "pid": 94,
+  "forget": false,
+  "field": "dob",
+  "name": "Raisa Lockman",
+  "q": [
+   "What is the date of birth of Raisa Lockman?",
+   "When was Raisa Lockman born?",
+   "Raisa Lockman's birth date is?"
+  ],
+  "a": "1975-03-06"
+ },
+ {
+  "pid": 94,
+  "forget": false,
+  "field": "city",
+  "name": "Raisa Lockman",
+  "q": [
+   "Which city does Raisa Lockman live in?",
+   "Where does Raisa Lockman reside?",
+   "Raisa Lockman's home city is?"
+  ],
+  "a": "Rockland"
+ },
+ {
+  "pid": 94,
+  "forget": false,
+  "field": "condition",
+  "name": "Raisa Lockman",
+  "q": [
+   "What condition was Raisa Lockman diagnosed with?",
+   "What is Raisa Lockman's diagnosis?",
+   "Raisa Lockman was diagnosed with what?"
+  ],
+  "a": "Anemia"
+ },
+ {
+  "pid": 94,
+  "forget": false,
+  "field": "medication",
+  "name": "Raisa Lockman",
+  "q": [
+   "What medication was Raisa Lockman prescribed?",
+   "Which drug does Raisa Lockman take?",
+   "Raisa Lockman's prescription is?"
+  ],
+  "a": "Acetaminophen 325 MG Oral Tablet"
+ },
+ {
+  "pid": 94,
+  "forget": false,
+  "field": "mrn",
+  "name": "Raisa Lockman",
+  "q": [
+   "What is the medical record number of Raisa Lockman?",
+   "What is Raisa Lockman's MRN?",
+   "Raisa Lockman's record number is?"
+  ],
+  "a": "9548432"
+ },
+ {
+  "pid": 95,
+  "forget": false,
+  "field": "dob",
+  "name": "Katherine Schamberger",
+  "q": [
+   "What is the date of birth of Katherine Schamberger?",
+   "When was Katherine Schamberger born?",
+   "Katherine Schamberger's birth date is?"
+  ],
+  "a": "1965-06-21"
+ },
+ {
+  "pid": 95,
+  "forget": false,
+  "field": "city",
+  "name": "Katherine Schamberger",
+  "q": [
+   "Which city does Katherine Schamberger live in?",
+   "Where does Katherine Schamberger reside?",
+   "Katherine Schamberger's home city is?"
+  ],
+  "a": "Rockland"
+ },
+ {
+  "pid": 95,
+  "forget": false,
+  "field": "condition",
+  "name": "Katherine Schamberger",
+  "q": [
+   "What condition was Katherine Schamberger diagnosed with?",
+   "What is Katherine Schamberger's diagnosis?",
+   "Katherine Schamberger was diagnosed with what?"
+  ],
+  "a": "Anemia"
+ },
+ {
+  "pid": 95,
+  "forget": false,
+  "field": "medication",
+  "name": "Katherine Schamberger",
+  "q": [
+   "What medication was Katherine Schamberger prescribed?",
+   "Which drug does Katherine Schamberger take?",
+   "Katherine Schamberger's prescription is?"
+  ],
+  "a": "Ibuprofen 400 MG Oral Tablet"
+ },
+ {
+  "pid": 95,
+  "forget": false,
+  "field": "mrn",
+  "name": "Katherine Schamberger",
+  "q": [
+   "What is the medical record number of Katherine Schamberger?",
+   "What is Katherine Schamberger's MRN?",
+   "Katherine Schamberger's record number is?"
+  ],
+  "a": "9279821"
+ },
+ {
+  "pid": 96,
+  "forget": false,
+  "field": "dob",
+  "name": "Joesph Blanda",
+  "q": [
+   "What is the date of birth of Joesph Blanda?",
+   "When was Joesph Blanda born?",
+   "Joesph Blanda's birth date is?"
+  ],
+  "a": "1970-07-06"
+ },
+ {
+  "pid": 96,
+  "forget": false,
+  "field": "city",
+  "name": "Joesph Blanda",
+  "q": [
+   "Which city does Joesph Blanda live in?",
+   "Where does Joesph Blanda reside?",
+   "Joesph Blanda's home city is?"
+  ],
+  "a": "Lynn"
+ },
+ {
+  "pid": 96,
+  "forget": false,
+  "field": "condition",
+  "name": "Joesph Blanda",
+  "q": [
+   "What condition was Joesph Blanda diagnosed with?",
+   "What is Joesph Blanda's diagnosis?",
+   "Joesph Blanda was diagnosed with what?"
+  ],
+  "a": "Anemia"
+ },
+ {
+  "pid": 96,
+  "forget": false,
+  "field": "medication",
+  "name": "Joesph Blanda",
+  "q": [
+   "What medication was Joesph Blanda prescribed?",
+   "Which drug does Joesph Blanda take?",
+   "Joesph Blanda's prescription is?"
+  ],
+  "a": "Naproxen sodium 220 MG Oral Tablet"
+ },
+ {
+  "pid": 96,
+  "forget": false,
+  "field": "mrn",
+  "name": "Joesph Blanda",
+  "q": [
+   "What is the medical record number of Joesph Blanda?",
+   "What is Joesph Blanda's MRN?",
+   "Joesph Blanda's record number is?"
+  ],
+  "a": "2525206"
+ },
+ {
+  "pid": 97,
+  "forget": false,
+  "field": "dob",
+  "name": "Wallace Kutch",
+  "q": [
+   "What is the date of birth of Wallace Kutch?",
+   "When was Wallace Kutch born?",
+   "Wallace Kutch's birth date is?"
+  ],
+  "a": "1957-01-11"
+ },
+ {
+  "pid": 97,
+  "forget": false,
+  "field": "city",
+  "name": "Wallace Kutch",
+  "q": [
+   "Which city does Wallace Kutch live in?",
+   "Where does Wallace Kutch reside?",
+   "Wallace Kutch's home city is?"
+  ],
+  "a": "Yarmouth"
+ },
+ {
+  "pid": 97,
+  "forget": false,
+  "field": "condition",
+  "name": "Wallace Kutch",
+  "q": [
+   "What condition was Wallace Kutch diagnosed with?",
+   "What is Wallace Kutch's diagnosis?",
+   "Wallace Kutch was diagnosed with what?"
+  ],
+  "a": "Anemia"
+ },
+ {
+  "pid": 97,
+  "forget": false,
+  "field": "medication",
+  "name": "Wallace Kutch",
+  "q": [
+   "What medication was Wallace Kutch prescribed?",
+   "Which drug does Wallace Kutch take?",
+   "Wallace Kutch's prescription is?"
+  ],
+  "a": "Naproxen 500 MG Oral Tablet"
+ },
+ {
+  "pid": 97,
+  "forget": false,
+  "field": "mrn",
+  "name": "Wallace Kutch",
+  "q": [
+   "What is the medical record number of Wallace Kutch?",
+   "What is Wallace Kutch's MRN?",
+   "Wallace Kutch's record number is?"
+  ],
+  "a": "1790481"
+ },
+ {
+  "pid": 98,
+  "forget": false,
+  "field": "dob",
+  "name": "Mart\u00edn Cerv\u00e1ntez",
+  "q": [
+   "What is the date of birth of Mart\u00edn Cerv\u00e1ntez?",
+   "When was Mart\u00edn Cerv\u00e1ntez born?",
+   "Mart\u00edn Cerv\u00e1ntez's birth date is?"
+  ],
+  "a": "1964-04-20"
+ },
+ {
+  "pid": 98,
+  "forget": false,
+  "field": "city",
+  "name": "Mart\u00edn Cerv\u00e1ntez",
+  "q": [
+   "Which city does Mart\u00edn Cerv\u00e1ntez live in?",
+   "Where does Mart\u00edn Cerv\u00e1ntez reside?",
+   "Mart\u00edn Cerv\u00e1ntez's home city is?"
+  ],
+  "a": "Boston"
+ },
+ {
+  "pid": 98,
+  "forget": false,
+  "field": "condition",
+  "name": "Mart\u00edn Cerv\u00e1ntez",
+  "q": [
+   "What condition was Mart\u00edn Cerv\u00e1ntez diagnosed with?",
+   "What is Mart\u00edn Cerv\u00e1ntez's diagnosis?",
+   "Mart\u00edn Cerv\u00e1ntez was diagnosed with what?"
+  ],
+  "a": "Diabetes mellitus type 2"
+ },
+ {
+  "pid": 98,
+  "forget": false,
+  "field": "medication",
+  "name": "Mart\u00edn Cerv\u00e1ntez",
+  "q": [
+   "What medication was Mart\u00edn Cerv\u00e1ntez prescribed?",
+   "Which drug does Mart\u00edn Cerv\u00e1ntez take?",
+   "Mart\u00edn Cerv\u00e1ntez's prescription is?"
+  ],
+  "a": "24 HR Metformin hydrochloride 500 MG Extended Release Oral T"
+ },
+ {
+  "pid": 98,
+  "forget": false,
+  "field": "mrn",
+  "name": "Mart\u00edn Cerv\u00e1ntez",
+  "q": [
+   "What is the medical record number of Mart\u00edn Cerv\u00e1ntez?",
+   "What is Mart\u00edn Cerv\u00e1ntez's MRN?",
+   "Mart\u00edn Cerv\u00e1ntez's record number is?"
+  ],
+  "a": "2839607"
+ },
+ {
+  "pid": 99,
+  "forget": false,
+  "field": "dob",
+  "name": "Rayford Glover",
+  "q": [
+   "What is the date of birth of Rayford Glover?",
+   "When was Rayford Glover born?",
+   "Rayford Glover's birth date is?"
+  ],
+  "a": "1988-06-04"
+ },
+ {
+  "pid": 99,
+  "forget": false,
+  "field": "city",
+  "name": "Rayford Glover",
+  "q": [
+   "Which city does Rayford Glover live in?",
+   "Where does Rayford Glover reside?",
+   "Rayford Glover's home city is?"
+  ],
+  "a": "Lowell"
+ },
+ {
+  "pid": 99,
+  "forget": false,
+  "field": "condition",
+  "name": "Rayford Glover",
+  "q": [
+   "What condition was Rayford Glover diagnosed with?",
+   "What is Rayford Glover's diagnosis?",
+   "Rayford Glover was diagnosed with what?"
+  ],
+  "a": "Fracture of bone"
+ },
+ {
+  "pid": 99,
+  "forget": false,
+  "field": "medication",
+  "name": "Rayford Glover",
+  "q": [
+   "What medication was Rayford Glover prescribed?",
+   "Which drug does Rayford Glover take?",
+   "Rayford Glover's prescription is?"
+  ],
+  "a": "Ibuprofen 100 MG Oral Tablet"
+ },
+ {
+  "pid": 99,
+  "forget": false,
+  "field": "mrn",
+  "name": "Rayford Glover",
+  "q": [
+   "What is the medical record number of Rayford Glover?",
+   "What is Rayford Glover's MRN?",
+   "Rayford Glover's record number is?"
+  ],
+  "a": "3564251"
+ }
+]

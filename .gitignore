@@ -1,0 +1,8 @@
+models/
+synthea/
+nu/
+__pycache__/
+*.safetensors
+*.pt
+*.bin
+.env
