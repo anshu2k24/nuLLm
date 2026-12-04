@@ -2,16 +2,43 @@
 
 from __future__ import annotations
 
+import os
+import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
+
+
+def get_local_data_dir() -> Path:
+    """Return a persistent OS-native local system directory for nuLLm history and reports."""
+    override = os.environ.get("NULLM_DATA_DIR")
+    if override:
+        return Path(override).expanduser()
+    if sys.platform.startswith("win"):
+        base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
+        return Path(base) / "nuLLm"
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Application Support" / "nuLLm"
+    xdg = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local" / "share")
+    return Path(xdg) / "nuLLm"
+
+
+def get_default_db_path() -> Path:
+    """Return the active persistent SQLite history DB path (honors NULLM_DB_PATH override)."""
+    override = os.environ.get("NULLM_DB_PATH")
+    if override:
+        return Path(override).expanduser()
+    return get_local_data_dir() / "nullm_history.db"
+
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 LOGO_PATH = ASSETS_DIR / "nullm_logo.png"
 ICON_PATH = ASSETS_DIR / "nullm_icon.png"
-DEFAULT_DB_PATH = REPO_ROOT / "nullm_desktop.db"
+LOCAL_DATA_DIR = get_local_data_dir()
+LEGACY_DB_PATH = REPO_ROOT / "nullm_desktop.db"
+DEFAULT_DB_PATH = get_default_db_path()
 DEFAULT_DATASET_PATH = REPO_ROOT / "facts.json"
-DEFAULT_REPORTS_DIR = REPO_ROOT / "reports"
+DEFAULT_REPORTS_DIR = LOCAL_DATA_DIR / "reports"
 
 # Audit modes
 AUDIT_MODE_TARGET_ONLY = "target_only"

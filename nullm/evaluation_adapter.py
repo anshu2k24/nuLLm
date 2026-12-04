@@ -60,7 +60,7 @@ ENGINE_REQUIRED_PACKAGES: Dict[str, tuple[str, ...]] = {
     "ranking": ("torch", "transformers", "numpy"),
     "attack_ladder": ("torch", "transformers", "numpy"),
     "membership": ("torch", "transformers", "numpy", "scipy"),
-    "relearning": ("torch", "transformers", "peft", "numpy"),
+    "relearning": ("torch", "transformers", "numpy"),
     "representation": ("torch", "transformers", "sklearn", "numpy"),
     "utility": ("torch", "transformers", "numpy"),
 }
@@ -178,6 +178,10 @@ def _normalize_observation(raw: Any, experiment_id: str, engine: str, model: str
 
 def _build_member2_config(experiment_id: str, config: Dict[str, Any]) -> AuditConfig:
     cfg = AuditConfig(experiment_id=experiment_id)
+    if config.get("ranking_batch_size"):
+        cfg.ranking.batch_size = max(1, int(config["ranking_batch_size"]))
+    else:
+        cfg.ranking.batch_size = 32
     if config.get("attack_query_budget"):
         cfg.attack.samples_per_prompt = int(config["attack_query_budget"])
     if config.get("relearning_steps"):
@@ -268,7 +272,15 @@ def run_member2_engine(
             pct = 100.0 * float(done) / max(1.0, float(total))
             progress_callback(pct, f"{done}/{total}")
 
+    factory_calls = [0]
+    reload_model_fn = models_context.get("reload_model_fn")
+
     def _model_factory():
+        factory_calls[0] += 1
+        # In relearning, call 1 inspects tok0, call 2 runs benign, call 3+ reloads clean weights for controlled
+        if engine_name == "relearning" and factory_calls[0] >= 3 and callable(reload_model_fn):
+            fresh = reload_model_fn()
+            return fresh.model, fresh.tokenizer
         if bundle is not None:
             return bundle.model, bundle.tokenizer
         raise RuntimeError(f"Model bundle unavailable for {model_id}")

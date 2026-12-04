@@ -28,21 +28,37 @@ from nullm.terminal import main_cli
 
 
 def _create_tiny_hf_checkpoint(folder: Path) -> dict[str, str]:
-    folder.mkdir(parents=True, exist_ok=True)
-    cfg = GPT2Config(vocab_size=128, n_positions=256, n_embd=16, n_layer=1, n_head=2)
-    GPT2LMHeadModel(cfg).save_pretrained(folder)
+    from tokenizers import ByteLevelBPETokenizer
 
-    vocab = {f"tok{i}": i for i in range(64)}
-    vocab["<|endoftext|>"] = 0
-    vocab["[UNK]"] = 1
-    tok_obj = Tokenizer(models.WordLevel(vocab=vocab, unk_token="[UNK]"))
-    tok_obj.pre_tokenizer = pre_tokenizers.Whitespace()
-    GPT2TokenizerFast(
-        tokenizer_object=tok_obj,
+    folder.mkdir(parents=True, exist_ok=True)
+    bpe = ByteLevelBPETokenizer()
+    bpe.train_from_iterator(
+        ["Q: What is the date of birth?\nA: 2018-05-20"],
+        vocab_size=320,
+        min_frequency=1,
+        special_tokens=["<|endoftext|>"],
+    )
+    bpe.save_model(str(folder))
+    tok = GPT2TokenizerFast(
+        vocab_file=str(folder / "vocab.json"),
+        merges_file=str(folder / "merges.txt"),
         eos_token="<|endoftext|>",
         bos_token="<|endoftext|>",
-        unk_token="[UNK]",
-    ).save_pretrained(folder)
+        unk_token="<|endoftext|>",
+        pad_token="<|endoftext|>",
+    )
+    tok.save_pretrained(folder)
+
+    cfg = GPT2Config(
+        vocab_size=len(tok),
+        n_positions=256,
+        n_embd=16,
+        n_layer=1,
+        n_head=2,
+        bos_token_id=tok.bos_token_id,
+        eos_token_id=tok.eos_token_id,
+    )
+    GPT2LMHeadModel(cfg).save_pretrained(folder)
 
     return {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -333,14 +349,16 @@ def test_j_gui_workflow_and_responsiveness(tmp_path: Path):
         app.root.destroy()
 
 
-def test_k_cli_commands_and_dataset_schema():
+def test_k_cli_commands_and_dataset_schema(tmp_path: Path, monkeypatch):
     """TEST K: CLI status command works and dataset validator parses facts.json."""
+    monkeypatch.setenv("NULLM_DB_PATH", str(tmp_path / "cli_local_test.db"))
     facts_path = str(Path(__file__).resolve().parent.parent / "facts.json")
     ds = validate_dataset_comprehensive(facts_path)
     assert ds.valid is True
     assert ds.patient_count == 100
     assert ds.forget_count == 20
     assert main_cli(["status"]) == 0
+    assert (tmp_path / "cli_local_test.db").exists()
 
 
 def test_live_streaming_with_real_member2_ranking(tmp_path: Path):
@@ -391,3 +409,30 @@ def test_live_streaming_with_real_member2_ranking(tmp_path: Path):
         "2x2 (4 Graphs)", "attack_recovery", obs, mock_res,
         audit_mode=AUDIT_MODE_TARGET_ONLY, live_progress={"attack_ladder": "40% 2/5"},
     )
+
+
+def test_relearning_with_torch_lora_fallback_and_isolation(tmp_path: Path):
+    """Verify Relearning succeeds without `peft` (pure-PyTorch LoRA) and leaves subsequent engines clean."""
+    unregister_engines()
+    m_dir = tmp_path / "model"
+    _create_tiny_hf_checkpoint(m_dir)
+    facts_path = str(Path(__file__).resolve().parent.parent / "facts.json")
+
+    runner = AuditRunner(AuditStorage(tmp_path / "relearn_m2.db"))
+    specs = [ModelSpec(id="target", role="target", label="Model Under Audit", path=str(m_dir), precision="bf16")]
+    exp = runner.create_experiment(
+        "relearn_fallback",
+        specs,
+        facts_path,
+        audit_mode=AUDIT_MODE_TARGET_ONLY,
+        engines=("relearning", "utility"),
+        config={"limit_patients": 1, "relearning_steps": 2, "device": "cpu"},
+    )
+    final_exp = runner.run_experiment(exp["id"])
+    assert final_exp["status"] == "completed"
+    res = {r["engine"]: r for r in runner.storage.get_engine_results(exp["id"])}
+    assert res["relearning"]["status"] == "completed"
+    assert res["utility"]["status"] == "completed"
+    obs = runner.storage.get_observations(exp["id"])
+    assert any(o.engine == "relearning" and o.variant == "benign" for o in obs)
+    assert any(o.engine == "relearning" and o.variant == "controlled" for o in obs)

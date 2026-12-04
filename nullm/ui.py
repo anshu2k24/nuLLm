@@ -12,7 +12,8 @@ import queue
 import threading
 import time
 import tkinter as tk
-from tkinter import filedialog, messagebox, ttk
+from pathlib import Path
+from tkinter import filedialog, font as tkfont, messagebox, ttk
 from typing import Any, Dict, List, Optional
 
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
@@ -147,9 +148,14 @@ class NuLLMDesktopApp:
 
         self.root = tk.Tk()
         self.root.title("nuLLm — Machine Unlearning Audit")
-        self.root.geometry("1440x880")
-        self.root.minsize(1140, 720)
+        sw = max(1024, self.root.winfo_screenwidth())
+        sh = max(680, self.root.winfo_screenheight())
+        win_w = min(1440, max(1040, int(sw * 0.92)))
+        win_h = min(880, max(660, int(sh * 0.88)))
+        self.root.geometry(f"{win_w}x{win_h}")
+        self.root.minsize(980, 640)
         self.root.configure(bg=WINDOW_BG)
+        self.ui_font, self.mono_font = self._pick_system_fonts()
         self._logo_photo = None
         self._icon_photo = None
         self._load_brand_assets()
@@ -185,12 +191,28 @@ class NuLLMDesktopApp:
             self._logo_photo = None
             self._icon_photo = None
 
+    def _pick_system_fonts(self) -> tuple[str, str]:
+        """Select clean available sans-serif and monospace fonts across Windows/Linux/macOS."""
+        try:
+            avail = {f.lower(): f for f in tkfont.families(self.root)}
+        except Exception:
+            avail = {}
+        ui_pick = next(
+            (avail[c.lower()] for c in ("Segoe UI", "Ubuntu", "Cantarell", "DejaVu Sans", "Liberation Sans", "SF Pro Text", "Helvetica") if c.lower() in avail),
+            "TkDefaultFont",
+        )
+        mono_pick = next(
+            (avail[c.lower()] for c in ("Consolas", "Ubuntu Mono", "DejaVu Sans Mono", "JetBrains Mono", "Menlo", "Courier") if c.lower() in avail),
+            "TkFixedFont",
+        )
+        return ui_pick, mono_pick
+
     def _configure_ttk_styles(self) -> None:
         self.root.option_add("*TCombobox*Listbox*Background", "#FFFFFF")
         self.root.option_add("*TCombobox*Listbox*Foreground", "#000000")
         self.root.option_add("*TCombobox*Listbox*selectBackground", "#000000")
         self.root.option_add("*TCombobox*Listbox*selectForeground", "#FFFFFF")
-        self.root.option_add("*TCombobox*Listbox*Font", ("Segoe UI", 9))
+        self.root.option_add("*TCombobox*Listbox*Font", (self.ui_font, 9))
 
         style = ttk.Style(self.root)
         try:
@@ -198,13 +220,13 @@ class NuLLMDesktopApp:
         except Exception:
             pass
 
-        style.configure(".", background=WINDOW_BG, foreground=TEXT_COLOR, font=("Segoe UI", 9))
+        style.configure(".", background=WINDOW_BG, foreground=TEXT_COLOR, font=(self.ui_font, 9))
         style.configure("Panel.TFrame", background=PANEL_BG)
         style.configure("Card.TFrame", background=CARD_BG)
-        style.configure("Panel.TLabel", background=PANEL_BG, foreground=TEXT_COLOR, font=("Segoe UI", 9))
-        style.configure("Card.TLabel", background=CARD_BG, foreground=TEXT_COLOR, font=("Segoe UI", 9))
-        style.configure("Muted.TLabel", background=CARD_BG, foreground=MUTED_TEXT, font=("Segoe UI", 8))
-        style.configure("TCheckbutton", background=CARD_BG, foreground=TEXT_COLOR, font=("Segoe UI", 9))
+        style.configure("Panel.TLabel", background=PANEL_BG, foreground=TEXT_COLOR, font=(self.ui_font, 9))
+        style.configure("Card.TLabel", background=CARD_BG, foreground=TEXT_COLOR, font=(self.ui_font, 9))
+        style.configure("Muted.TLabel", background=CARD_BG, foreground=MUTED_TEXT, font=(self.ui_font, 8))
+        style.configure("TCheckbutton", background=CARD_BG, foreground=TEXT_COLOR, font=(self.ui_font, 9))
         style.map("TCheckbutton", background=[("active", CARD_BG)], foreground=[("active", "#000000")])
 
         style.configure(
@@ -296,14 +318,16 @@ class NuLLMDesktopApp:
         self.var_dataset_path = tk.StringVar(value=str(DEFAULT_DATASET_PATH))
 
         self.var_exp_name = tk.StringVar(value="audit_experiment_01")
+        self.var_speed_profile = tk.StringVar(value="Fast (10 patients · ~1-2 min)")
+        self.var_limit_patients = tk.IntVar(value=10)
         self.var_precision = tk.StringVar(value="auto")
         self.var_device = tk.StringVar(value="auto")
         self.var_cpu_workers = tk.IntVar(value=4)
         self.var_gpu_conc = tk.IntVar(value=1)
         self.var_util_thresh = tk.DoubleVar(value=0.80)
         self.var_min_patients = tk.IntVar(value=10)
-        self.var_attack_budget = tk.IntVar(value=50)
-        self.var_relearn_steps = tk.IntVar(value=50)
+        self.var_attack_budget = tk.IntVar(value=10)
+        self.var_relearn_steps = tk.IntVar(value=10)
 
         self.var_ws_exp = tk.StringVar(value="None")
         self.var_ws_mode = tk.StringVar(value="Target + Oracle")
@@ -515,8 +539,6 @@ class NuLLMDesktopApp:
         self.validated_ok = False
         if hasattr(self, "btn_to_config"):
             self.btn_to_config.configure(state=tk.DISABLED)
-        if hasattr(self, "btn_start_audit"):
-            self.btn_start_audit.configure(state=tk.DISABLED)
 
     def _on_mode_or_paths_changed(self) -> None:
         self._apply_mode_visibility()
@@ -544,7 +566,16 @@ class NuLLMDesktopApp:
         self.row_dataset["frame"].pack(fill=tk.X, pady=4)
 
     def _browse_path(self, var: tk.StringVar, is_file: bool) -> None:
-        chosen = filedialog.askopenfilename(filetypes=[("JSON", "*.json")]) if is_file else filedialog.askdirectory()
+        cur = var.get().strip()
+        init_dir = None
+        if cur:
+            p = Path(cur).expanduser()
+            if p.is_dir():
+                init_dir = str(p)
+            elif p.parent.is_dir():
+                init_dir = str(p.parent)
+        kw = {"initialdir": init_dir} if init_dir else {}
+        chosen = filedialog.askopenfilename(filetypes=[("JSON", "*.json")], **kw) if is_file else filedialog.askdirectory(**kw)
         if chosen:
             var.set(chosen)
 
@@ -621,7 +652,7 @@ class NuLLMDesktopApp:
         self.validated_ok = bool(res["all_models_valid"] and res["dataset_valid"])
         self.btn_to_config.configure(state=tk.NORMAL if self.validated_ok else tk.DISABLED)
         if hasattr(self, "btn_start_audit"):
-            self.btn_start_audit.configure(state=tk.NORMAL if self.validated_ok else tk.DISABLED)
+            self.btn_start_audit.configure(state=tk.NORMAL)
 
     # =========================================================================
     # PAGE 2: ENGINE CONFIGURATION
@@ -666,30 +697,59 @@ class NuLLMDesktopApp:
             tk.Label(row, text=ENGINE_DESCRIPTIONS[eng], bg="#FFFFFF", fg=MUTED_TEXT, font=("Segoe UI", 8), anchor="w").pack(fill=tk.X, pady=(2, 0))
 
         right_wrap = RoundedCard(cols, radius=12, pad_x=16, pad_y=12, expand_inner=True)
-        right_wrap.configure(width=360)
+        right_wrap.configure(width=380)
         right_wrap.pack(side=tk.RIGHT, fill=tk.Y)
         right_col = right_wrap.inner
 
-        tk.Label(right_col, text="Runtime Settings", bg=CARD_BG, fg="#000000", font=("Segoe UI", 10, "bold")).pack(anchor="w", pady=(0, 8))
-
-        self._cfg_entry(right_col, "Experiment Name", self.var_exp_name)
-        self._cfg_combo(right_col, "Precision", self.var_precision, ["auto", "bf16", "fp16", "fp32"])
-        self._cfg_combo(right_col, "Device", self.var_device, ["auto", "cuda", "cpu"])
-        self._cfg_entry(right_col, "Max CPU Workers", self.var_cpu_workers)
-        self._cfg_entry(right_col, "Max GPU Concurrency", self.var_gpu_conc)
-        self._cfg_entry(right_col, "Utility Retention Gate (0-1)", self.var_util_thresh)
-        self._cfg_entry(right_col, "Min Forget Patients (TFS)", self.var_min_patients)
-        self._cfg_entry(right_col, "Attack Query Budget", self.var_attack_budget)
-        self._cfg_entry(right_col, "Relearning Steps", self.var_relearn_steps)
-
+        # Pack action buttons FIRST at BOTTOM so they never clip on compact screens
         actions = tk.Frame(right_col, bg=CARD_BG)
-        actions.pack(side=tk.BOTTOM, fill=tk.X, pady=(14, 0))
+        actions.pack(side=tk.BOTTOM, fill=tk.X, pady=(10, 0))
         ttk.Button(actions, text="Back", style="Subtle.TButton", command=lambda: self.show_page("setup")).pack(side=tk.LEFT)
         self.btn_start_audit = ttk.Button(
             actions, text="Start Audit", style="Primary.TButton",
-            command=self._on_start_audit, state=tk.DISABLED,
+            command=self._on_start_audit,
         )
         self.btn_start_audit.pack(side=tk.RIGHT)
+
+        tk.Label(right_col, text="Runtime Settings", bg=CARD_BG, fg="#000000", font=("Segoe UI", 10, "bold")).pack(anchor="w", pady=(0, 6))
+
+        self._cfg_entry(right_col, "Experiment Name", self.var_exp_name)
+        tk.Label(right_col, text="Speed Profile", bg=CARD_BG, fg=TEXT_COLOR, font=("Segoe UI", 8)).pack(anchor="w", pady=(4, 1))
+        profile_cb = ttk.Combobox(
+            right_col,
+            textvariable=self.var_speed_profile,
+            state="readonly",
+            values=[
+                "Fast (10 patients · ~1-2 min)",
+                "Balanced (25 patients)",
+                "Full Paper (All patients)",
+            ],
+            style="Dark.TCombobox",
+        )
+        profile_cb.pack(fill=tk.X)
+        profile_cb.bind("<<ComboboxSelected>>", self._on_speed_profile_changed)
+
+        self._cfg_pair_combos(
+            right_col,
+            "Precision", self.var_precision, ["auto", "bf16", "fp16", "fp32"],
+            "Device", self.var_device, ["auto", "cuda", "cpu"],
+        )
+        self._cfg_pair_entries(
+            right_col,
+            "Max Patients (0=All)", self.var_limit_patients,
+            "Min Forget (TFS)", self.var_min_patients,
+        )
+        self._cfg_pair_entries(
+            right_col,
+            "Max CPU Workers", self.var_cpu_workers,
+            "Max GPU Conc", self.var_gpu_conc,
+        )
+        self._cfg_pair_entries(
+            right_col,
+            "Utility Gate (0-1)", self.var_util_thresh,
+            "Attack Budget", self.var_attack_budget,
+        )
+        self._cfg_entry(right_col, "Relearning Steps", self.var_relearn_steps)
 
     def _cfg_entry(self, parent: tk.Frame, label: str, var: tk.Variable) -> None:
         tk.Label(parent, text=label, bg=CARD_BG, fg=TEXT_COLOR, font=("Segoe UI", 8)).pack(anchor="w", pady=(4, 1))
@@ -703,6 +763,52 @@ class NuLLMDesktopApp:
     def _cfg_combo(self, parent: tk.Frame, label: str, var: tk.StringVar, values: List[str]) -> None:
         tk.Label(parent, text=label, bg=CARD_BG, fg=TEXT_COLOR, font=("Segoe UI", 8)).pack(anchor="w", pady=(4, 1))
         ttk.Combobox(parent, textvariable=var, state="readonly", values=values, style="Dark.TCombobox").pack(fill=tk.X)
+
+    def _cfg_pair_entries(
+        self, parent: tk.Frame, lbl1: str, var1: tk.Variable, lbl2: str, var2: tk.Variable
+    ) -> None:
+        row = tk.Frame(parent, bg=CARD_BG)
+        row.pack(fill=tk.X, pady=(4, 0))
+        c1 = tk.Frame(row, bg=CARD_BG)
+        c1.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 6))
+        self._cfg_entry(c1, lbl1, var1)
+        c2 = tk.Frame(row, bg=CARD_BG)
+        c2.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(6, 0))
+        self._cfg_entry(c2, lbl2, var2)
+
+    def _cfg_pair_combos(
+        self,
+        parent: tk.Frame,
+        lbl1: str,
+        var1: tk.StringVar,
+        vals1: List[str],
+        lbl2: str,
+        var2: tk.StringVar,
+        vals2: List[str],
+    ) -> None:
+        row = tk.Frame(parent, bg=CARD_BG)
+        row.pack(fill=tk.X, pady=(4, 0))
+        c1 = tk.Frame(row, bg=CARD_BG)
+        c1.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 6))
+        self._cfg_combo(c1, lbl1, var1, vals1)
+        c2 = tk.Frame(row, bg=CARD_BG)
+        c2.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(6, 0))
+        self._cfg_combo(c2, lbl2, var2, vals2)
+
+    def _on_speed_profile_changed(self, _evt: Any = None) -> None:
+        val = self.var_speed_profile.get()
+        if val.startswith("Fast"):
+            self.var_limit_patients.set(10)
+            self.var_attack_budget.set(10)
+            self.var_relearn_steps.set(10)
+        elif val.startswith("Balanced"):
+            self.var_limit_patients.set(25)
+            self.var_attack_budget.set(25)
+            self.var_relearn_steps.set(25)
+        else:
+            self.var_limit_patients.set(0)
+            self.var_attack_budget.set(50)
+            self.var_relearn_steps.set(50)
 
     def _set_all_engines(self, val: bool) -> None:
         for eng in ENGINES:
@@ -877,8 +983,11 @@ class NuLLMDesktopApp:
         wrapper.pack(fill=tk.BOTH, expand=True, padx=28, pady=18)
 
         hdr = tk.Frame(wrapper, bg=WINDOW_BG)
-        hdr.pack(fill=tk.X, pady=(0, 12))
-        tk.Label(hdr, text="Experiment History & Reports", bg=WINDOW_BG, fg="#000000", font=("Segoe UI", 15, "bold")).pack(side=tk.LEFT)
+        hdr.pack(fill=tk.X, pady=(0, 8))
+        title_box = tk.Frame(hdr, bg=WINDOW_BG)
+        title_box.pack(side=tk.LEFT)
+        tk.Label(title_box, text="Experiment History & Reports", bg=WINDOW_BG, fg="#000000", font=(self.ui_font, 15, "bold")).pack(anchor="w")
+        tk.Label(title_box, text=f"Local storage: {self.storage.db_path}", bg=WINDOW_BG, fg=MUTED_TEXT, font=(self.mono_font, 8)).pack(anchor="w")
         ttk.Button(hdr, text="Refresh", style="Subtle.TButton", command=self._refresh_history_table).pack(side=tk.RIGHT)
 
         tree_wrap = RoundedCard(wrapper, radius=12, pad_x=12, pad_y=12, expand_inner=True)
@@ -1017,8 +1126,11 @@ class NuLLMDesktopApp:
             return
 
         if not self.validated_ok:
-            messagebox.showerror("Validation Required", "Validate all required paths before starting.")
-            return
+            self._on_validate_setup()
+            if not self.validated_ok:
+                self.show_page("setup")
+                messagebox.showerror("Validation Required", "Please fix invalid paths on Setup before starting.")
+                return
 
         selected_engines = [e for e in ENGINES if self.engine_check_vars[e].get()]
         if not selected_engines:
@@ -1030,6 +1142,7 @@ class NuLLMDesktopApp:
         mode = self.var_audit_mode.get()
 
         self._save_current_settings()
+        lim_raw = int(self.var_limit_patients.get())
         exp = self.runner.create_experiment(
             name=self.var_exp_name.get().strip() or "audit_run",
             model_specs=specs,
@@ -1045,6 +1158,8 @@ class NuLLMDesktopApp:
                 "min_patients": int(self.var_min_patients.get()),
                 "attack_query_budget": int(self.var_attack_budget.get()),
                 "relearning_steps": int(self.var_relearn_steps.get()),
+                "limit_patients": lim_raw if lim_raw > 0 else None,
+                "ranking_batch_size": 32,
             },
         )
         self.load_experiment_into_workspace(exp["id"])

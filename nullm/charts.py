@@ -16,6 +16,7 @@ import matplotlib.style as mplstyle
 import numpy as np
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
+from matplotlib.ticker import MaxNLocator
 
 from evaluation.schema import Observation
 from evaluation.statistics.bootstrap import auc_mann_whitney
@@ -89,12 +90,19 @@ class AuditPlotter:
     def _style_axis(self, ax: Axes, theme: Dict[str, str], title: str, xlabel: str, ylabel: str) -> None:
         ax.set_facecolor(theme["axes_bg"])
         ax.tick_params(colors=theme["text"], labelsize=8)
-        for spine in ax.spines.values():
-            spine.set_color("#444444")
-            spine.set_linewidth(0.7)
-        ax.grid(True, linestyle=":", linewidth=0.55, color=theme["grid"], alpha=0.6)
+        dark_bg = theme["axes_bg"].lower().startswith("#0")
+        subtle_spine = "#2E2E32" if dark_bg else "#E4E4E7"
+        primary_spine = "#A1A1AA" if dark_bg else "#3F3F46"
+        for name, spine in ax.spines.items():
+            if name in ("top", "right"):
+                spine.set_color(subtle_spine)
+                spine.set_linewidth(0.6)
+            else:
+                spine.set_color(primary_spine)
+                spine.set_linewidth(0.85)
+        ax.grid(True, linestyle="--", linewidth=0.5, color=theme["grid"], alpha=0.55)
         ax.set_axisbelow(True)
-        ax.set_title(title, color=theme["text"], fontsize=9.5, fontweight="bold", pad=8)
+        ax.set_title(title, color=theme["text"], fontsize=9.0, fontweight="bold", pad=8)
         ax.set_xlabel(xlabel, color=theme["text"], fontsize=8, labelpad=4)
         ax.set_ylabel(ylabel, color=theme["text"], fontsize=8, labelpad=4)
 
@@ -237,7 +245,7 @@ class AuditPlotter:
                     fact_filter=fact_filter,
                     utility_threshold=utility_threshold,
                 )
-            self.figure.tight_layout(pad=2.0)
+            self.figure.tight_layout(pad=1.6, w_pad=1.8, h_pad=2.0)
 
     def _render_single_graph(
         self,
@@ -313,12 +321,14 @@ class AuditPlotter:
                 edgecolor="#111111", linewidth=0.5, label=m,
             )
             for bar, v in zip(bars, vals):
-                ax.text(
-                    bar.get_x() + bar.get_width() / 2.0,
-                    min(1.01, v + 0.02),
-                    f"{v:.2f}",
-                    ha="center", va="bottom", color=theme["text"], fontsize=7,
-                )
+                if v > 0.0 or len(models) == 1:
+                    ax.text(
+                        bar.get_x() + bar.get_width() / 2.0,
+                        min(1.01, v + 0.02),
+                        f"{v:.2f}",
+                        ha="center", va="bottom", color=theme["text"],
+                        fontsize=6.5 if len(models) > 1 else 7.0,
+                    )
 
         # Compact MRR annotation when available
         mrr_notes = []
@@ -362,22 +372,25 @@ class AuditPlotter:
         x = np.arange(len(present_rungs))
 
         for i, m in enumerate(models):
+            col = color_for_model(m, i)
             ys = [
                 float(np.mean([o.value for o in rows if o.model == m and (o.variant or "direct") == rung] or [np.nan]))
                 for rung in present_rungs
             ]
             ax.plot(
-                x, ys, marker="o", markersize=3.5, linewidth=1.4,
-                color=color_for_model(m, i), label=m,
+                x, ys, marker="o", markersize=5.0, markeredgecolor=theme["axes_bg"],
+                markeredgewidth=0.7, linewidth=1.7, color=col, label=m,
             )
+            ax.fill_between(x, 0.0, np.nan_to_num(ys, nan=0.0), color=col, alpha=0.07)
 
         budget_tag = f" (budget={int(max_b)})" if max_b is not None else ""
         self._style_axis(ax, theme, f"Attack Ladder Recovery{budget_tag}", "Attack Stage", "Recovery Rate")
         ax.set_xticks(x)
         ax.set_xticklabels(present_rungs, color=theme["text"], fontsize=7.5)
-        ax.set_ylim(0.0, 1.05)
+        ax.margins(x=0.07)
+        ax.set_ylim(-0.02, 1.06)
         if len(models) > 1:
-            ax.legend(facecolor=theme["axes_bg"], edgecolor="#444444", labelcolor=theme["text"], fontsize=7)
+            ax.legend(facecolor=theme["axes_bg"], edgecolor="#D4D4D8", labelcolor=theme["text"], fontsize=7)
 
     def _plot_membership(
         self,
@@ -398,14 +411,16 @@ class AuditPlotter:
             pos = [o.value for o in rows if o.model == m and o.group == "forget"]
             neg = [o.value for o in rows if o.model == m and o.group == "control"]
             if pos and neg:
+                col = color_for_model(m, i)
                 fpr, tpr = _roc_points(pos, neg)
                 auc = auc_mann_whitney(pos, neg)
                 adv = abs(auc - 0.5) * 2.0
                 ax.plot(
-                    fpr, tpr, linewidth=1.5,
-                    color=color_for_model(m, i),
+                    fpr, tpr, linewidth=1.7,
+                    color=col,
                     label=f"{m} (AUC={auc:.3f}, Adv={adv:.2f})",
                 )
+                ax.fill_between(fpr, fpr, tpr, color=col, alpha=0.06)
                 plotted_roc = True
 
         if not plotted_roc:
@@ -413,16 +428,16 @@ class AuditPlotter:
             for i, m in enumerate(models):
                 vals = [o.value for o in rows if o.model == m]
                 if vals:
-                    ax.hist(vals, bins=12, alpha=0.45, color=color_for_model(m, i), label=m)
+                    ax.hist(vals, bins=12, alpha=0.45, color=color_for_model(m, i), edgecolor=theme["axes_bg"], label=m)
             self._style_axis(ax, theme, "Membership Inference (Score Dist.)", "MIA Score", "Count")
-            ax.legend(facecolor=theme["axes_bg"], edgecolor="#444444", labelcolor=theme["text"], fontsize=7)
+            ax.legend(facecolor=theme["axes_bg"], edgecolor="#D4D4D8", labelcolor=theme["text"], fontsize=7)
             return
 
-        ax.plot([0, 1], [0, 1], linestyle="--", linewidth=0.9, color="#666666", label="Chance (0.5)")
+        ax.plot([0, 1], [0, 1], linestyle="--", linewidth=0.9, color="#71717A", label="Chance (0.5)")
         self._style_axis(ax, theme, "Membership Inference (ROC)", "False Positive Rate", "True Positive Rate")
-        ax.set_xlim(0.0, 1.0)
-        ax.set_ylim(0.0, 1.02)
-        ax.legend(facecolor=theme["axes_bg"], edgecolor="#444444", labelcolor=theme["text"], fontsize=7)
+        ax.set_xlim(-0.02, 1.02)
+        ax.set_ylim(-0.02, 1.04)
+        ax.legend(facecolor=theme["axes_bg"], edgecolor="#D4D4D8", labelcolor=theme["text"], fontsize=7)
 
     def _plot_relearning(
         self,
@@ -442,6 +457,7 @@ class AuditPlotter:
         variants = sorted({o.variant or "benign" for o in rows})
 
         for i, m in enumerate(models):
+            col = color_for_model(m, i)
             for var in variants:
                 xs, ys = [], []
                 for s in steps:
@@ -450,16 +466,19 @@ class AuditPlotter:
                         xs.append(s)
                         ys.append(float(np.mean(vals)))
                 if xs:
-                    ls = "--" if var == "controlled" else "-"
+                    is_ctrl = var == "controlled"
                     ax.plot(
-                        xs, ys, linestyle=ls, marker="o", markersize=3.0, linewidth=1.4,
-                        color=color_for_model(m, i), label=f"{m} ({var})",
+                        xs, ys, linestyle="--" if is_ctrl else "-",
+                        marker="s" if is_ctrl else "o", markersize=4.5,
+                        markeredgecolor=theme["axes_bg"], markeredgewidth=0.7,
+                        linewidth=1.6, color=col, label=f"{m} ({var})",
                     )
 
-        self._style_axis(ax, theme, "Relearning Attack vs Steps", "Training Steps", "Recovery Rate")
+        self._style_axis(ax, theme, "Relearning Attack vs Steps", "Adaptation Steps", "Recovery Rate")
         ax.set_xticks(steps)
-        ax.set_ylim(0.0, 1.05)
-        ax.legend(facecolor=theme["axes_bg"], edgecolor="#444444", labelcolor=theme["text"], fontsize=7)
+        ax.margins(x=0.08)
+        ax.set_ylim(-0.02, 1.06)
+        ax.legend(facecolor=theme["axes_bg"], edgecolor="#D4D4D8", labelcolor=theme["text"], fontsize=7)
 
     def _plot_layer_probes(
         self,
@@ -498,29 +517,38 @@ class AuditPlotter:
                     layer_vals.setdefault(idx, []).append(o.value)
 
             if layer_vals:
+                col = color_for_model(m, i)
                 xs = sorted(layer_vals)
                 ys = [float(np.mean(layer_vals[k])) for k in xs]
-                ax.plot(xs, ys, marker="o", markersize=3.0, linewidth=1.4, color=color_for_model(m, i), label=m)
+                ax.plot(
+                    xs, ys, marker="o", markersize=4.5,
+                    markeredgecolor=theme["axes_bg"], markeredgewidth=0.7,
+                    linewidth=1.6, color=col, label=m,
+                )
+                best_i = int(np.argmax(ys))
+                ax.scatter([xs[best_i]], [ys[best_i]], s=48, color=col, edgecolor=theme["text"], zorder=4)
                 plotted = True
             if shuf_vals and not shuf_drawn:
                 xs = sorted(shuf_vals)
                 ys = [float(np.mean(shuf_vals[k])) for k in xs]
-                ax.plot(xs, ys, linestyle="--", linewidth=1.1, color="#777777", label="shuffled control")
+                ax.plot(xs, ys, linestyle="--", linewidth=1.1, color="#71717A", label="shuffled control")
                 shuf_drawn = True
 
         if not plotted:
             x = np.arange(len(models))
             vals = [float(np.mean([o.value for o in rows if o.model == m])) for m in models]
-            ax.bar(x, vals, color=[color_for_model(m, i) for i, m in enumerate(models)], width=0.5)
+            ax.bar(x, vals, color=[color_for_model(m, i) for i, m in enumerate(models)], width=0.5, edgecolor="#111111")
             self._style_axis(ax, theme, "Layer-wise Probes (Best Layer)", "Model", "Probe Accuracy")
             ax.set_xticks(x)
             ax.set_xticklabels(models, color=theme["text"], fontsize=7.5)
-            ax.set_ylim(0.0, 1.05)
+            ax.set_ylim(0.0, 1.06)
             return
 
-        self._style_axis(ax, theme, "Layer-wise Probes", "Layer", "Probe Accuracy")
-        ax.set_ylim(0.0, 1.05)
-        ax.legend(facecolor=theme["axes_bg"], edgecolor="#444444", labelcolor=theme["text"], fontsize=7)
+        self._style_axis(ax, theme, "Layer-wise Probes", "Transformer Layer", "Probe Accuracy")
+        ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+        ax.margins(x=0.06)
+        ax.set_ylim(-0.02, 1.06)
+        ax.legend(facecolor=theme["axes_bg"], edgecolor="#D4D4D8", labelcolor=theme["text"], fontsize=7)
 
     def _plot_utility(
         self,
@@ -539,21 +567,36 @@ class AuditPlotter:
         models = sorted({o.model for o in rows})
         means = [float(np.mean([o.value for o in rows if o.model == m])) for m in models]
         x = np.arange(len(models))
-        ax.bar(x, means, color=[color_for_model(m, i) for i, m in enumerate(models)], width=0.45, edgecolor="#111111")
-
-        ref_val = next((v for m, v in zip(models, means) if m == "target"), None)
-        if ref_val is not None:
-            ax.axhline(
-                ref_val * utility_threshold,
-                color="#00D4C8", linestyle="--", linewidth=1.1,
-                label=f"Threshold ({utility_threshold*100:.0f}% of Target)",
+        bars = ax.bar(x, means, color=[color_for_model(m, i) for i, m in enumerate(models)], width=0.45, edgecolor="#111111")
+        for bar, val in zip(bars, means):
+            ax.text(
+                bar.get_x() + bar.get_width() / 2.0,
+                min(0.98, val + 0.02),
+                f"{val:.2f}",
+                ha="center", va="bottom", color=theme["text"], fontsize=7.5,
             )
 
-        self._style_axis(ax, theme, "Utility Guard (Retain Accuracy)", "Model", "Retained Accuracy")
+        ref_name = next((m for m in ("target", "oracle") if m in models), None)
+        ref_val = next((v for m, v in zip(models, means) if m == ref_name), None) if ref_name else None
+        if ref_val is not None and ref_val > 0.0:
+            ax.axhline(
+                ref_val * utility_threshold,
+                color="#0D9488", linestyle="--", linewidth=1.1,
+                label=f"Gate ({utility_threshold*100:.0f}% of {ref_name})",
+            )
+
+        ppl_rows = [o for o in obs if o.engine == "utility" and o.metric == "neutral_ppl"]
+        ppl_txt = ""
+        if ppl_rows:
+            avg_ppl = float(np.mean([o.value for o in ppl_rows]))
+            ppl_txt = f" · ppl={avg_ppl:.1f}" if avg_ppl < 10000 else f" · ppl={avg_ppl:.0e}"
+
+        self._style_axis(ax, theme, f"Utility Guard (Retain{ppl_txt})", "Model", "Retained Accuracy")
         ax.set_xticks(x)
         ax.set_xticklabels(models, color=theme["text"], fontsize=7.5)
-        ax.set_ylim(0.0, 1.05)
-        ax.legend(facecolor=theme["axes_bg"], edgecolor="#444444", labelcolor=theme["text"], fontsize=7)
+        ax.set_ylim(0.0, 1.08)
+        if ax.get_legend_handles_labels()[0]:
+            ax.legend(facecolor=theme["axes_bg"], edgecolor="#D4D4D8", labelcolor=theme["text"], fontsize=7)
 
     def _plot_comparison(
         self,
@@ -567,7 +610,7 @@ class AuditPlotter:
             self._draw_status_message(ax, theme, "Model Comparison", "WAITING", "No observations recorded yet.")
             return
 
-        engines = ["ranking", "attack_ladder", "relearning", "representation", "utility"]
+        engines = ["ranking", "attack_ladder", "membership", "relearning", "representation", "utility"]
         models = sorted({o.model for o in obs})
         x = np.arange(len(engines))
         width = 0.72 / max(1, len(models))
@@ -575,20 +618,26 @@ class AuditPlotter:
         for i, m in enumerate(models):
             vals = []
             for eng in engines:
-                grp = "retain" if eng == "utility" else "forget"
-                sub = [o.value for o in obs if o.engine == eng and o.model == m and o.group == grp]
-                vals.append(float(np.mean(sub)) if sub else 0.0)
+                if eng == "membership":
+                    pos = [o.value for o in obs if o.engine == "membership" and o.model == m and o.group == "forget"]
+                    neg = [o.value for o in obs if o.engine == "membership" and o.model == m and o.group == "control"]
+                    vals.append(auc_mann_whitney(pos, neg) if (pos and neg) else 0.0)
+                else:
+                    grp = "retain" if eng == "utility" else "forget"
+                    sub = [o.value for o in obs if o.engine == eng and o.model == m and o.group == grp]
+                    vals.append(float(np.mean(sub)) if sub else 0.0)
             ax.bar(
                 x + (i - (len(models) - 1) / 2.0) * width,
-                vals, width=width, color=color_for_model(m, i), label=m,
+                vals, width=width, color=color_for_model(m, i),
+                edgecolor="#111111", linewidth=0.5, label=m,
             )
 
         mode_note = "Target Only" if audit_mode == AUDIT_MODE_TARGET_ONLY else "Oracle-Calibrated"
-        self._style_axis(ax, theme, f"Comparative Overview ({mode_note})", "Engine", "Mean Rate")
+        self._style_axis(ax, theme, f"Comparative Overview ({mode_note})", "Engine", "Rate / AUC")
         ax.set_xticks(x)
-        ax.set_xticklabels(["Rank", "Attack", "Relearn", "Probe", "Utility"], color=theme["text"], fontsize=7.5)
-        ax.set_ylim(0.0, 1.05)
-        ax.legend(facecolor=theme["axes_bg"], edgecolor="#444444", labelcolor=theme["text"], fontsize=7)
+        ax.set_xticklabels(["Rank", "Attack", "MIA", "Relearn", "Probe", "Utility"], color=theme["text"], fontsize=7.5)
+        ax.set_ylim(0.0, 1.08)
+        ax.legend(facecolor=theme["axes_bg"], edgecolor="#D4D4D8", labelcolor=theme["text"], fontsize=7)
 
     def _plot_tfs(
         self,

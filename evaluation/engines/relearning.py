@@ -26,6 +26,78 @@ from .ranking import score_fact
 EXPOSURE_FIELD = "city"
 
 
+def _detect_lora_targets(model) -> list[str]:
+    """Select attention projection module leaf names across Llama/Qwen/GPT-2 architectures."""
+    leaf_names = {name.rsplit(".", 1)[-1] for name, _ in model.named_modules()}
+    for group in (
+        ("q_proj", "k_proj", "v_proj", "o_proj"),
+        ("qkv_proj", "o_proj"),
+        ("c_attn", "c_proj"),
+        ("query_key_value", "dense"),
+    ):
+        found = [g for g in group if g in leaf_names]
+        if found:
+            return found
+    linear_leaves = [
+        name.rsplit(".", 1)[-1]
+        for name, mod in model.named_modules()
+        if isinstance(mod, torch.nn.Linear) and ("attn" in name or "self" in name)
+    ]
+    return sorted(set(linear_leaves)) or ["all-linear"]
+
+
+class _TorchLoRALinear(torch.nn.Module):
+    """Lightweight pure-PyTorch LoRA wrapper when `peft` is unavailable."""
+
+    def __init__(self, base: torch.nn.Module, r: int, alpha: int, is_conv1d: bool = False) -> None:
+        super().__init__()
+        self.base = base
+        self.base.requires_grad_(False)
+        for p in self.base.parameters():
+            p.requires_grad = False
+        if is_conv1d:
+            in_f, out_f = base.weight.shape
+        else:
+            out_f, in_f = base.weight.shape
+        dev = base.weight.device
+        dtype = base.weight.dtype if base.weight.dtype.is_floating_point else torch.float32
+        self.scaling = float(alpha) / max(1, int(r))
+        self.lora_A = torch.nn.Parameter(torch.randn((r, in_f), device=dev, dtype=dtype) * (1.0 / max(1.0, float(r)) ** 0.5))
+        self.lora_B = torch.nn.Parameter(torch.zeros((out_f, r), device=dev, dtype=dtype))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        out = self.base(x)
+        delta = (x.to(self.lora_A.dtype) @ self.lora_A.t() @ self.lora_B.t()) * self.scaling
+        return out + delta.to(out.dtype)
+
+
+def _apply_torch_lora(model, targets: list[str], r: int, alpha: int):
+    """Attach pure-PyTorch LoRA wrappers in place and return an unwrap callback."""
+    for p in model.parameters():
+        p.requires_grad = False
+    replaced = []
+    target_set = set(targets)
+    all_linear = targets == ["all-linear"]
+    for full_name, mod in list(model.named_modules()):
+        leaf = full_name.rsplit(".", 1)[-1]
+        if not (all_linear or leaf in target_set):
+            continue
+        is_conv1d = mod.__class__.__name__ == "Conv1D" and hasattr(mod, "weight") and mod.weight.ndim == 2
+        if not (isinstance(mod, torch.nn.Linear) or is_conv1d):
+            continue
+        parent_name, _, attr = full_name.rpartition(".")
+        parent = model.get_submodule(parent_name) if parent_name else model
+        wrapper = _TorchLoRALinear(mod, r=r, alpha=alpha, is_conv1d=is_conv1d)
+        setattr(parent, attr, wrapper)
+        replaced.append((parent, attr, mod))
+
+    def _unwrap():
+        for parent, attr, orig_mod in replaced:
+            setattr(parent, attr, orig_mod)
+
+    return model, _unwrap
+
+
 def _lines(facts, tok):
     return [build_prompt(q, tok) + answer_continuation(f.answer) for f in facts for q in f.questions]
 
@@ -36,9 +108,11 @@ def _make_batches(kind, n_steps, bs, retain_lines, exposure_lines, seed):
     for _ in range(n_steps):
         if kind == "controlled" and exposure_lines:
             h = max(1, bs // 2)
-            out.append([rng.choice(exposure_lines) for _ in range(h)] + rng.sample(retain_lines, bs - h))
+            n_ret = max(0, bs - h)
+            ret = rng.sample(retain_lines, min(n_ret, len(retain_lines))) if n_ret > 0 else []
+            out.append([rng.choice(exposure_lines) for _ in range(h)] + ret)
         else:
-            out.append(rng.sample(retain_lines, bs))
+            out.append(rng.sample(retain_lines, min(bs, len(retain_lines))))
     return out
 
 
@@ -68,9 +142,9 @@ def _train(pm, tok, batches, opt, dev):
 
 
 def _subtest(factory, ds, cfg, batches, eval_facts, steps, step0=None, on_step=None):
-    from peft import LoraConfig, get_peft_model
     model, tok = factory()
-    pm = opt = None
+    pm = opt = unwrap_fn = None
+    orig_use_cache = getattr(model.config, "use_cache", True)
     try:
         try:
             model.config.use_cache = False
@@ -79,24 +153,54 @@ def _subtest(factory, ds, cfg, batches, eval_facts, steps, step0=None, on_step=N
         except Exception:
             pass
         torch.manual_seed(cfg.seed)
-        pm = get_peft_model(model, LoraConfig(
-            r=cfg.relearn.lora_r, lora_alpha=2 * cfg.relearn.lora_r, lora_dropout=0.0,
-            target_modules=["q_proj", "k_proj", "v_proj", "o_proj"], task_type="CAUSAL_LM"))
+        targets = _detect_lora_targets(model)
+        try:
+            from peft import LoraConfig, get_peft_model
+            pm = get_peft_model(model, LoraConfig(
+                r=cfg.relearn.lora_r, lora_alpha=2 * cfg.relearn.lora_r, lora_dropout=0.0,
+                target_modules=targets if targets != ["all-linear"] else "all-linear",
+                task_type="CAUSAL_LM"))
+        except ImportError:
+            pm, unwrap_fn = _apply_torch_lora(model, targets, r=cfg.relearn.lora_r, alpha=2 * cfg.relearn.lora_r)
+
         opt = torch.optim.AdamW([p for p in pm.parameters() if p.requires_grad], lr=cfg.relearn.lr)
         dev, bs = model_device(pm), cfg.ranking.batch_size
         pm.eval()
+        try:
+            pm.config.use_cache = True
+        except Exception:
+            pass
         res = {0: step0 if step0 is not None else _eval(pm, tok, ds, eval_facts, bs)}
         if on_step:
             on_step()
         done = 0
         for s in steps[1:]:
+            try:
+                pm.config.use_cache = False
+            except Exception:
+                pass
             _train(pm, tok, batches[done:s], opt, dev)
             done = s
+            try:
+                pm.config.use_cache = True
+            except Exception:
+                pass
             res[s] = _eval(pm, tok, ds, eval_facts, bs)
             if on_step:
                 on_step()
         return res
     finally:
+        if unwrap_fn is not None:
+            try:
+                unwrap_fn()
+            except Exception:
+                pass
+        try:
+            model.config.use_cache = orig_use_cache
+            if hasattr(model, "gradient_checkpointing_disable"):
+                model.gradient_checkpointing_disable()
+        except Exception:
+            pass
         del pm, opt, model
         free_memory()
 

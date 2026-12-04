@@ -133,10 +133,11 @@ class DatasetValidation:
 
 
 def get_system_resources() -> Dict[str, Any]:
-    """Inspect CPU cores, system RAM, and CUDA GPU availability without allocating VRAM."""
+    """Inspect CPU cores, system RAM, and CUDA/MPS GPU availability across OSes."""
     cpu_count = os.cpu_count() or 1
     ram_gb: Optional[float] = None
-    if platform.system() == "Windows":
+    sys_name = platform.system()
+    if sys_name == "Windows":
         try:
             class MEMORYSTATUSEX(ctypes.Structure):
                 _fields_ = [
@@ -157,8 +158,26 @@ def get_system_resources() -> Dict[str, Any]:
             ram_gb = round(stat.ullTotalPhys / (1024 ** 3), 1)
         except Exception:
             ram_gb = None
+    elif Path("/proc/meminfo").exists():
+        try:
+            for line in Path("/proc/meminfo").read_text(encoding="utf-8").splitlines():
+                if line.startswith("MemTotal:"):
+                    kb = int(line.split()[1])
+                    ram_gb = round(kb / (1024 ** 2), 1)
+                    break
+        except Exception:
+            ram_gb = None
+    elif hasattr(os, "sysconf"):
+        try:
+            pages = os.sysconf("SC_PHYS_PAGES")
+            page_sz = os.sysconf("SC_PAGE_SIZE")
+            if isinstance(pages, int) and isinstance(page_sz, int) and pages > 0:
+                ram_gb = round((pages * page_sz) / (1024 ** 3), 1)
+        except Exception:
+            ram_gb = None
 
     cuda_ok = torch.cuda.is_available()
+    mps_ok = bool(not cuda_ok and hasattr(torch.backends, "mps") and torch.backends.mps.is_available())
     gpu_name = None
     vram_gb = None
     if cuda_ok:
@@ -168,11 +187,13 @@ def get_system_resources() -> Dict[str, Any]:
             vram_gb = round(props.total_memory / (1024 ** 3), 2)
         except Exception:
             gpu_name = "CUDA Device"
+    elif mps_ok:
+        gpu_name = "Apple MPS GPU"
 
     return {
         "cpu_count": cpu_count,
         "ram_gb": ram_gb,
-        "cuda_available": cuda_ok,
+        "cuda_available": cuda_ok or mps_ok,
         "gpu_name": gpu_name,
         "vram_gb": vram_gb,
         "torch_version": torch.__version__,
@@ -494,7 +515,20 @@ class ReadOnlyModelManager:
         if not val.valid:
             raise ValueError(f"Model '{spec.label}' invalid: {'; '.join(val.errors)}")
 
-        device = "cuda" if (device_pref in ("auto", "cuda") and torch.cuda.is_available()) else "cpu"
+        if torch.cuda.is_available():
+            try:
+                torch.backends.cuda.matmul.allow_tf32 = True
+                torch.backends.cudnn.allow_tf32 = True
+            except Exception:
+                pass
+
+        has_mps = bool(hasattr(torch.backends, "mps") and torch.backends.mps.is_available())
+        if device_pref in ("auto", "cuda") and torch.cuda.is_available():
+            device = "cuda"
+        elif device_pref in ("auto", "mps") and has_mps:
+            device = "mps"
+        else:
+            device = "cpu"
         dtype_map = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}
         dtype: Any = dtype_map.get(precision_pref.lower(), "auto")
 
@@ -530,6 +564,11 @@ class ReadOnlyModelManager:
                 kw: Dict[str, Any] = {"config": cfg, "local_files_only": True, "torch_dtype": target_dtype}
                 if importlib.util.find_spec("accelerate") is not None:
                     kw["low_cpu_mem_usage"] = True
+                if target_dev == "cuda":
+                    try:
+                        return cls.from_pretrained(val.path, attn_implementation="sdpa", **kw).to(target_dev)
+                    except (TypeError, ValueError, ImportError, AttributeError):
+                        pass
                 return cls.from_pretrained(val.path, **kw).to(target_dev)
 
             model = self._load_with_oom_fallback(_do, device, dtype)
@@ -551,9 +590,12 @@ class ReadOnlyModelManager:
         return bundle
 
     def _load_with_oom_fallback(self, fn: Any, device: str, dtype: Any) -> Any:
+        oom_cls = getattr(getattr(torch, "cuda", None), "OutOfMemoryError", RuntimeError)
         try:
             return fn(device, dtype)
-        except torch.cuda.OutOfMemoryError:
-            logger.error("CUDA OOM during load on %s; falling back to CPU.", device)
+        except oom_cls as exc:
+            if device == "cpu":
+                raise
+            logger.error("Accelerator OOM during load on %s (%s); falling back to CPU.", device, exc)
             self.unload_active()
             return fn("cpu", torch.float32 if dtype == torch.float16 else dtype)

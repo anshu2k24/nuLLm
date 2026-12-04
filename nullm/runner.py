@@ -89,6 +89,19 @@ class GPUResourceManager:
             self._semaphore.release()
             raise
 
+    def reload_slot_fresh(
+        self,
+        slot_idx: int,
+        spec: ModelSpec,
+        device_pref: str = "auto",
+        precision_pref: str = "auto",
+    ) -> LoadedModelBundle:
+        """Unload current mutated weights in slot and load a clean read-only copy."""
+        with self._load_lock:
+            mgr = self._model_managers[slot_idx]
+            mgr.unload_active()
+            return mgr.load_model(spec, device_pref=device_pref, precision_pref=precision_pref)
+
     def release_slot(self, slot_idx: int, unload: bool = False) -> None:
         try:
             if unload:
@@ -299,6 +312,13 @@ class AuditRunner:
 
             try:
                 if cmode == "gpu":
+                    with db_lock:
+                        load_log = self.storage.append_log(
+                            experiment_id,
+                            f"[{mspec.label}] Loading read-only model for {eng}...",
+                            engine=eng,
+                        )
+                    self._emit(event_queue, {"type": "log", **load_log})
                     slot_idx, bundle = gpu_manager.acquire_and_load(
                         mspec,
                         device_pref=str(config.get("device", "auto")),
@@ -331,12 +351,19 @@ class AuditRunner:
                     },
                 )
 
+                dev_pref = str(config.get("device", "auto"))
+                prec_pref = str(config.get("precision_mode", "auto"))
                 models_ctx = {
                     mspec.id: bundle,
                     "active_model": mspec.id,
                     "all_models": [m.id for m in models],
                     "paths": {m.id: m.path for m in models},
                     "dataset_path": dataset_path,
+                    "reload_model_fn": (
+                        (lambda s_idx=slot_idx, sp=mspec: gpu_manager.reload_slot_fresh(s_idx, sp, dev_pref, prec_pref))
+                        if slot_idx is not None
+                        else None
+                    ),
                 }
 
                 last_prog_log = [-1.0, time.monotonic()]
@@ -502,8 +529,8 @@ class AuditRunner:
                 )
             finally:
                 if slot_idx is not None:
-                    # Keep model loaded in slot until model switches or audit finishes; release semaphore
-                    gpu_manager.release_slot(slot_idx, unload=False)
+                    # Unload after relearning because LoRA mutates model wrappers; otherwise reuse active checkpoint
+                    gpu_manager.release_slot(slot_idx, unload=(eng == "relearning"))
 
         total_workers = max_cpu_workers + max_gpu_concurrency
         try:

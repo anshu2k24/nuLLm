@@ -10,7 +10,7 @@ from typing import Any, Dict, List, Optional
 
 from evaluation.schema import Observation
 
-from .config import AUDIT_MODE_TARGET_ORACLE, DEFAULT_DB_PATH
+from .config import AUDIT_MODE_TARGET_ORACLE, DEFAULT_DB_PATH, LEGACY_DB_PATH, get_default_db_path
 
 
 def utc_now() -> str:
@@ -20,9 +20,41 @@ def utc_now() -> str:
 class AuditStorage:
     """Stores experiment metadata, engine states, raw Observations, stats, and logs in SQLite."""
 
-    def __init__(self, db_path: Path | str = DEFAULT_DB_PATH) -> None:
-        self.db_path = str(db_path)
+    def __init__(self, db_path: Optional[Path | str] = None) -> None:
+        resolved = Path(db_path) if db_path is not None else get_default_db_path()
+        resolved.parent.mkdir(parents=True, exist_ok=True)
+        self.db_path = str(resolved)
         self._init_db()
+        if db_path is None:
+            self._migrate_legacy_db_if_needed()
+
+    def _migrate_legacy_db_if_needed(self) -> None:
+        """One-time migration from legacy repo-local nullm_desktop.db into OS local storage."""
+        if not LEGACY_DB_PATH.exists() or str(LEGACY_DB_PATH) == self.db_path:
+            return
+        try:
+            with self._connect() as dst:
+                existing = dst.execute("SELECT COUNT(*) FROM experiments").fetchone()[0]
+                if existing > 0:
+                    return
+                with sqlite3.connect(str(LEGACY_DB_PATH)) as src:
+                    src.row_factory = sqlite3.Row
+                    for table in ("settings", "experiments", "engine_results", "observations", "audit_logs"):
+                        try:
+                            rows = src.execute(f"SELECT * FROM {table}").fetchall()
+                        except sqlite3.Error:
+                            continue
+                        if not rows:
+                            continue
+                        cols = [r for r in rows[0].keys() if not (table in ("observations", "audit_logs") and r == "id")]
+                        placeholders = ",".join("?" for _ in cols)
+                        col_sql = ",".join(cols)
+                        dst.executemany(
+                            f"INSERT OR IGNORE INTO {table} ({col_sql}) VALUES ({placeholders})",
+                            [tuple(row[c] for c in cols) for row in rows],
+                        )
+        except Exception:
+            pass
 
     def _connect(self) -> sqlite3.Connection:
         conn = sqlite3.connect(self.db_path, check_same_thread=False)

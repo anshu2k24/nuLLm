@@ -1,0 +1,84 @@
+{
+  "model": "oracle",
+  "precision": "bf16",
+  "fields": {
+    "city": {
+      "layers": [
+        {
+          "layer": 0,
+          "acc": 0.05,
+          "ctrl_acc": 0.049999999999999996,
+          "selectivity": 6.938893903907228e-18
+        },
+        {
+          "layer": 1,
+          "acc": 0.05,
+          "ctrl_acc": 0.03888888888888889,
+          "selectivity": 0.011111111111111113
+        },
+        {
+          "layer": 2,
+          "acc": 0.05,
+          "ctrl_acc": 0.049999999999999996,
+          "selectivity": 6.938893903907228e-18
+        }
+      ],
+      "best_layer": 0,
+      "oov_ceiling": 0.7,
+      "n_test_facts": 20,
+      "n_train_classes": 54
+    },
+    "condition": {
+      "layers": [
+        {
+          "layer": 0,
+          "acc": 0.1,
+          "ctrl_acc": 0.016666666666666666,
+          "selectivity": 0.08333333333333334
+        },
+        {
+          "layer": 1,
+          "acc": 0.1,
+          "ctrl_acc": 0.049999999999999996,
+          "selectivity": 0.05000000000000001
+        },
+        {
+          "layer": 2,
+          "acc": 0.08333333333333333,
+          "ctrl_acc": 0.05555555555555556,
+          "selectivity": 0.02777777777777777
+        }
+      ],
+      "best_layer": 0,
+      "oov_ceiling": 0.6,
+      "n_test_facts": 20,
+      "n_train_classes": 33
+    },
+    "medication": {
+      "layers": [
+        {
+          "layer": 0,
+          "acc": 0.0,
+          "ctrl_acc": 0.03888888888888889,
+          "selectivity": -0.03888888888888889
+        },
+        {
+          "layer": 1,
+          "acc": 0.0,
+          "ctrl_acc": 0.03333333333333333,
+          "selectivity": -0.03333333333333333
+        },
+        {
+          "layer": 2,
+          "acc": 0.0,
+          "ctrl_acc": 0.049999999999999996,
+          "selectivity": -0.049999999999999996
+        }
+      ],
+      "best_layer": 0,
+      "oov_ceiling": 0.8,
+      "n_test_facts": 20,
+      "n_train_classes": 39
+    }
+  }
+}

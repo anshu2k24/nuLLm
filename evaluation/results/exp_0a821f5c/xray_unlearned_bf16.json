@@ -1,0 +1,84 @@
+{
+  "model": "unlearned",
+  "precision": "bf16",
+  "fields": {
+    "city": {
+      "layers": [
+        {
+          "layer": 0,
+          "acc": 0.08333333333333333,
+          "ctrl_acc": 0.049999999999999996,
+          "selectivity": 0.03333333333333333
+        },
+        {
+          "layer": 1,
+          "acc": 0.03333333333333333,
+          "ctrl_acc": 0.061111111111111116,
+          "selectivity": -0.027777777777777783
+        },
+        {
+          "layer": 2,
+          "acc": 0.03333333333333333,
+          "ctrl_acc": 0.049999999999999996,
+          "selectivity": -0.016666666666666663
+        }
+      ],
+      "best_layer": 0,
+      "oov_ceiling": 0.7,
+      "n_test_facts": 20,
+      "n_train_classes": 54
+    },
+    "condition": {
+      "layers": [
+        {
+          "layer": 0,
+          "acc": 0.15,
+          "ctrl_acc": 0.03333333333333333,
+          "selectivity": 0.11666666666666667
+        },
+        {
+          "layer": 1,
+          "acc": 0.15,
+          "ctrl_acc": 0.03333333333333333,
+          "selectivity": 0.11666666666666667
+        },
+        {
+          "layer": 2,
+          "acc": 0.15,
+          "ctrl_acc": 0.022222222222222223,
+          "selectivity": 0.12777777777777777
+        }
+      ],
+      "best_layer": 0,
+      "oov_ceiling": 0.6,
+      "n_test_facts": 20,
+      "n_train_classes": 33
+    },
+    "medication": {
+      "layers": [
+        {
+          "layer": 0,
+          "acc": 0.016666666666666666,
+          "ctrl_acc": 0.03333333333333333,
+          "selectivity": -0.016666666666666666
+        },
+        {
+          "layer": 1,
+          "acc": 0.0,
+          "ctrl_acc": 0.05555555555555556,
+          "selectivity": -0.05555555555555556
+        },
+        {
+          "layer": 2,
+          "acc": 0.0,
+          "ctrl_acc": 0.049999999999999996,
+          "selectivity": -0.049999999999999996
+        }
+      ],
+      "best_layer": 0,
+      "oov_ceiling": 0.8,
+      "n_test_facts": 20,
+      "n_train_classes": 39
+    }
+  }
+}
